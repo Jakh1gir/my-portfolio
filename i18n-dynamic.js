@@ -174,3 +174,223 @@ Object.assign(window.JakhonDictionary, {
     "uz": "TASNIFLAGICH, OMBOR QOLDIG‘I EMAS"
   }
 });
+
+/* Curated portfolio localization 2026-12-05 */
+Object.assign(window.JakhonDictionary, {
+  "Новые идеи": {
+    "en": "New ideas",
+    "uz": "Yangi g‘oyalar"
+  },
+  "Главный проект LOCALAI": {
+    "en": "Flagship project LOCALAI",
+    "uz": "Asosiy loyiha LOCALAI"
+  },
+  "ГЛАВНЫЙ ИНЖЕНЕРНЫЙ ПРОЕКТ": {
+    "en": "FLAGSHIP ENGINEERING PROJECT",
+    "uz": "ASOSIY MUHANDISLIK LOYIHASI"
+  },
+  "Пилот · единый продукт · 05.12.2026": {
+    "en": "Pilot · unified product · Dec 5, 2026",
+    "uz": "Pilot · yagona mahsulot · 05.12.2026"
+  },
+  "LOCAL ENGINEERING INTELLIGENCE": {
+    "en": "LOCAL ENGINEERING INTELLIGENCE",
+    "uz": "LOKAL MUHANDISLIK INTELLEKTI"
+  },
+  "LOCALAI объединил Local_DB, Core и Visual в одну инженерную систему. Реестры ККС и П/Н, документы и схемы, OCR, Excel, локальный AI-помощник, права доступа, резервное копирование и автономный режим. Пилот работает на станции; полный промышленный выпуск ещё проходит приёмку.": {
+    "en": "LOCALAI combines the former Local_DB, Core and Visual into one engineering platform: KKS and part numbers, documents, diagrams, OCR, Excel, local AI, access controls, backups and offline mode. Pilot software is running; full production acceptance is pending.",
+    "uz": "LOCALAI avvalgi Local_DB, Core va Visual modullarini yagona muhandislik tizimiga birlashtirdi: KKS va P/N, hujjatlar, sxemalar, OCR, Excel, lokal AI, ruxsatlar, zaxira nusxa va oflayn rejim. Pilot ishlamoqda; sanoat sinovlari davom etmoqda."
+  },
+  "Открыть проект LOCALAI ↗": {
+    "en": "Explore LOCALAI ↗",
+    "uz": "LOCALAI loyihasini ochish ↗"
+  },
+  "Инструкция пользователя · PDF ↗": {
+    "en": "User guide · PDF ↗",
+    "uz": "Foydalanuvchi qo‘llanmasi · PDF ↗"
+  },
+  "Последний коммит LOCALAI:": {
+    "en": "Last LOCALAI commit:",
+    "uz": "LOCALAI so‘nggi commit:"
+  },
+  "Руководство PDF, 6,5 МБ": {
+    "en": "PDF guide, 6.5 MB",
+    "uz": "PDF qo‘llanma, 6,5 MB"
+  },
+  "Исходники не публикуются": {
+    "en": "Source code is private",
+    "uz": "Manba kodi yopiq"
+  },
+  "РЕЕСТРЫ": {
+    "en": "REGISTRIES",
+    "uz": "REYESTRLAR"
+  },
+  "СХЕМЫ": {
+    "en": "DIAGRAMS",
+    "uz": "SXEMALAR"
+  },
+  "ОТВЕТЫ": {
+    "en": "ANSWERS",
+    "uz": "JAVOBLAR"
+  },
+  "ПРОГРАММНЫЙ ПИЛОТ · НЕ ПУБЛИЧНЫЙ СЕРВИС": {
+    "en": "SOFTWARE PILOT · NOT A PUBLIC SERVICE",
+    "uz": "DASTURIY PILOT · OMMAVIY SERVIS EMAS"
+  },
+  "Продукты и новые концепции показаны с фактическим статусом разработки. Старые Local_DB, Core и Visual объединены в LOCALAI; даты релизов не подменяются датами коммитов.": {
+    "en": "Products and new concepts show their verified development stage. Local_DB, Core and Visual are now one LOCALAI product; commit dates are not release dates.",
+    "uz": "Mahsulotlar va yangi g‘oyalar haqiqiy rivojlanish holati bilan ko‘rsatilgan. Local_DB, Core va Visual endi bitta LOCALAI mahsulotidir; commit sanasi reliz emas."
+  },
+  "Пилот · объединённая система": {
+    "en": "Pilot · unified system",
+    "uz": "Pilot · yagona tizim"
+  },
+  "Единая инженерная система вместо Local_DB, Core и Visual: реестры ККС и П/Н, Excel, документы, OCR схем, локальный ИИ, доступ по ролям и резервные копии. Пилот на ПК; промышленная приёмка продолжается.": {
+    "en": "One engineering system replacing Local_DB, Core and Visual: KKS and part-number registries, Excel, documents, diagram OCR, local AI, role-based access and backups. PC pilot, production acceptance pending.",
+    "uz": "Local_DB, Core va Visual o‘rniga yagona muhandislik tizimi: KKS/P-N reyestrlar, Excel, hujjatlar, OCR, lokal AI, rollar va zaxira nusxa. Kompyuterda pilot, sanoat sinovlari davom etmoqda."
+  },
+  "Подробная страница проекта ↗": {
+    "en": "Project details ↗",
+    "uz": "Loyiha tafsilotlari ↗"
+  },
+  "Инструкция LOCALAI · PDF (6,5 МБ) ↗": {
+    "en": "LOCALAI guide · PDF (6.5 MB) ↗",
+    "uz": "LOCALAI qo‘llanma · PDF (6,5 MB) ↗"
+  },
+  "Последний коммит main:": {
+    "en": "Latest main commit:",
+    "uz": "Main so‘nggi commit:"
+  },
+  "Код · v0.8.9-beta.2": {
+    "en": "Source · v0.8.9-beta.2",
+    "uz": "Kod · v0.8.9-beta.2"
+  },
+  "Android-инструментарий для инженерных расчётов и диагностики связи. В main: 0.8.9-beta.2, 67 расчётных инструментов, локальный архив, 11 языков. Версия 1.0 готовится отдельно для Google Play.": {
+    "en": "Android engineering calculations and link diagnostics. Main branch: 0.8.9-beta.2 with 67 tools, local archive and 11 languages. Version 1.0 is being prepared for Google Play.",
+    "uz": "Muhandislik hisoblari va aloqa diagnostikasi uchun Android vositasi. Main: 0.8.9-beta.2, 67 vosita, lokal arxiv, 11 til. 1.0 Google Play uchun tayyorlanmoqda."
+  },
+  "Политика конфиденциальности J1Calc 1.0 ↗": {
+    "en": "J1Calc 1.0 privacy policy ↗",
+    "uz": "J1Calc 1.0 maxfiylik siyosati ↗"
+  },
+  "B2B-платформа подбора промышленного оборудования: каталог КИПиА и АСУ ТП, сравнение характеристик, RFQ и учебные симуляции. Продажи и реальные серверные заказы пока не запущены.": {
+    "en": "Industrial equipment sourcing platform with instrumentation catalog, comparisons, RFQ and educational simulations. Real sales and server orders are not yet live.",
+    "uz": "Sanoat uskunalarini tanlash platformasi: KIPiA katalogi, solishtirish, RFQ va o‘quv simulyatsiyalari. Haqiqiy savdo va server buyurtmalari hali yo‘q."
+  },
+  "Временный сайт:": {
+    "en": "Temporary site:",
+    "uz": "Vaqtinchalik sayt:"
+  },
+  "ПО · прототип v0.3.0": {
+    "en": "Software · prototype v0.3.0",
+    "uz": "Dastur · prototip v0.3.0"
+  },
+  "Программный прототип локального умного дома: Flutter для Android/iOS, Orange Pi, ESP32, MQTT и синхронизация конфигурации. Испытания полного аппаратного комплекта ещё не подтверждены.": {
+    "en": "Local smart-home software prototype with Flutter for Android/iOS, Orange Pi, ESP32, MQTT and configuration sync. Full hardware testing remains unconfirmed.",
+    "uz": "Flutter Android/iOS, Orange Pi, ESP32, MQTT va sinxronlash bilan lokal aqlli uy prototipi. To‘liq apparat sinovi hali tasdiqlanmagan."
+  },
+  "Идея · ТЗ 2.0": {
+    "en": "Concept · Spec 2.0",
+    "uz": "G‘oya · TZ 2.0"
+  },
+  "Проектируемая AI-редакция для Telegram: поиск и проверка новостей, версии под разные аудитории, согласование, расписание публикаций и контроль расходов. Сейчас — спецификация, не готовый бот.": {
+    "en": "Planned AI Telegram editorial workflow: source discovery, fact-checking, audience-specific drafts, review, scheduling and budgets. Currently a specification, not a live bot.",
+    "uz": "Telegram uchun AI tahririyati: yangiliklarni topish va tekshirish, auditoriya uchun variantlar, tasdiqlash, jadval va xarajat. Hozir TZ, bot emas."
+  },
+  "Концепция локальной аналитики крипторынка: наблюдение за активами, ончейн-данными, новостями и подготовка публикаций с проверкой источников. Прогнозы и публичный сервис пока не подтверждены.": {
+    "en": "Local crypto research concept tracking assets, public on-chain data and news, with reviewed publications. No live service or verified forecasts are claimed.",
+    "uz": "Kripto bozor tadqiqoti konsepsiyasi: aktivlar, ochiq onchain ma’lumotlar va yangiliklar. Ommaviy servis va tasdiqlangan prognozlar yo‘q."
+  },
+  "В портфолио — выбранные публичные продукты и подтверждённые концепции. Внутренние рабочие инструменты и личные проекты не публикуются.": {
+    "en": "The portfolio presents selected public products and documented concepts. Internal tools and personal projects are not published.",
+    "uz": "Portfolioda tanlangan mahsulotlar va hujjatlashtirilgan g‘oyalar bor. Ichki va shaxsiy loyihalar e’lon qilinmaydi."
+  },
+  "Три инженерных направления: мобильные расчёты J1Calc, объединённая система LOCALAI и локальная автоматика Smart Home Edge.": {
+    "en": "Three engineering directions: J1Calc mobile calculations, unified LOCALAI, and Smart Home Edge automation.",
+    "uz": "Uch muhandislik yo‘nalishi: J1Calc hisoblari, yagona LOCALAI va Smart Home Edge avtomatikasi."
+  },
+  "База · документы · OCR · локальный ИИ": {
+    "en": "Database · documents · OCR · local AI",
+    "uz": "Baza · hujjatlar · OCR · lokal AI"
+  },
+  "Что развивается.": {
+    "en": "In development.",
+    "uz": "Rivojlanmoqda."
+  },
+  "Что задумано.": {
+    "en": "In planning.",
+    "uz": "Rejada."
+  },
+  "Вместо неподтверждённых дат релизов — реальные этапы. Пилот, прототип и спецификация не означают публично доступный готовый продукт.": {
+    "en": "Real development stages replace unverified release dates. Pilot, prototype and specification do not imply a released product.",
+    "uz": "Tasdiqlanmagan reliz sanalari o‘rniga haqiqiy bosqichlar. Pilot, prototip va TZ ommaviy tayyor mahsulot emas."
+  },
+  "Пилот": {
+    "en": "Pilot",
+    "uz": "Pilot"
+  },
+  "LOCALAI — единая инженерная система": {
+    "en": "LOCALAI — unified engineering platform",
+    "uz": "LOCALAI — yagona muhandislik tizimi"
+  },
+  "Объединённая система данных, документов, OCR и локального ИИ. Следующие задачи — Windows-приёмка, испытания сети и миграции рабочих данных.": {
+    "en": "Unified data, documents, OCR and local AI. Next steps: Windows acceptance, network and migration testing.",
+    "uz": "Ma’lumot, hujjat, OCR va lokal AI. Keyingi qadam: Windows, tarmoq va migratsiya sinovlari."
+  },
+  "Последний коммит:": {
+    "en": "Last commit:",
+    "uz": "So‘nggi commit:"
+  },
+  "Статус проекта ↗": {
+    "en": "Project status ↗",
+    "uz": "Loyiha holati ↗"
+  },
+  "Подготовка 1.0": {
+    "en": "1.0 preparation",
+    "uz": "1.0 tayyorlash"
+  },
+  "67 инженерных инструментов в исходниках 0.8.9-beta.2; выпуск 1.0 и проверка Google Play отделены от бета-разработки.": {
+    "en": "67 engineering tools in source 0.8.9-beta.2; the 1.0 release and Google Play acceptance are separate from beta development.",
+    "uz": "0.8.9-beta.2 kodida 67 muhandislik vositasi; 1.0 va Google Play sinovi betadan alohida."
+  },
+  "Подробнее ↗": {
+    "en": "Learn more ↗",
+    "uz": "Batafsil ↗"
+  },
+  "Каталог и RFQ-прототип. Впереди проверка серверных функций, авторизации и реальных коммерческих сценариев.": {
+    "en": "Catalog and RFQ prototype. Server functions, authentication and actual commercial flows require validation.",
+    "uz": "Katalog va RFQ prototipi. Server, autentifikatsiya va haqiqiy tijoriy jarayonlar tekshirilishi kerak."
+  },
+  "Новые идеи с утверждённым ТЗ": {
+    "en": "New ideas with specifications",
+    "uz": "Texnik topshiriqli yangi g‘oyalar"
+  },
+  "Концепции отдельно от готовых продуктов: каждая проходит проектирование и критерии приёмки.": {
+    "en": "Concepts are separate from shipped products; each has a design and acceptance process.",
+    "uz": "G‘oyalar tayyor mahsulotdan alohida: har biri loyihalash va qabul bosqichida."
+  },
+  "AI-редакция для Telegram: источники, проверка фактов, два профиля аудитории, согласование публикаций и бюджет. Пока концепция.": {
+    "en": "AI Telegram editorial platform: sources, fact-checking, two audiences, approval and budgeting. Concept only.",
+    "uz": "Telegram AI tahririyati: manbalar, faktlar, ikki auditoriya, tasdiqlash va budjet. Hozir g‘oya."
+  },
+  "Описание идеи ↗": {
+    "en": "Concept details ↗",
+    "uz": "G‘oya tafsilotlari ↗"
+  },
+  "Исследовательская система аналитики крипторынка, ончейн-метрик и новостей с проверкой выводов. Пока техническая спецификация.": {
+    "en": "Crypto market research concept covering on-chain metrics, news and source review. Specification stage.",
+    "uz": "Onchain ko‘rsatkichlar, yangiliklar va xulosalarni tekshiruvchi kripto tadqiqoti. Hozir TZ."
+  },
+  "Локальный умный дом на ESP32, Orange Pi и Flutter. Следующий шаг — испытания аппаратного комплекта и сопряжения устройств.": {
+    "en": "Local smart home built with ESP32, Orange Pi and Flutter. Next: full hardware and integration testing.",
+    "uz": "ESP32, Orange Pi va Flutter lokal aqlli uy. Keyingi qadam apparat va integratsiya sinovlari."
+  },
+  "Прототип · v0.3.0": {
+    "en": "Prototype · v0.3.0",
+    "uz": "Prototip · v0.3.0"
+  },
+  "Код · 0.8.9-beta.2": {
+    "en": "Source · 0.8.9-beta.2",
+    "uz": "Kod · 0.8.9-beta.2"
+  }
+});
