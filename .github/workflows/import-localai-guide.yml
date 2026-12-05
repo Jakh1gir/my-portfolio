@@ -1,0 +1,34 @@
+name: Assemble LOCALAI user guide PDF
+on:
+  push:
+    branches:
+      - assets/localai-guide-20261205
+    paths:
+      - .github/workflows/import-localai-guide.yml
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout import branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Decode source document and verify original Git object
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p downloads
+          cat assets-transfer/localai/part-* | base64 --decode > downloads/LOCALAI-instrukciya.pdf
+          test "$(git hash-object downloads/LOCALAI-instrukciya.pdf)" = "5b07f6993118223d36617dafcd07bd0570eee8f5"
+          test "$(stat -c%s downloads/LOCALAI-instrukciya.pdf)" -eq 6489999
+      - name: Save verified binary on import branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads/LOCALAI-instrukciya.pdf
+          git commit -m "assets: restore exact LOCALAI PDF guide from verified source"
+          git push origin HEAD:refs/heads/assets/localai-guide-20261205
