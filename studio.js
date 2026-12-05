@@ -31,9 +31,10 @@
   function calculations() {
     const plan = rates[selectedPlan];
     const seconds = getDuration();
-    const cost = plan.price * seconds;
+    const voice = extraInputs.some(input => input.checked && input.value === "Озвучка") ? 10 : 0;
+    const cost = plan.price * seconds + voice;
     const generation = plan.generation * seconds;
-    return { plan, seconds, cost, generation, outstanding: cost - generation, extras: getExtras() };
+    return { plan, seconds, cost, generation, outstanding: cost - generation, voice, extras: getExtras() };
   }
 
   function render() {
@@ -51,7 +52,7 @@
   }
 
   function motionMessage() {
-    const { plan, seconds, cost, generation, outstanding, extras } = calculations();
+    const { plan, seconds, cost, generation, outstanding, extras, voice } = calculations();
     return [
       tr("Заявка на AI-видео — JakhonUZ AI Production"),
       tr("Тариф") + ": " + plan.label,
@@ -60,7 +61,7 @@
       tr("Стоимость видео") + ": " + dollars(cost),
       tr("Предоплата за генерацию") + ": " + dollars(generation),
       tr("Остаток") + ": " + dollars(outstanding),
-      tr("Дополнительно") + ": " + (extras.length ? extras.map(tr).join(", ") + " (" + tr("стоимость отдельно") + ")" : tr("не выбрано")),
+      tr("Дополнительно") + ": " + (extras.length ? extras.map(extra => extra === "Озвучка" ? tr(extra) + " (+$10)" : tr(extra) + " (" + tr("стоимость отдельно") + ")").join(", ") : tr("не выбрано")),
       tr("Прошу уточнить сроки и условия работы.")
     ].join("\n");
   }
