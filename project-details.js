@@ -50,20 +50,6 @@ L("Серверные контуры подготовлены, требуютс�
 S("next","Валидация авторизации, БД и реальных RFQ","Validate authentication, database and actual RFQs","Autentifikatsiya, baza va RFQ tekshiruvi"),
 S("target","Коммерческий запуск после приёмки; дата не объявлена","Commercial launch after acceptance, no confirmed date","Qabul sinovidan so‘ng ishga tushirish, sana yo‘q")],
 ["HTML","CSS","JavaScript","RFQ","Supabase"],L("Frontend MVP","Frontend MVP","Frontend MVP")),
-smarthome:D("Smart Home Edge","EDGE / IOT","prototype",
-L("Программный прототип локального умного дома: Flutter, Orange Pi, ESP32, MQTT и защищённая синхронизация конфигурации. Готовый физический комплект и ПЛК/SCADA внедрение не подтверждены.",
-"Local smart-home software prototype with Flutter, Orange Pi, ESP32, MQTT and secure configuration sync. Finished hardware and PLC/SCADA deployment are not confirmed.",
-"Flutter, Orange Pi, ESP32, MQTT asosidagi lokal aqlli uy prototipi. Tayyor apparat va PLC/SCADA joriy etilishi tasdiqlanmagan."),
-L("Локально управлять домашними устройствами без обязательного облака.","Locally control home devices without a required cloud service.","Bulutsiz uy qurilmalarini mahalliy boshqarish."),
-[
-L("Мобильное приложение Android/iOS и автономный деморежим","Android/iOS app with standalone demo mode","Android/iOS ilovasi va avtonom demo"),
-L("Orange Pi, MQTT и ESP32 с локальным управлением","Orange Pi, MQTT and ESP32 local control","Orange Pi, MQTT va ESP32 lokal boshqaruv"),
-L("Настройки устройств, синхронизация и PIN/биометрия","Device settings, sync and PIN/biometrics","Qurilma sozlamalari, sinxronlash va PIN/biometriya")
-],
-[S("now","Программная версия 0.3.0","Software version 0.3.0","Dasturiy versiya 0.3.0"),
-S("next","Физическая проверка компонентов и сервера","Validate hardware and server","Qurilma va server sinovi"),
-S("target","Промышленный контур ПЛК/SCADA — будущий этап","PLC/SCADA integration is a future stage","PLC/SCADA keyingi bosqich")],
-["Flutter","ESP32","C++20","MQTT"],L("ПО · 0.3.0","Software · 0.3.0","Dastur · 0.3.0")),
 mediapilot:D("MediaPilot AI","AI / MEDIA WORKFLOW","design",
 L("Проект AI-редакции Telegram-каналов. По ТЗ 2.0 планируются поиск событий, фактчекинг, версии публикаций под аудиторию, согласование, расписание и учёт расходов. Пока спецификация.",
 "Telegram AI editorial concept. Specification 2.0 covers event discovery, fact-checking, audience variants, approvals, scheduling and cost monitoring. Currently a specification only.",
@@ -97,7 +83,6 @@ const metadata={
 localai:{lastCommit:"2026-12-05",detailUrl:"projects/localai.html",manualUrl:"documents/LOCALAI-instrukciya.pdf"},
 j1calc:{lastCommit:"2026-11-14",detailUrl:"projects/j1calc.html"},
 kipshop:{lastCommit:"2026-11-04",detailUrl:"projects/kipshop.html",previewUrl:"https://kipshop.vercel.app/"},
-smarthome:{lastCommit:"2026-07-24"},
 mediapilot:{lastCommit:"2026-12-02",detailUrl:"projects/mediapilot-ai.html"},
 cryptointel:{lastCommit:"2026-12-02",detailUrl:"projects/j1-crypto-intelligence.html"}
 };
@@ -216,7 +201,7 @@ if(masterworkButton){
  changeCaption();
  masterworkButton.addEventListener("click",()=>{
   const active=masterworks.querySelector(".masterworks-item.is-selected");
-  const map={calc:"j1calc",database:"localai",edge:"smarthome"};
+  const map={calc:"j1calc",database:"localai"};
   if(active&&map[active.dataset.work])open(map[active.dataset.work],masterworkButton);
  });
  document.addEventListener("jakhon:languagechange",changeCaption);
