@@ -170,12 +170,6 @@
         category:"ENGINEERING / LOCAL AI / DATA",
         headline:"LOCALAI: база, документы и ИИ в одной системе.",
         description:"Объединяет Local_DB, Core и Visual: реестры, OCR, поиск ККС, инженерные ответы. Пилот проходит приёмку."
-      },
-      edge: {
-        label:"REFERENCE ARCHITECTURE / PROTOTYPE",
-        category:"C++20 / MQTT / ESP32",
-        headline:"Разрабатываю свой умный дом.",
-        description:"Управление светом и климатом с телефона. Сейчас проектируются электронные компоненты и программная часть."
       }
     });
     const label = $("#mw-live-label");
@@ -228,7 +222,7 @@
       ["Обо мне","#about","Кто создаёт эти продукты"],
       ["Как это работает","#lab","Приложение · База · Local AI"],
       ["Направления","#services","Компетенции и специализации"],
-      ["Избранные системы","#masterworks","J1Calc · LOCALAI · Smart Home Edge"],
+      ["Избранные системы","#masterworks","J1Calc · LOCALAI"],
       ["Все проекты","#projects","6 проектов, поиск и фильтры"],
       ["Планы и релизы","#roadmap","Проекты до конца 2027 года"],
       
