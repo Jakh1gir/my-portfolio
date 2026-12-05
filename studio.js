@@ -17,6 +17,8 @@
   const selectedLabel = document.getElementById("selected-plan");
   const copyStatus = document.getElementById("copy-status");
   const extraInputs = Array.from(document.querySelectorAll(".motion-extras input[type=checkbox]"));
+  const presets = Array.from(document.querySelectorAll("[data-motion-seconds]"));
+  const paymentFill = document.getElementById("motion-payment-fill");
   let selectedPlan = "ultra";
 
   const dollars = amount => "$" + amount.toFixed(2);
@@ -44,6 +46,8 @@
     if (total) total.textContent = dollars(cost);
     if (deposit) deposit.textContent = dollars(generation);
     if (remainder) remainder.textContent = dollars(outstanding);
+    if (paymentFill) paymentFill.style.width = (generation / cost * 100).toFixed(2) + "%";
+    presets.forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.motionSeconds) === seconds)));
     planButtons.forEach(button => {
       const active = button.dataset.plan === selectedPlan;
       button.classList.toggle("is-selected", active);
@@ -82,6 +86,11 @@
   planButtons.forEach(button => button.addEventListener("click", () => {
     if (!Object.prototype.hasOwnProperty.call(rates, button.dataset.plan)) return;
     selectedPlan = button.dataset.plan;
+    render();
+  }));
+  presets.forEach(button => button.addEventListener("click", () => {
+    if (!durationInput) return;
+    durationInput.value = button.dataset.motionSeconds;
     render();
   }));
   durationInput?.addEventListener("input", render);
