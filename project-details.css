@@ -144,3 +144,24 @@
 @media(max-width:850px){.portfolio-pin{grid-template-columns:1fr}.portfolio-pin-visual{border-left:0;border-top:1px solid #294854}.portfolio-pin-schematic{max-width:none;min-height:195px;box-shadow:none}.portfolio-pin-glyph{font-size:65px;margin:5px 0}.portfolio-pin-statistics{margin-top:15px}}
 @media(max-width:570px){.portfolio-pin{margin-bottom:23px;border-radius:12px}.portfolio-pin-main{padding:21px 19px}.portfolio-pin-topline{margin-bottom:16px}.portfolio-pin h3{font-size:39px}.portfolio-pin-actions{width:100%;flex-direction:column;align-items:stretch}.portfolio-pin-actions>a{width:100%}.portfolio-pin-visual{padding:16px}.portfolio-pin-schematic{min-height:185px;padding:18px}.portfolio-pin-sequence{gap:5px;font-size:8px}.portfolio-pin-statistics strong{font-size:23px}.portfolio-pin-statistics small{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.portfolio-pin-actions>a{transition:none}.portfolio-pin-actions>a:hover{transform:none}}
+
+/* Curated portfolio 2026-12-05 */
+.art-localai{display:flex;align-items:center;justify-content:center;min-height:220px;padding:19px;background:radial-gradient(circle at 12% 12%,rgba(131,232,191,.19),transparent 48%),linear-gradient(130deg,#092c38,#164959)}
+.localai-visual{display:flex;flex-direction:column;justify-content:center;align-items:center;width:min(100%,350px);min-height:172px;padding:21px;border-radius:13px;border:1px solid rgba(157,240,218,.52);background:linear-gradient(140deg,#092731,#123f4d);box-shadow:0 14px 35px #061c2850;color:#effff9}
+.localai-visual-top{font:750 9px/1.5 Consolas,monospace;color:#97dcca;letter-spacing:.16em}
+.localai-visual>strong{font:900 clamp(40px,4.9vw,59px)/1 system-ui,sans-serif;letter-spacing:-.09em;color:#f6fffa;margin:13px 0}
+.localai-visual>strong span{color:#7ce7bf}
+.localai-connect{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:10px;font:800 10px/1.5 Consolas,monospace;color:#b9f3e2;letter-spacing:.06em}
+.localai-connect i{height:1px;width:17px;background:#75bdaf}
+.localai-visual>small{margin-top:14px;font:700 8px/1.5 Consolas,monospace;color:#8fbdc1;letter-spacing:.1em}
+.art-crypto{background:radial-gradient(circle at 85% 20%,rgba(153,223,201,.22),transparent 48%),linear-gradient(125deg,#183341,#143b45)!important;color:#e7fff6!important}
+.art-crypto strong{color:#e7fff6!important}
+.art-crypto small{color:#a7e9d9!important}
+.portfolio-pin--localai{border-color:#236b5b;background:linear-gradient(125deg,#0c3035,#173e45)}
+.portfolio-pin--localai .portfolio-pin-marker{background:#80f1c423;border-color:#74e4bb;color:#bfffe2}
+.portfolio-pin--localai .portfolio-pin-glyph{font-size:clamp(62px,8vw,108px)}
+.portfolio-pin--localai .portfolio-pin-statistics strong{font-size:clamp(17px,2vw,24px);letter-spacing:-.04em}
+.portfolio-pin--localai .portfolio-pin-statistics small{font-size:8px}
+.portfolio-pin--localai .portfolio-pin-primary{background:#8df4c9;color:#072d30}
+.portfolio-pin--localai .portfolio-pin-primary:hover{background:#c6ffe0}
+@media(max-width:570px){.art-localai{min-height:180px}.localai-visual{min-height:145px}.localai-visual>strong{font-size:42px}.portfolio-pin--localai .portfolio-pin-glyph{font-size:70px}}
