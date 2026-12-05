@@ -148,3 +148,17 @@
 
 /* Homepage Motion interactive controls */
 .motion-presets{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}.motion-presets .btn{min-width:3rem;padding:.55rem .8rem;font-size:.85rem}.motion-presets .btn[aria-pressed="true"]{background:#a7f3d0;color:#10231d;border-color:#a7f3d0}.motion-payment-bar{height:8px;border-radius:999px;background:rgba(128,128,128,.25);overflow:hidden;margin:.8rem 0}.motion-payment-bar span{display:block;height:100%;width:40%;background:#50d8b0;border-radius:inherit;transition:width .25s ease}.motion-plan{transition:transform .2s ease,border-color .2s ease}.motion-plan:focus-visible,.motion-presets button:focus-visible{outline:2px solid #50d8b0;outline-offset:3px}@media(hover:hover) and (prefers-reduced-motion:no-preference){.motion-plan:hover{transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){.motion-payment-bar span,.motion-plan{transition:none}}
+
+/* Motion: explicit foregrounds for light panels and readable mobile controls. */
+#motion .motion-presets .btn.btn-outline{color:#183b46;background:#fff;border-color:#78939a;font-weight:700;min-height:44px;opacity:1}
+#motion .motion-presets .btn.btn-outline[aria-pressed="true"]{color:#103b32;background:#a7f3d0;border-color:#21816c}
+#motion .motion-presets .btn.btn-outline:hover{border-color:#007e75}
+#motion .motion-plan:not(.is-selected)>small,#motion .duration-marks,#motion .includes-grid p{color:#425d66}
+#motion .motion-plan:not(.is-selected)>span{color:#276b65}
+#motion .motion-plan.is-selected>small{color:#d0ebe7}
+#motion .calc-inputs{color:#183b46}
+#motion .calc-output p,#motion .calc-output small,#motion .calc-remainder span{color:#d0e4e8}
+#motion .motion-extras label{font-size:14px;line-height:1.5}
+#motion .motion-extras input{flex-shrink:0;color-scheme:light}
+@media(max-width:900px){#motion .motion-calc{grid-template-columns:minmax(0,1fr)}#motion .includes-grid{grid-template-columns:minmax(0,1fr)}#motion .calc-inputs,#motion .calc-output{padding:clamp(20px,5vw,36px)}}
+@media(max-width:480px){#motion .motion-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}#motion .motion-presets .btn{min-width:0;padding:8px 2px;font-size:12px}#motion .motion-plan>small,#motion .includes-grid p,#motion .calc-output p{font-size:13px}#motion .duration-marks{font-size:12px}#motion .motion-extras legend{grid-column:auto}}
