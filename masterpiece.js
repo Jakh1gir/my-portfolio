@@ -166,10 +166,10 @@
         description:"Расчёты и сохранение результатов прямо на Android."
       },
       database: {
-        label:"INTERACTIVE CONCEPT / LOCAL_DB",
-        category:"DATA PLATFORM / ON-PREMISE",
-        headline:"Записи, документы и задачи в одной программе.",
-        description:"Локальная база: поиск, сроки проверки, история изменений и Excel. Бета работает."
+        label:"INTERACTIVE CONCEPT / LOCALAI",
+        category:"ENGINEERING / LOCAL AI / DATA",
+        headline:"LOCALAI: база, документы и ИИ в одной системе.",
+        description:"Объединяет Local_DB, Core и Visual: реестры, OCR, поиск ККС, инженерные ответы. Пилот проходит приёмку."
       },
       edge: {
         label:"REFERENCE ARCHITECTURE / PROTOTYPE",
@@ -228,7 +228,7 @@
       ["Обо мне","#about","Кто создаёт эти продукты"],
       ["Как это работает","#lab","Приложение · База · Local AI"],
       ["Направления","#services","Компетенции и специализации"],
-      ["Избранные системы","#masterworks","J1Calc · Local_DB · Smart Home Edge"],
+      ["Избранные системы","#masterworks","J1Calc · LOCALAI · Smart Home Edge"],
       ["Все проекты","#projects","10 проектов, поиск и фильтры"],
       ["Планы и релизы","#roadmap","Проекты до конца 2027 года"],
       
