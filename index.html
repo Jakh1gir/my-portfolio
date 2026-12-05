@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="robot-guide.css?v=10">
   <script src="robot-guide.js?v=10" defer></script>
-  <script src="script.js" defer></script>
+  <script src="script.js" defer></script><script src="studio.js" defer></script>
   <title>Jahongir Jurayev (Juraev) — программист в Ташкенте | JAKHON.UZ</title>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://jakhon.uz/#website","url":"https://jakhon.uz/","name":"JAKHON.UZ","alternateName":["JakhonUZ","Jahongir Jurayev"],"inLanguage":["ru","en","uz"]},{"@type":"WebPage","@id":"https://jakhon.uz/#webpage","url":"https://jakhon.uz/","dateModified":"2026-12-05","name":"Jahongir Jurayev (Juraev) — программист в Ташкенте","isPartOf":{"@id":"https://jakhon.uz/#website"},"about":{"@id":"https://jakhon.uz/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://jakhon.uz/image/developer-portrait.png"}},{"@type":"Person","name":"Jahongir Juraev","url":"https://jakhon.uz/","jobTitle":"Разработчик программного обеспечения","description":"Программные продукты, Android-приложения, локальные базы данных, AI-помощники, Telegram-боты и AI-видео","telephone":["+998943544423","+998970434423"],"sameAs":["https://github.com/Jakh1gir","https://www.instagram.com/jakhon.uz/","https://t.me/jakhon_UZ"],"@id":"https://jakhon.uz/#person","alternateName":["Jahongir Jurayev","Жахонгир Жураев","JakhonUZ"],"image":"https://jakhon.uz/image/developer-portrait.png","homeLocation":{"@type":"Place","name":"Ташкент, Узбекистан"},"knowsAbout":["Разработка программного обеспечения","Android-приложения","Telegram-боты","Локальные базы данных","Локальный искусственный интеллект"],"mainEntityOfPage":{"@id":"https://jakhon.uz/#webpage"}}]}</script>
 <link rel="stylesheet" href="extras.css">
@@ -425,7 +425,40 @@
       </div>
     </section>
 
-    <section class="studio-teaser"><div class="container teaser-layout"><div><div class="section-label">AI MOTION / JAKHONUZ AI PRODUCTION</div><h2>Реклама, cinematic<br>и видео с AI.</h2><p>Ultra $3.5/сек · High $2.5/сек · Medium $1.5/сек · Low $0.8/сек. Калькулятор цены, предоплаты и готовая заявка.</p></div><a class="btn btn-primary" href="studio.html#motion">Рассчитать AI-видео ↗</a></div></section><section class="section pricing-section" id="pricing">
+    <section class="section studio-section" id="motion"><div class="container">
+<div class="section-label"><span>01</span> AI VIDEO CONTENT / RUNWAY</div>
+<h2>Кадры, которые<br>работают на вашу идею<span class="accent-dot">.</span></h2>
+<p class="studio-intro">Видео для рекламы, Reels, Shorts, анимации и мультфильмов. Выберите качество и длительность — калькулятор покажет общую цену и предоплату. Дополнительные услуги рассчитываются отдельно.</p>
+<div class="motion-plans" role="group" aria-label="Выбор тарифа">
+<button type="button" class="motion-plan is-selected" data-plan="ultra" aria-pressed="true"><span>01 / CINEMATIC</span><strong>Ultra</strong><small>Максимальная детализация, cinematic-качество</small><b>$3.5 <em>/ сек</em></b><small>Генерация: $1.4 / сек</small></button>
+<button type="button" class="motion-plan" data-plan="high" aria-pressed="false"><span>02 / PREMIUM</span><strong>High</strong><small>Высокое качество и плавная анимация</small><b>$2.5 <em>/ сек</em></b><small>Генерация: $1 / сек</small></button>
+<button type="button" class="motion-plan" data-plan="medium" aria-pressed="false"><span>03 / BALANCED</span><strong>Medium</strong><small>Баланс цены и качества</small><b>$1.5 <em>/ сек</em></b><small>Генерация: $0.6 / сек</small></button>
+<button type="button" class="motion-plan" data-plan="low" aria-pressed="false"><span>04 / ESSENTIAL</span><strong>Low</strong><small>Простая AI-генерация</small><b>$0.8 <em>/ сек</em></b><small>Генерация: $0.4 / сек</small></button>
+</div>
+<div class="motion-calc"><div class="calc-inputs">
+<div class="section-label">LIVE ESTIMATE / USD</div><h3>Сколько стоит<br>ваш ролик?</h3>
+<div class="duration-heading"><label for="video-duration">Длительность видео</label><strong><output id="duration-value" for="video-duration">20</output> сек</strong></div>
+<input id="video-duration" type="range" min="5" max="120" step="5" value="20"><div class="motion-presets" role="group" aria-label="Длительность видео"><button type="button" class="btn btn-outline" data-motion-seconds="5" aria-pressed="false">5 s</button><button type="button" class="btn btn-outline" data-motion-seconds="15" aria-pressed="false">15 s</button><button type="button" class="btn btn-outline" data-motion-seconds="30" aria-pressed="false">30 s</button><button type="button" class="btn btn-outline" data-motion-seconds="60" aria-pressed="false">60 s</button><button type="button" class="btn btn-outline" data-motion-seconds="120" aria-pressed="false">120 s</button></div>
+<div class="duration-marks"><span>5 секунд</span><span>60 секунд</span><span>120 секунд</span></div>
+<fieldset class="motion-extras"><legend>Дополнительные услуги</legend>
+<label><input type="checkbox" value="Озвучка"> Озвучка (+$10)</label>
+<label><input type="checkbox" value="Субтитры"> Субтитры</label>
+<label><input type="checkbox" value="Саунд-дизайн"> Саунд-дизайн</label>
+<label><input type="checkbox" value="Анимация логотипа"> Анимация логотипа</label>
+</fieldset></div>
+<div class="calc-output" aria-live="polite"><span>ВЫБРАННЫЙ ТАРИФ / <strong id="selected-plan">ULTRA</strong></span>
+<div class="calc-total"><small>Общая стоимость видео</small><strong id="video-total">$70.00</strong></div>
+<div class="calc-total deposit"><small>Предоплата на генерацию</small><strong id="video-deposit">$28.00</strong></div>
+<div class="motion-payment-bar" aria-hidden="true"><span id="motion-payment-fill"></span></div><div class="calc-remainder"><span>Остаток после предоплаты</span><b id="video-remainder">$42.00</b></div>
+<p>Цена = ставка тарифа × секунды. Предоплата = ставка генерации × секунды. Озвучка: +$10 к общей стоимости. Остальные дополнительные услуги рассчитываются отдельно.</p>
+<button class="btn btn-primary" type="button" id="motion-order">Заказать по расчёту ↗</button>
+<button class="btn btn-outline" type="button" id="motion-copy">Скопировать расчёт</button>
+<span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+</div></div>
+<div class="includes-grid"><div><strong>В стоимость входит</strong><p>AI Video Generation, монтаж сцен, cinematic style, цветокоррекция, motion effects, экспорт для TikTok / Instagram / YouTube.</p></div><div><strong>Дополнительные услуги</strong><p>Озвучка — $10 за заказ. Субтитры, саунд-дизайн и анимация логотипа — по отдельной оценке.</p></div><div><strong>Связаться и заказать</strong><p>Telegram: <a target="_blank" rel="noopener noreferrer" href="https://t.me/JakhonUZ">@JakhonUZ ↗</a>. Условия и сроки согласуются до генерации.</p></div></div>
+</div></section>
+
+<section class="section pricing-section" id="pricing">
       <div class="container">
         <div class="section-head-inline">
           <div><div class="section-label"><span>05</span> SERVICES / PRICING</div><h2>Прозрачный ориентир<br>по стоимости<span class="accent-dot">.</span></h2></div>
