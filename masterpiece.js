@@ -218,29 +218,20 @@
     const search = $("#command-input",command);
     const list = $("#command-list",command);
     const categories = [
-      ["Начало","#top","Главный экран · Манифест"],
-      ["Обо мне","#about","Кто создаёт эти продукты"],
-      ["Как это работает","#lab","Приложение · База · Local AI"],
-      ["Направления","#services","Компетенции и специализации"],
-      ["Избранные системы","#masterworks","J1Calc · LOCALAI"],
-      ["Все проекты","#projects","6 проектов, поиск и фильтры"],
-      ["Планы и релизы","#roadmap","Проекты до конца 2027 года"],
-      
-      ["Стоимость услуг","#pricing","Ориентировочный прайс"],
+      ["Проекты","#projects","Что сделано и что осталось"],
+      ["Канал и боты","#telegram","Telegram"],
+      ["Услуги","#services","Программы, приложения, боты, сайты"],
+      ["AI-видео","#motion","Калькулятор стоимости ролика"],
+      ["Цены","#pricing","Ориентировочный прайс"],
+      ["Обо мне","#about","Jahongir Juraev"],
       ["Контакты","#contacts","Телефон · Telegram · Instagram"],
-      ["AI Motion Studio","studio.html#motion","Runway · Видеокалькулятор"],
-      ["Telegram-боты","studio.html#bots","AI · Новости · Интеграции"],
       ["Открыть GitHub","https://github.com/Jakh1gir","Публичные репозитории"]
     ];
-    const projects = $$(".project-card").map(card=>{
-      const name=$("h3",card)?.textContent?.trim();
-      return name ? [name,"#projects",$(".project-type",card)?.textContent?.trim() || "Проект",true] : null;
+    const projects = $$(".project-card,.upcoming-card").map(card=>{
+      const name=$("h3,h4",card)?.textContent?.trim();
+      return name ? [name,"#"+(card.id||"projects"),$(".case-status,.upcoming-state",card)?.textContent?.trim() || "Проект"] : null;
     }).filter(Boolean);
-    const futureItems = $(".upcoming-card").map(card=>{
-      const name=$("h4",card)?.textContent?.trim();
-      return name ? [name,"#roadmap",$(".upcoming-state",card)?.textContent?.trim()||"Планы"] : null;
-    }).filter(Boolean);
-    const allItems = [...categories,...projects,...futureItems];
+    const allItems = [...categories,...projects];
     const tr = value => window.JakhonI18n?.translate(value) ?? value;
     let filtered = [];
     let activeIndex = 0;
@@ -268,7 +259,7 @@
     }
     function render(query=""){
       const q=query.trim().toLocaleLowerCase("ru-RU");
-      filtered=allItems.filter(item=>(tr(item[0])+" "+tr(item[2])+" "+item[0]+" "+item[2]).toLocaleLowerCase().includes(q)).slice(0,12);
+      filtered=allItems.filter(item=>(tr(item[0])+" "+tr(item[2])+" "+item[0]+" "+item[2]).toLocaleLowerCase().includes(q)).slice(0,20);
       activeIndex=0;
       list.replaceChildren();
       if (!filtered.length) {

@@ -1,10 +1,29 @@
-/* JAKHON — verified public project dossiers, 2026-12-05. Private source links omitted. */
+/* JAKHON — verified public project dossiers, 2026-12-22. Private source links omitted. */
 (() => {
 "use strict";
 const L=(ru,en,uz)=>({ru,en,uz});
 const S=(stage,ru,en,uz)=>({stage,label:L(ru,en,uz)});
 const D=(title,area,status,summary,why,features,steps,stack,release=null,url=null)=>({title,area,status,summary,why,features,steps,stack,release,url});
 const projects={
+secretly:D("Secretly","TELEGRAM / PRIVACY","development",
+L("Telegram-бот и мини-приложение о приватном общении. Рабочая версия собирается и тестируется локально, публичного бота пока нет.","A Telegram bot and mini app about private communication. A working version is built and tested locally; there is no public bot yet.","Shaxsiy muloqot uchun Telegram bot va mini ilova. Ishchi versiya lokal sinovda, ommaviy bot hali yo‘q."),
+L("Подробности раскрою к запуску.","Details will be shared at launch.","Tafsilotlar ishga tushirishda e’lon qilinadi."),
+[L("Сервер, веб-интерфейс и пульт модерации","Server, web interface and moderation desk","Server, veb-interfeys va moderatsiya pulti"),
+L("Приглашения и лимиты для закрытой беты","Invitations and limits for a closed beta","Yopiq beta uchun takliflar va limitlar")],
+[S("now","Разработка и автоматические тесты","Development and automated tests","Ishlab chiqish va avtomatik testlar"),
+S("next","Подключить живого бота и пройти сквозную проверку","Connect the live bot and pass end-to-end checks","Botni ulash va to‘liq tekshiruvdan o‘tkazish"),
+S("target","Открыть бота для всех; дата не объявлена","Open the bot to everyone, no date announced","Botni hammaga ochish, sana e’lon qilinmagan")],
+["Python","FastAPI","Telegram Mini App"]),
+mejdunami:D("MejduNami","TELEGRAM / COUPLES","development",
+L("Telegram-приложение для пар: общий план, викторина и закрытый чат. Сейчас это ранняя сборка 0.11.3 для закрытой проверки.","A Telegram app for couples: a shared plan, a quiz and a private chat. Currently early build 0.11.3 for closed testing.","Juftliklar uchun Telegram ilova: umumiy reja, viktorina va yopiq chat. Hozir yopiq sinov uchun 0.11.3 dastlabki versiya."),
+L("Помочь двоим договариваться о планах и лучше узнавать друг друга.","Help two people agree on plans and get to know each other better.","Ikki kishiga rejalarni kelishish va bir-birini yaxshiroq bilishga yordam berish."),
+[L("Приглашение партнёра с подтверждением","Partner invitation with confirmation","Tasdiqlash bilan juftni taklif qilish"),
+L("Предложения на вечер и общий план","Evening ideas and a shared plan","Kechki takliflar va umumiy reja"),
+L("Викторина и шифрованный чат, 9 языков","Quiz and encrypted chat, 9 languages","Viktorina va shifrlangan chat, 9 til")],
+[S("now","Ранняя сборка 0.11.3","Early build 0.11.3","Dastlabki versiya 0.11.3"),
+S("next","Завершить защиту и приёмку","Finish security work and acceptance","Himoya va qabul sinovini yakunlash"),
+S("target","Открыть бота для всех; дата не объявлена","Open the bot to everyone, no date announced","Botni hammaga ochish, sana e’lon qilinmagan")],
+["JavaScript","SQLite","Telegram Mini App"]),
 localai:D("LOCALAI","ENGINEERING / LOCAL DATA / AI / VISION","prototype",
 L("LOCALAI — единый инженерный продукт вместо Local_DB, Core и Visual. В пилотном ПО объединены реестры ККС и П/Н, документы, Excel, OCR, локальный ИИ, права доступа и резервные копии. Полная Windows-приёмка ещё продолжается.",
 "LOCALAI is one engineering platform replacing the former Local_DB, Core and Visual modules. Its pilot combines KKS and part-number registries, documents, Excel, OCR, local AI, role-based access and backups. Full Windows acceptance remains ongoing.",
@@ -80,7 +99,9 @@ S("target","Без обещаний доходности и даты публи�
 ["Data","On-chain","AI"],L("Концепция · ТЗ 2.0","Concept · Spec 2.0","Konsept · TZ 2.0"))
 };
 const metadata={
-localai:{lastCommit:"2026-12-05",detailUrl:"projects/localai.html",manualUrl:"documents/LOCALAI-instrukciya.pdf"},
+secretly:{lastCommit:"2026-12-19"},
+mejdunami:{lastCommit:"2026-12-06"},
+localai:{lastCommit:"2026-12-21",detailUrl:"projects/localai.html",manualUrl:"documents/LOCALAI-instrukciya.pdf"},
 j1calc:{lastCommit:"2026-11-14",detailUrl:"projects/j1calc.html"},
 kipshop:{lastCommit:"2026-11-04",detailUrl:"projects/kipshop.html",previewUrl:"https://kipshop.vercel.app/"},
 mediapilot:{lastCommit:"2026-12-02",detailUrl:"projects/mediapilot-ai.html"},
@@ -111,11 +132,11 @@ contact:L("Обсудить проект","Discuss this project","Loyihani muhok
 studio:L("Открыть страницу сервиса","Open service page","Xizmat sahifasini ochish"),
 close:L("Закрыть подробности","Close details","Tafsilotlarni yopish"),
 intro:L("Подробное описание проекта","Project details","Loyiha haqida batafsil"),
-expand:L("Подробнее и roadmap","Details & roadmap","Tafsilotlar va rivojlanish rejasi"),
+expand:L("Подробнее","Details","Batafsil"),
 lastCommit:L("Последний коммит:","Last commit:","So‘nggi commit:"),
-preview:L("Временный сайт KIPSHOP ↗","Temporary KIPSHOP preview ↗","KIPSHOP vaqtinchalik sayti ↗"),
-manual:L("Инструкция LOCALAI · PDF ↗","LOCALAI user guide · PDF ↗","LOCALAI qo‘llanmasi · PDF ↗"),
-details:L("Страница проекта ↗","Project page ↗","Loyiha sahifasi ↗")
+preview:L("Временный сайт KIPSHOP ","Temporary KIPSHOP preview ","KIPSHOP vaqtinchalik sayti "),
+manual:L("Инструкция LOCALAI · PDF ","LOCALAI user guide · PDF ","LOCALAI qo‘llanmasi · PDF "),
+details:L("Страница проекта ","Project page ","Loyiha sahifasi ")
 };
 const dlg=document.getElementById("project-detail-dialog");
 if(!dlg)return;
@@ -197,7 +218,7 @@ document.addEventListener("jakhon:languagechange",()=>{
 const masterworks=document.querySelector?.("[data-masterworks]");
 const masterworkButton=masterworks?.querySelector(".mw-detail");
 if(masterworkButton){
- const changeCaption=()=>{masterworkButton.textContent=local(ui.expand)+" ↗";};
+ const changeCaption=()=>{masterworkButton.textContent=local(ui.expand)+" ";};
  changeCaption();
  masterworkButton.addEventListener("click",()=>{
   const active=masterworks.querySelector(".masterworks-item.is-selected");

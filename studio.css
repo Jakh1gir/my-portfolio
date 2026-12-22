@@ -1,0 +1,15 @@
+/* AI video and bots page, on top of home.css */
+.studio-header-block{padding:clamp(28px,4.4vw,64px) 0 clamp(36px,5vw,72px)}
+.studio-header-block h1{font-size:clamp(2.6rem,7.1vw,7rem);letter-spacing:-.05em;line-height:.98;font-weight:680}.studio-header-block h1 em{font-style:normal}
+.studio-header-block p{color:var(--soft);font-size:clamp(17px,1.45vw,21px);max-width:44em;margin-top:28px}
+.studio-header-block .btn{margin-top:26px}
+.studio-subnav{display:none}
+.bot-studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bot-studio-card{background:var(--bg);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:10px}
+.bot-studio-card h3{font-size:25px}.bot-studio-card p{color:var(--soft)}.bot-status{margin-top:auto;padding-top:8px;font-weight:600;font-size:16px}
+#order{background:var(--bg)}
+.quote-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px}.quote-form .full,.quote-note,.quote-status{grid-column:1/-1}
+.field label{display:block;font-weight:600;margin-bottom:8px}.field input,.field select,.field textarea{width:100%;min-height:54px;border:1px solid #a9b1bb;border-radius:12px;background:#fff;padding:12px 16px;font:inherit}.field textarea{min-height:160px}
+.quote-note{color:var(--soft);font-size:15.5px}
+.footer{padding-top:44px}.footer-main{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 40px;padding-bottom:28px}.footer-brand{color:#fff;font-weight:750;text-decoration:none}.footer-links{display:flex;flex-wrap:wrap;gap:4px 22px}.footer-links a{text-decoration:none;padding:5px 0}
+@media(max-width:800px){.bot-studio-grid,.quote-form{grid-template-columns:minmax(0,1fr)}}
+.studio-header-block .btn{margin:26px 12px 0 0}
