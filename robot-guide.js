@@ -1,84 +1,50 @@
 (() => {
   "use strict";
+  const BASE = new URL(".", document.currentScript?.src || location.href);
 
-  // Decorative guide with one accessible button. The site keeps native anchor navigation.
+  // Robot guide «Джо»: a flight engine that never covers text, plus a character layer
+  // (speech, moods, menu, site tour, reactions to the page). Navigation stays native.
   const main = document.querySelector("main");
   if (!main || document.getElementById("jakhon-robot")) return;
 
   const robot = document.createElement("div");
   robot.id = "jakhon-robot";
-  robot.className = "jakhon-robot jakhon-robot--aero";
+  robot.className = "jakhon-robot";
   robot.innerHTML = [
-    '<button class="jakhon-robot__button" type="button" aria-label="Поздороваться с Aero Orb" title="Нажми на Aero Orb">',
+    '<button class="jakhon-robot__button" type="button">',
     "<svg class=\"jakhon-robot__art\" viewBox=\"0 0 74 96\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\">",
     "<defs>",
-    "<radialGradient id=\"aero-shell\" cx=\".25\" cy=\".14\" r=\".96\">",
-    "<stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".36\" stop-color=\"#e3ffff\"/>",
-    "<stop offset=\".68\" stop-color=\"#a6d7e0\"/><stop offset=\"1\" stop-color=\"#467e9b\"/>",
-    "</radialGradient>",
-    "<linearGradient id=\"aero-edge\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">",
-    "<stop stop-color=\"#fff\" stop-opacity=\".9\"/><stop offset=\".46\" stop-color=\"#adf0ed\" stop-opacity=\".12\"/>",
-    "<stop offset=\"1\" stop-color=\"#25546a\" stop-opacity=\".66\"/>",
-    "</linearGradient>",
-    "<linearGradient id=\"aero-visor\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">",
-    "<stop stop-color=\"#133e53\"/><stop offset=\".65\" stop-color=\"#092334\"/><stop offset=\"1\" stop-color=\"#061826\"/>",
-    "</linearGradient>",
-    "<radialGradient id=\"aero-eye\"><stop stop-color=\"#e7fff9\"/><stop offset=\".35\" stop-color=\"#8dffe7\"/><stop offset=\"1\" stop-color=\"#36c9b6\"/></radialGradient>",
-    "<linearGradient id=\"aero-jet\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">",
-    "<stop stop-color=\"#e5fff9\"/><stop offset=\".38\" stop-color=\"#7afae1\"/>",
-    "<stop offset=\"1\" stop-color=\"#27c3ed\" stop-opacity=\"0\"/>",
-    "</linearGradient>",
-    "<filter id=\"aero-soft\"><feGaussianBlur stdDeviation=\"1.1\"/></filter>",
+    "<linearGradient id=\"jr-shell\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#dde3ea\"/></linearGradient>",
+    "<linearGradient id=\"jr-jet\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop class=\"jr-jet-a\" offset=\"0\"/><stop class=\"jr-jet-b\" offset=\"1\"/></linearGradient>",
     "</defs>",
-    "<ellipse class=\"jr-shadow\" cx=\"37\" cy=\"91\" rx=\"20\" ry=\"2.2\" fill=\"#001926\" opacity=\".24\"/>",
-    "<g class=\"jr-thruster\">",
-    "<path d=\"M25 74 Q19 86 23 96 Q30 90 33 76Z\" fill=\"url(#aero-jet)\"/>",
-    "<path d=\"M49 74 Q55 86 51 96 Q44 90 41 76Z\" fill=\"url(#aero-jet)\"/>",
-    "<ellipse cx=\"37\" cy=\"86\" rx=\"18\" ry=\"5\" fill=\"#54fff0\" opacity=\".4\" filter=\"url(#aero-soft)\"/>",
-    "</g>",
-    "<g class=\"jr-leg jr-leg-left\">",
-    "<path d=\"M28 68 L25 88\" stroke=\"#9ecdd9\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>",
-    "<path d=\"M21 90 Q25 88 32 90\" stroke=\"#dffeff\" stroke-width=\"3.1\" stroke-linecap=\"round\" fill=\"none\"/>",
-    "</g>",
-    "<g class=\"jr-leg jr-leg-right\">",
-    "<path d=\"M46 68 L49 88\" stroke=\"#9ecdd9\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>",
-    "<path d=\"M42 90 Q49 88 53 90\" stroke=\"#dffeff\" stroke-width=\"3.1\" stroke-linecap=\"round\" fill=\"none\"/>",
-    "</g>",
-    "<g class=\"jr-arm jr-arm-left\">",
-    "<path d=\"M12 43 L3 43\" stroke=\"#6ca5b2\" stroke-width=\"4.8\" stroke-linecap=\"round\"/>",
-    "<circle cx=\"7\" cy=\"43\" r=\"3.1\" fill=\"#28586a\" stroke=\"#9ae9e6\" stroke-width=\"1\"/>",
-    "<g class=\"jr-rotor jr-rotor-left\">",
-    "<ellipse cx=\"7\" cy=\"40\" rx=\"8\" ry=\"2\" fill=\"#88ffff\" opacity=\".45\"/>",
-    "<path d=\"M1 40 H13\" stroke=\"#9bffef\" stroke-width=\"2\" stroke-linecap=\"round\"/>",
-    "</g>",
-    "</g>",
-    "<g class=\"jr-arm jr-arm-right\">",
-    "<path d=\"M62 43 L71 43\" stroke=\"#6ca5b2\" stroke-width=\"4.8\" stroke-linecap=\"round\"/>",
-    "<circle cx=\"67\" cy=\"43\" r=\"3.1\" fill=\"#28586a\" stroke=\"#9ae9e6\" stroke-width=\"1\"/>",
-    "<g class=\"jr-rotor jr-rotor-right\">",
-    "<ellipse cx=\"67\" cy=\"40\" rx=\"8\" ry=\"2\" fill=\"#88ffff\" opacity=\".45\"/>",
-    "<path d=\"M61 40 H73\" stroke=\"#9bffef\" stroke-width=\"2\" stroke-linecap=\"round\"/>",
-    "</g>",
-    "</g>",
+    "<ellipse class=\"jr-shadow\" cx=\"37\" cy=\"91.5\" rx=\"17\" ry=\"2.4\" fill=\"#0a0e14\" opacity=\".22\"/>",
+    "<g class=\"jr-thruster\"><path d=\"M30 80 Q26 89 37 96 Q48 89 44 80Z\" fill=\"url(#jr-jet)\"/><path d=\"M33.5 80 Q32 86 37 91 Q42 86 40.5 80Z\" fill=\"#fff\" opacity=\".85\"/></g>",
+    "<g class=\"jr-all\">",
+    "<g class=\"jr-leg jr-leg-left\"><rect x=\"27\" y=\"73\" width=\"7\" height=\"13\" rx=\"3.5\" fill=\"url(#jr-shell)\" stroke=\"#14171c\" stroke-width=\"1.8\"/><rect x=\"23.5\" y=\"83.5\" width=\"12\" height=\"6\" rx=\"3\" fill=\"#14171c\"/></g>",
+    "<g class=\"jr-leg jr-leg-right\"><rect x=\"40\" y=\"73\" width=\"7\" height=\"13\" rx=\"3.5\" fill=\"url(#jr-shell)\" stroke=\"#14171c\" stroke-width=\"1.8\"/><rect x=\"38.5\" y=\"83.5\" width=\"12\" height=\"6\" rx=\"3\" fill=\"#14171c\"/></g>",
+    "<g class=\"jr-arm jr-arm-left\"><rect x=\"11.5\" y=\"58\" width=\"7\" height=\"17\" rx=\"3.5\" fill=\"url(#jr-shell)\" stroke=\"#14171c\" stroke-width=\"1.8\"/><circle cx=\"15\" cy=\"76\" r=\"3.7\" fill=\"#14171c\"/></g>",
+    "<g class=\"jr-arm jr-arm-right\"><rect x=\"55.5\" y=\"58\" width=\"7\" height=\"17\" rx=\"3.5\" fill=\"url(#jr-shell)\" stroke=\"#14171c\" stroke-width=\"1.8\"/><circle cx=\"59\" cy=\"76\" r=\"3.7\" fill=\"#14171c\"/></g>",
+    "<g class=\"jr-body\"><rect x=\"21\" y=\"55\" width=\"32\" height=\"23\" rx=\"10\" fill=\"url(#jr-shell)\" stroke=\"#14171c\" stroke-width=\"1.8\"/><circle cx=\"37\" cy=\"67.5\" r=\"5.2\" fill=\"#14171c\"/><circle class=\"jr-core jr-fill\" cx=\"37\" cy=\"67.5\" r=\"3\"/></g>",
     "<g class=\"jr-head\">",
-    "<circle class=\"jr-hull\" cx=\"37\" cy=\"42\" r=\"29\" fill=\"url(#aero-shell)\" stroke=\"#e1ffff\" stroke-width=\"1.2\"/>",
-    "<path d=\"M51 18 C66 29 67 53 52 64 Q64 45 51 18Z\" fill=\"url(#aero-edge)\" opacity=\".7\"/>",
-    "<path d=\"M18 30 Q25 17 40 16\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".78\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>",
-    "<path d=\"M17 54 Q25 67 46 67\" fill=\"none\" stroke=\"#75d6dc\" stroke-opacity=\".3\" stroke-width=\".9\"/>",
-    "<rect x=\"14\" y=\"30\" width=\"46\" height=\"28\" rx=\"13\" fill=\"url(#aero-visor)\" stroke=\"#50a4ad\" stroke-width=\"1\"/>",
-    "<path d=\"M22 33 H49\" stroke=\"#adfff2\" stroke-opacity=\".2\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>",
-    "<g class=\"jr-eye jr-eye-left\">",
-    "<rect x=\"23\" y=\"37\" width=\"8.2\" height=\"12\" rx=\"4.1\" fill=\"url(#aero-eye)\"/>",
-    "<circle class=\"jr-iris\" cx=\"25.5\" cy=\"39.5\" r=\"1.6\" fill=\"#f9ffff\"/>",
+    "<g class=\"jr-antenna\"><path d=\"M37 13 V6\" stroke=\"#14171c\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle class=\"jr-led jr-fill\" cx=\"37\" cy=\"4.6\" r=\"3.3\" stroke=\"#14171c\" stroke-width=\"1.5\"/></g>",
+    "<rect x=\"3.5\" y=\"27\" width=\"6\" height=\"13\" rx=\"3\" fill=\"#14171c\"/><rect x=\"64.5\" y=\"27\" width=\"6\" height=\"13\" rx=\"3\" fill=\"#14171c\"/>",
+    "<rect x=\"8\" y=\"12\" width=\"58\" height=\"45\" rx=\"20\" fill=\"url(#jr-shell)\" stroke=\"#14171c\" stroke-width=\"2\"/>",
+    "<path d=\"M19 17.5 Q28 13.6 40 14\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>",
+    "<rect x=\"13.5\" y=\"20.5\" width=\"47\" height=\"29\" rx=\"13\" fill=\"#14171c\"/>",
+    "<path d=\"M21 25.5 Q37 22 53 25.5\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".14\" stroke-width=\"2\" stroke-linecap=\"round\"/>",
+    "<ellipse class=\"jr-blush\" cx=\"15.5\" cy=\"52.6\" rx=\"3.2\" ry=\"1.7\" fill=\"#ff8fa3\"/><ellipse class=\"jr-blush\" cx=\"58.5\" cy=\"52.6\" rx=\"3.2\" ry=\"1.7\" fill=\"#ff8fa3\"/>",
+    "<g class=\"jr-gaze\">",
+    "<g class=\"jr-face jr-face--normal\"><g class=\"jr-eye\"><rect class=\"jr-fill\" x=\"23.3\" y=\"26.5\" width=\"8.4\" height=\"12.6\" rx=\"4.2\"/><circle cx=\"25.7\" cy=\"29.7\" r=\"1.4\" fill=\"#fff\"/></g><g class=\"jr-eye\"><rect class=\"jr-fill\" x=\"42.3\" y=\"26.5\" width=\"8.4\" height=\"12.6\" rx=\"4.2\"/><circle cx=\"44.7\" cy=\"29.7\" r=\"1.4\" fill=\"#fff\"/></g><path class=\"jr-line jr-mouth\" d=\"M33 43 Q37 46 41 43\" stroke-width=\"1.8\"/></g>",
+    "<g class=\"jr-face jr-face--happy\"><path class=\"jr-line\" d=\"M23 35.5 Q27.5 27.5 32 35.5\" stroke-width=\"3\"/><path class=\"jr-line\" d=\"M42 35.5 Q46.5 27.5 51 35.5\" stroke-width=\"3\"/><path class=\"jr-fill jr-mouth\" d=\"M32 41.6 Q37 48 42 41.6Z\"/></g>",
+    "<g class=\"jr-face jr-face--wink\"><path class=\"jr-line\" d=\"M23 35.5 Q27.5 27.5 32 35.5\" stroke-width=\"3\"/><rect class=\"jr-fill\" x=\"42.3\" y=\"26.5\" width=\"8.4\" height=\"12.6\" rx=\"4.2\"/><circle cx=\"44.7\" cy=\"29.7\" r=\"1.4\" fill=\"#fff\"/><path class=\"jr-line jr-mouth\" d=\"M33 43 Q37 46.6 41 43\" stroke-width=\"1.8\"/></g>",
+    "<g class=\"jr-face jr-face--love\"><path d=\"M27.5 38.2 C21.2 33.6 22.8 27.6 27.5 30.6 C32.2 27.6 33.8 33.6 27.5 38.2Z\" fill=\"#ff5d7a\"/><path d=\"M46.5 38.2 C40.2 33.6 41.8 27.6 46.5 30.6 C51.2 27.6 52.8 33.6 46.5 38.2Z\" fill=\"#ff5d7a\"/><path class=\"jr-line jr-mouth\" d=\"M33 43 Q37 46.6 41 43\" stroke-width=\"1.8\"/></g>",
+    "<g class=\"jr-face jr-face--wow\"><circle class=\"jr-line\" cx=\"27.5\" cy=\"33\" r=\"5\" stroke-width=\"2.4\"/><circle class=\"jr-fill\" cx=\"27.5\" cy=\"33\" r=\"1.9\"/><circle class=\"jr-line\" cx=\"46.5\" cy=\"33\" r=\"5\" stroke-width=\"2.4\"/><circle class=\"jr-fill\" cx=\"46.5\" cy=\"33\" r=\"1.9\"/><ellipse class=\"jr-fill\" cx=\"37\" cy=\"44\" rx=\"2.3\" ry=\"2.7\"/></g>",
+    "<g class=\"jr-face jr-face--sleepy\"><path class=\"jr-line\" d=\"M23.5 33.5 Q27.5 36.6 31.5 33.5\" stroke-width=\"2.4\"/><path class=\"jr-line\" d=\"M42.5 33.5 Q46.5 36.6 50.5 33.5\" stroke-width=\"2.4\"/><path class=\"jr-line\" d=\"M35 44 H39\" stroke-width=\"1.8\"/></g>",
+    "<g class=\"jr-face jr-face--dizzy\"><path class=\"jr-line\" d=\"M24 29.5 L31 36.5 M31 29.5 L24 36.5\" stroke-width=\"2.4\"/><path class=\"jr-line\" d=\"M43 29.5 L50 36.5 M50 29.5 L43 36.5\" stroke-width=\"2.4\"/><path class=\"jr-line\" d=\"M31.6 44.4 q1.8 -2.6 3.6 0 t3.6 0 t3.6 0\" stroke-width=\"1.8\"/></g>",
+    "<g class=\"jr-face jr-face--scared\"><circle class=\"jr-fill\" cx=\"27.5\" cy=\"31.5\" r=\"2.8\"/><circle class=\"jr-fill\" cx=\"46.5\" cy=\"31.5\" r=\"2.8\"/><path class=\"jr-line\" d=\"M22.5 26 L30 24.6 M51.5 26 L44 24.6\" stroke-width=\"1.6\"/><path class=\"jr-line\" d=\"M31.6 43.6 q1.8 -2.6 3.6 0 t3.6 0 t3.6 0\" stroke-width=\"1.8\"/></g>",
     "</g>",
-    "<g class=\"jr-eye jr-eye-right\">",
-    "<rect x=\"43\" y=\"37\" width=\"8.2\" height=\"12\" rx=\"4.1\" fill=\"url(#aero-eye)\"/>",
-    "<circle class=\"jr-iris\" cx=\"45.5\" cy=\"39.5\" r=\"1.6\" fill=\"#f9ffff\"/>",
     "</g>",
-    "<path class=\"jr-smile\" d=\"M32 52 Q37 56 42 52\" fill=\"none\" stroke=\"#65eedc\" stroke-width=\"1.35\" stroke-linecap=\"round\"/>",
     "</g>",
-    "<g class=\"jr-antenna\"><circle class=\"jr-led\" cx=\"37\" cy=\"10\" r=\"2.3\" fill=\"#94ffe8\" stroke=\"#e8ffff\" stroke-width=\".65\"/></g>",
-    "<g class=\"jr-stars\"><circle cx=\"12\" cy=\"16\" r=\"1.7\" fill=\"#9cffee\"/><circle cx=\"63\" cy=\"18\" r=\"1.25\" fill=\"#a9fff0\"/></g>",
     "</svg>",
     '</button>',
     '<div class="jakhon-robot__bubble" aria-hidden="true"></div>'
@@ -91,7 +57,7 @@
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const reduced = () => motion.matches;
   const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
-  const bounds = () => ({ w: robot.offsetWidth || (innerWidth <= 820 ? 30 : 37), h: robot.offsetHeight || (innerWidth <= 820 ? 44 : 52) });
+  const bounds = () => ({ w: robot.offsetWidth || (innerWidth <= 820 ? 38 : 48), h: robot.offsetHeight || (innerWidth <= 820 ? 53 : 67) });
   const headerEdge = () => {
     const header = document.querySelector(".site-header");
     if (!header) return 8;
@@ -145,7 +111,7 @@
   const dragging = () => drag.armed || drag.active;
 
   const isTyping = target => target instanceof Element &&
-    !!target.closest("input,textarea,select,[contenteditable='true']");
+    !!target.closest("textarea,select,[contenteditable='true'],input:not([type=range]):not([type=radio]):not([type=checkbox]):not([type=button]):not([type=submit])");
   function modalOpen() {
     return document.body.classList.contains("menu-open") ||
       !!document.querySelector('dialog[open], [aria-modal="true"]:not([hidden])') ||
@@ -281,6 +247,7 @@
   }
   function show(yes) {
     robot.classList.toggle("is-hidden",!yes);
+    if(!yes)hideBubble();
     button.tabIndex=yes?0:-1;
     button.setAttribute("aria-hidden",String(!yes));
   }
@@ -429,6 +396,17 @@
     return pointsOnSurface(point.element).find(p=>p.slot===point.slot)||null;
   }
   // The same continuous motion engine drives landing and free patrol.
+  function touchDown(landed,now){
+    resetFlight();current=landed;
+    setPosition(landed.x,landed.y);pose(landed);show(true);
+    robot.dataset.flightPhase="rest";
+    robot.dataset.flightDirection="idle";
+    robot.style.setProperty("--jr-speed","0");
+    robot.classList.add("is-landing");
+    setTimeout(()=>robot.classList.remove("is-landing"),420);
+    lastFlight=now;
+    onLanded(landed);
+  }
   function flightTick(now,token){
     if(token!==flightToken||!air||dragging()||document.hidden)return;
     if(modalOpen()){resetFlight();show(false);return;}
@@ -436,6 +414,17 @@
     const dt=clamp((now-state.last)/1000,.008,.045);
     state.last=now;
     const obstacles=collectObstacles();
+    // Watchdog: a jump scroll can leave the robot over text or without a route.
+    // Instead of hanging in place forever it hops straight to a safe spot.
+    state.movedAt??=now;
+    if(now-state.movedAt>1100 && (state.mode==="landing"||!spaceFree({x,y},obstacles))){
+      const aimed=state.mode==="landing"?livePoint(state.target):null;
+      const spot=(aimed&&spaceFree(aimed,obstacles)?aimed:null)||chooseAnchor(null);
+      if(spot){touchDown(spot,now);emit("✦",3);return;}
+      const free=freeFlightPosition(obstacles,true);
+      state.movedAt=now;
+      if(free){setPosition(free.x,free.y);state.vx=0;state.vy=0;state.path=[];}
+    }
     let destination=null;
     if(state.mode==="landing"){
       const live=livePoint(state.target);
@@ -472,7 +461,12 @@
       if(now-state.lastSupportCheck>820){
         state.lastSupportCheck=now;
         const found=chooseAnchor(requested&&visible(requested)?requested:null);
-        if(found){anchorTo(found,true);return;}
+        if(found){
+          // anchorTo() retargets this same flight, so the frame loop must go on.
+          anchorTo(found,true);
+          flight=requestAnimationFrame(t=>flightTick(t,token));
+          return;
+        }
       }
       if(!state.patrolGoal || Math.hypot(x-state.patrolGoal.x,
           y-state.patrolGoal.y)<8 || !spaceFree(state.patrolGoal,obstacles)){
@@ -488,15 +482,7 @@
     if(state.mode==="landing"&&state.stage==="descending" &&
        Math.hypot(destination.x-x,destination.y-y)<2.3 &&
        Math.hypot(state.vx,state.vy)<38){
-      const landed=livePoint(state.target)||state.target;
-      resetFlight();current=landed;
-      setPosition(landed.x,landed.y);pose(landed);show(true);
-      robot.dataset.flightPhase="rest";
-      robot.dataset.flightDirection="idle";
-      robot.style.setProperty("--jr-speed","0");
-      robot.classList.add("is-landing");
-      setTimeout(()=>robot.classList.remove("is-landing"),420);
-      lastFlight=now;
+      touchDown(livePoint(state.target)||state.target,now);
       return;
     }
     const direct=segmentFree({x,y},destination,obstacles);
@@ -543,6 +529,7 @@
     const next={x:x+vx*dt,y:y+vy*dt};
     if(segmentFree({x,y},next,obstacles)){
       state.vx=vx;state.vy=vy;
+      if(Math.hypot(next.x-x,next.y-y)>.25)state.movedAt=now;
       setPosition(next.x,next.y);
     }else{
       // A newly moving text block invalidated the corridor. Stop thrusting
@@ -743,7 +730,7 @@
   function closestAnchor(target) {
     if (!(target instanceof Element) || target.closest("dialog,footer")) return null;
     if (isTyping(target)) return null;
-    return target.closest(".project-card,.service,.price-card,.related-card,.upcoming-card,.release-card,.search-paths-grid a,.hero-persona,.hero-visual,.masterworks-item,.lab-tab,.roadmap-card,.direction-card,.studio-card,.section-label,h1,h2,h3,.article-section") ||
+    return target.closest(".tile,.tg-bots,.brief,.steps li,.project-card,.service,.price-card,.related-card,.upcoming-card,.release-card,.search-paths-grid a,.hero-persona,.hero-visual,.masterworks-item,.lab-tab,.roadmap-card,.direction-card,.studio-card,.section-label,h1,h2,h3,.article-section") ||
       (target.matches("a,button") && target.closest("main") ? target : null);
   }
   // Hover fixation: select a safe outer edge after a short dwell, never chase
@@ -803,50 +790,234 @@
     else if(!modalOpen())scheduleScroll();
   });
 
+  // ── Character: speech, moods, particles ────────────────────────────────
+  const TG="https://t.me/JakhonUZ";
+  const finePointer=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const memory={
+    get(key){try{return localStorage.getItem("jakhon-robot-"+key);}catch{return null;}},
+    set(key,value){try{localStorage.setItem("jakhon-robot-"+key,value);}catch{/* private mode */}}
+  };
   function language() {
     const value=(document.documentElement.lang||"ru").toLowerCase();
     return value.startsWith("uz")?"uz":value.startsWith("en")?"en":"ru";
   }
-  function localized() {
-    const labels={
-      ru:["Поздороваться с Aero Orb","Нажми на Aero Orb",["Привет!","Я на связи!","Взлетаю!","Смотрю!"]],
-      en:["Say hello to Aero Orb","Tap Aero Orb",["Hello!","I'm flying!","Taking off!","Looking!"]],
-      uz:["Aero Orb bilan salomlashing","Aero Orb ni bosing",["Salom!","Men uchyapman!","Uchyapman!","Ko'ryapman!"]]
-    };
-    const tr=labels[language()];
-    button.setAttribute("aria-label",tr[0]);
-    button.title=tr[1];
-    return tr[2];
+  // key: [Russian, English, Uzbek]; "|" separates variants, {0} {1} are values.
+  const TEXT={
+    label:["Робот Джо: открыть меню","Jo the robot: open menu","Jo robot: menyuni ochish"],
+    first:["Привет! Я Джо, робот этого сайта. Нажмите на меня.","Hi! I’m Jo, this site’s robot. Tap me.","Salom! Men Jo, shu saytning robotiman. Meni bosing."],
+    back:["С возвращением!|Рад видеть вас снова!","Welcome back!|Good to see you again!","Xush kelibsiz!|Sizni yana ko‘rganimdan xursandman!"],
+    morning:["Доброе утро!","Good morning!","Xayrli tong!"],
+    day:["Добрый день!","Good afternoon!","Xayrli kun!"],
+    evening:["Добрый вечер!","Good evening!","Xayrli kech!"],
+    night:["Поздно уже, а вы тут. Уважаю.","It’s late and you’re here. Respect.","Kech bo‘ldi, siz esa shu yerdasiz. Hurmat."],
+    menu:["Чем помочь?|Куда летим?|Я слушаю.","How can I help?|Where to?|I’m listening.","Qanday yordam beray?|Qayerga uchamiz?|Eshitaman."],
+    mTour:["Экскурсия по сайту","Site tour","Sayt bo‘ylab sayohat"],
+    mProjects:["Проекты","Projects","Loyihalar"],
+    mWrite:["Написать Жахонгиру","Message Jahongir","Jahongirga yozish"],
+    mSearch:["Поиск","Search","Qidiruv"],
+    mTrick:["Покажи трюк","Do a trick","Hunar ko‘rsat"],
+    mQuiet:["Помолчи","Be quiet","Jim tur"],
+    mTalk:["Можешь говорить","You can talk","Gapiraver"],
+    quietOn:["Молчу. Нажмите на меня, если понадоблюсь.","Going quiet. Tap me if you need me.","Jim turaman. Kerak bo‘lsam, bosing."],
+    quietOff:["Ура, снова можно болтать!","Yay, I can chat again!","Ura, yana gaplashsam bo‘ladi!"],
+    trick:["Смотрите!|Оп!|Та-дам!","Watch this!|Hop!|Ta-da!","Qarang!|Hop!|Ta-dam!"],
+    tourNext:["Дальше","Next","Keyingi"],
+    tourStop:["Хватит","Stop","Yetarli"],
+    tourProjects:["Здесь проекты. У каждого видно, что сделано и что осталось.","Projects live here. Each one shows what’s done and what’s left.","Bu yerda loyihalar. Har birida nima tayyor, nima qolgani ko‘rinadi."],
+    tourTelegram:["Каналы и боты. Три бота уже работают, их можно открыть.","Channels and bots. Three bots are live and you can open them.","Kanallar va botlar. Uchta bot ishlayapti, ochib ko‘rsa bo‘ladi."],
+    tourServices:["Что Жахонгир делает на заказ: программы, приложения, боты, сайты.","What Jahongir builds for clients: software, apps, bots, websites.","Jahongir buyurtmaga nima qiladi: dasturlar, ilovalar, botlar, saytlar."],
+    tourMotion:["AI-видео. Выберите качество и длину, цена посчитается сама.","AI video. Pick quality and length, the price works itself out.","AI video. Sifat va uzunlikni tanlang, narx o‘zi hisoblanadi."],
+    tourPricing:["Цены на разработку. Это ориентир, точная цена после обсуждения.","Development prices. A guide; the exact price comes after a talk.","Ishlab chiqish narxlari. Bu taxminiy, aniq narx suhbatdan keyin."],
+    tourAbout:["А это Жахонгир. Он меня и придумал.","And this is Jahongir. He’s the one who made me.","Bu esa Jahongir. Meni u o‘ylab topgan."],
+    tourContacts:["Тут можно собрать заявку за минуту и отправить в Telegram.","Here you can put a request together in a minute and send it on Telegram.","Bu yerda bir daqiqada so‘rov tuzib, Telegram’ga yuborish mumkin."],
+    tourEnd:["Вот и весь сайт. Напишем Жахонгиру?","That’s the whole site. Shall we message Jahongir?","Sayt shu. Jahongirga yozamizmi?"],
+    idle:["Меня можно перетащить. Зажмите и тяните.|Нажмите на меня дважды. Не пожалеете.|Я сижу только там, где не мешаю читать.|Цвет моих глаз зависит от того, где я сижу.|Если я мешаю, скажите «Помолчи» в моём меню.",
+      "You can drag me. Press and pull.|Tap me twice. You won’t regret it.|I only sit where I don’t block the text.|My eye colour depends on where I’m sitting.|If I’m in the way, pick “Be quiet” in my menu.",
+      "Meni sudrab ko‘chirsa bo‘ladi. Bosib turib torting.|Meni ikki marta bosing. Afsuslanmaysiz.|Men faqat o‘qishga xalaqit bermaydigan joyda o‘tiraman.|Ko‘zlarim rangi qayerda o‘tirganimga bog‘liq.|Xalaqit bersam, menyumdan «Jim tur»ni tanlang."],
+    idleDesk:["Ctrl+K открывает поиск по сайту.|Погладьте меня курсором. Мне нравится.","Ctrl+K opens site search.|Stroke me with the cursor. I like it.","Ctrl+K sayt bo‘yicha qidiruvni ochadi.|Meni kursor bilan silang. Menga yoqadi."],
+    grab:["Ой! Лечу!|Куда мы?|Держите крепче!","Whoa! I’m flying!|Where are we going?|Hold me tight!","Voy! Uchyapman!|Qayerga ketyapmiz?|Mahkam ushlang!"],
+    shake:["Не трясите, укачивает!","Don’t shake me, I get dizzy!","Silkitmang, boshim aylanadi!"],
+    drop:["Спасибо, тут уютно.|Хорошее место.|Мягкая посадка.","Thanks, it’s cosy here.|Nice spot.|Soft landing.","Rahmat, bu yer shinam.|Yaxshi joy.|Yumshoq qo‘nish."],
+    dropDizzy:["Ух… Всё кружится.","Phew… everything is spinning.","Uf… hammasi aylanyapti."],
+    pet:["Мрр. Приятно!|Ещё!","Purr. That’s nice!|More!","Mrr. Yoqimli!|Yana!"],
+    tickle:["Ха-ха, щекотно!|Хватит, я же робот!","Ha-ha, that tickles!|Stop, I’m a robot!","Ha-ha, qitiq!|Bas, men robotman-ku!"],
+    flip:["Сальто!|Оп-ля!","Backflip!|Hop-la!","Salto!|Hop-la!"],
+    dance:["Танцуем!|Это мой любимый трек.","Let’s dance!|That’s my favourite track.","Raqsga tushamiz!|Bu mening sevimli kuyim."],
+    wake:["А? Я не спал!|Проснулся. Что я пропустил?","Huh? I wasn’t sleeping!|I’m up. What did I miss?","A? Uxlamagan edim!|Uyg‘ondim. Nimani o‘tkazib yubordim?"],
+    scrollFast:["Ух, как быстро!|Потише, я не успеваю!","Whoa, that’s fast!|Slow down, I can’t keep up!","Voy, juda tez!|Sekinroq, ulgurmayapman!"],
+    bottom:["Вот и конец страницы.|Ниже ничего нет, я проверил.","That’s the end of the page.|Nothing below, I checked.","Sahifa oxiri shu.|Pastda hech narsa yo‘q, tekshirdim."],
+    top:["Снова наверху.|С высоты лучше видно.","Back at the top.|Better view from up here.","Yana tepadamiz.|Tepadan yaxshiroq ko‘rinadi."],
+    lang:["Теперь говорю по-русски.","I speak English now.","Endi o‘zbekcha gapiraman."],
+    copied:["Скопировано!","Copied!","Nusxalandi!"],
+    offline:["Интернет пропал. Я пока тут.","The internet is gone. I’m still here.","Internet uzildi. Men hali shu yerdaman."],
+    online:["Интернет вернулся!","The internet is back!","Internet qaytdi!"],
+    resize:["Ого, экран изменился.|Перестраиваюсь.","Whoa, the screen changed.|Rearranging.","Voy, ekran o‘zgardi.|Moslashyapman."],
+    leave:["Уже уходите?","Leaving already?","Ketyapsizmi?"],
+    comeback:["Вы вернулись! Я ждал.","You’re back! I waited.","Qaytdingiz! Kutib turgandim."],
+    faq:["Хороший вопрос.|Этот вопрос задают часто.","Good question.|People ask that a lot.","Yaxshi savol.|Buni ko‘p so‘rashadi."],
+    dialogClose:["Ну как, интересно?|Если что, напишите Жахонгиру.","So, interesting?|If anything, message Jahongir.","Xo‘sh, qiziqmi?|Savol bo‘lsa, Jahongirga yozing."],
+    tab:["Экран «{0}». Настоящий, не рисунок.","The “{0}” screen. Real, not a drawing.","«{0}» ekrani. Haqiqiy, rasm emas."],
+    plan_ultra:["Ultra: максимум деталей.","Ultra: maximum detail.","Ultra: maksimal detallar."],
+    plan_high:["High: хороший баланс для рекламы.","High: a good balance for ads.","High: reklama uchun yaxshi muvozanat."],
+    plan_medium:["Medium: разумно по цене.","Medium: sensible on price.","Medium: narxi maqbul."],
+    plan_low:["Low: быстро и недорого.","Low: quick and cheap.","Low: tez va arzon."],
+    calcTotal:["{0} за {1} сек. Считаю быстро.","{0} for {1} sec. I count fast.","{1} soniya uchun {0}. Tez hisoblayman."],
+    calcExtra:["Учёл.|Добавил в расчёт.","Noted.|Added to the estimate.","Hisobga oldim.|Hisobga qo‘shdim."],
+    loopOk:["{0}. Сигнал в норме.|Датчик доволен.","{0}. Signal is fine.|The sensor is happy.","{0}. Signal joyida.|Datchik mamnun."],
+    loopOutside:["Ток вышел из рабочей зоны!","The current left the working range!","Tok ish oralig‘idan chiqdi!"],
+    loopFault:["Авария! Проверьте датчик!|Обрыв! Мне страшно.","Fault! Check the sensor!|Broken wire! I’m scared.","Avariya! Datchikni tekshiring!|Sim uzildi! Qo‘rqyapman."],
+    briefKind:["{0}? Жахонгир такое умеет.","{0}? Jahongir can do that.","{0}? Jahongir buni uddalaydi."],
+    briefWhen:["Записал срок.","Deadline noted.","Muddatni yozib oldim."],
+    briefSend:["Отправляйте! Жахонгир ответит.","Send it! Jahongir will reply.","Yuboring! Jahongir javob beradi."],
+    tgOpen:["Открываю Telegram.","Opening Telegram.","Telegram ochilyapti."],
+    extOpen:["Откроется в новой вкладке.","It opens in a new tab.","Yangi oynada ochiladi."],
+    call:["Звоним Жахонгиру!","Calling Jahongir!","Jahongirga qo‘ng‘iroq!"],
+    episode:["Эту серию Жахонгир сделал сам.","Jahongir made this episode himself.","Bu qismni Jahongir o‘zi yaratgan."],
+    hoverCta:["Смелее, нажимайте.","Go on, press it.","Dadil bo‘ling, bosing."],
+    hoverSearch:["Поиск находит разделы и проекты.","Search finds sections and projects.","Qidiruv bo‘lim va loyihalarni topadi."],
+    hoverLang:["Я знаю три языка.","I know three languages.","Men uch tilni bilaman."],
+    p_localai:["LOCALAI отвечает без интернета.","LOCALAI answers without the internet.","LOCALAI internetsiz javob beradi."],
+    p_j1calc:["Подвигайте ток, тут живой расчёт.","Move the current, this calculation is live.","Tokni suring, bu yerda jonli hisob."],
+    p_kipshop:["У KIPSHOP открыто демо.","KIPSHOP has an open demo.","KIPSHOP demosi ochiq."],
+    p_secretly:["Secretly уже запущен. Там даже шахматы есть.","Secretly is live. It even has chess.","Secretly ishga tushgan. U yerda hatto shaxmat bor."],
+    p_iestest:["IES test проверяет знание правил.","IES test checks how well you know the rules.","IES test qoidalarni bilishni tekshiradi."],
+    p_iesteam:["IES team: мультсериал о безопасности.","IES team: a cartoon about safety.","IES team: xavfsizlik haqida multserial."],
+    p_mejdunami:["MejduNami ещё в работе.","MejduNami is still in progress.","MejduNami hali ishlanmoqda."],
+    sTile:["Нажмите на плитку, покажу проект.","Tap the tile and I’ll show the project.","Plitkani bosing, loyihani ko‘rsataman."],
+    sBots:["Тут боты и каналы. Их можно открыть.","Bots and channels are here. You can open them.","Bu yerda botlar va kanallar. Ochsa bo‘ladi."],
+    sPrice:["Цена зависит от задачи.","The price depends on the task.","Narx vazifaga bog‘liq."],
+    sSteps:["Так идёт работа: шаг за шагом.","That’s how the work goes: step by step.","Ish shunday boradi: qadam-baqadam."],
+    sFaq:["Тут ответы на частые вопросы.","Answers to common questions are here.","Bu yerda ko‘p beriladigan savollarga javoblar."],
+    sCalc:["Тут считается цена видео.","The video price is calculated here.","Bu yerda video narxi hisoblanadi."],
+    sBrief:["Соберите заявку, я подожду.","Put a request together, I’ll wait.","So‘rov tuzing, kutib turaman."],
+    sService:["Это Жахонгир делает на заказ.","Jahongir builds this for clients.","Buni Jahongir buyurtmaga qiladi."],
+    party:["Секретный код! Вечеринка!","Secret code! Party time!","Maxfiy kod! Bazm!"]
+  };
+  const pick=list=>list[Math.floor(Math.random()*list.length)];
+  const lastVariant={};
+  function phrase(key,...values) {
+    const row=TEXT[key];
+    if(!row)return "";
+    const variants=row[{ru:0,en:1,uz:2}[language()]].split("|");
+    let index=Math.floor(Math.random()*variants.length);
+    if(variants.length>1&&index===lastVariant[key])index=(index+1)%variants.length;
+    lastVariant[key]=index;
+    return variants[index].replace(/\{(\d)\}/g,(_,n)=>values[n]??"");
   }
-  let clicks=0;
-  function safeBounce() {
-    const {w,h}=bounds();
-    const box={l:x-7,t:y-32,r:x+w+7,b:y+h-6};
-    return !collectObstacles(true).some(rect=>overlaps(box,rect));
+  function applyLabels() {
+    button.setAttribute("aria-label",phrase("label"));
+    button.title=phrase("label");
   }
-  function react(name,duration=850) {
+
+  let quiet=memory.get("quiet")==="1";
+  let lastSay=-100000,bubbleSticky=false,bubbleWatch=0,moodTimeout=0;
+  function setMood(mood,duration=2400) {
+    clearTimeout(moodTimeout);
+    robot.dataset.mood=mood;
+    if(duration)moodTimeout=setTimeout(()=>{robot.dataset.mood=napping?"sleepy":"normal";},duration);
+  }
+  const REACTIONS={"is-inspecting":1700,"is-waving":1100,"is-bouncing":900,"is-balancing":1300,
+    "is-flipping":950,"is-spinning":900,"is-dancing":2600,"is-nodding":800,"is-shaking":800,
+    "is-shivering":1000,"is-stretching":1500,"is-cheering":1300,"is-pointing":1800,"is-sensing":700};
+  function react(name,duration=REACTIONS[name]||900) {
+    if(reduced()||dragging()||(flight&&name!=="is-sensing"))return;
     clearTimeout(actionTimeout);
-    robot.classList.remove("is-inspecting","is-waving","is-napping","is-bouncing","is-balancing");
+    robot.classList.remove(...Object.keys(REACTIONS));
     void robot.offsetWidth;
     robot.classList.add(name);
     actionTimeout=setTimeout(()=>robot.classList.remove(name),duration);
   }
-  function showBubble(message) {
-    bubble.textContent=message;
-    // Only show the speech bubble if it also fits into unoccupied space.
-    const pt={x,y};
-    const {w}=bounds();
-    const obstacles=collectObstacles();
-    const isRight=x<innerWidth/2;
-    const bx=isRight?x+w+5:x-135;
-    const bubbleRect={l:bx,t:y,r:bx+130,b:y+45};
-    const safe=bx>=4 && bx+130<innerWidth-4 &&
-      !obstacles.some(r=>overlaps(bubbleRect,r));
-    bubble.classList.toggle("on-right",isRight);
-    bubble.classList.toggle("is-visible",safe);
-    clearTimeout(bubbleTimeout);
-    bubbleTimeout=setTimeout(()=>bubble.classList.remove("is-visible"),1450);
+  function safeBounce() {
+    const {w,h}=bounds();
+    const box={l:x-7,t:y-32,r:x+w+7,b:y+h-6};
+    return y-32>headerEdge() && !collectObstacles(true).some(rect=>overlaps(box,rect));
   }
+  function emit(symbol,count=3,kind="") {
+    if(reduced()||robot.classList.contains("is-hidden"))return;
+    for(let i=0;i<count;i++){
+      const dot=document.createElement("span");
+      dot.className="jr-fx "+kind;
+      dot.setAttribute("aria-hidden","true");
+      dot.textContent=symbol;
+      dot.style.setProperty("--dx",Math.round(Math.random()*44-22)+"px");
+      dot.style.animationDelay=i*150+"ms";
+      dot.addEventListener("animationend",()=>dot.remove());
+      robot.append(dot);
+    }
+  }
+  // The bubble may cover content for a moment, but it never leaves the viewport.
+  function placeBubble() {
+    const {w,h}=bounds(),bw=bubble.offsetWidth,bh=bubble.offsetHeight;
+    const pad=8,top=headerEdge();
+    const sides=x+w/2<innerWidth/2?["right","left","up","down"]:["left","right","up","down"];
+    let spot=null;
+    for(const side of sides){
+      let left=side==="right"?x+w+8:side==="left"?x-bw-8:x+(w-bw)/2;
+      let topEdge=side==="up"?y-bh-8:side==="down"?y+h+2:y-6;
+      if(side==="up"||side==="down")left=clamp(left,pad,Math.max(pad,innerWidth-bw-pad));
+      else topEdge=clamp(topEdge,top,Math.max(top,innerHeight-bh-pad));
+      if(left>=pad&&left+bw<=innerWidth-pad&&topEdge>=top&&topEdge+bh<=innerHeight-pad){
+        spot={left,topEdge};break;
+      }
+    }
+    if(!spot)spot={left:clamp(x+(w-bw)/2,pad,Math.max(pad,innerWidth-bw-pad)),
+      topEdge:clamp(y-bh-8,top,Math.max(top,innerHeight-bh-pad))};
+    bubble.style.left=(spot.left-x).toFixed(1)+"px";
+    bubble.style.top=(spot.topEdge-y).toFixed(1)+"px";
+  }
+  function hideBubble() {
+    clearTimeout(bubbleTimeout);clearInterval(bubbleWatch);
+    bubbleSticky=false;
+    bubble.classList.remove("is-visible","has-actions");
+    bubble.setAttribute("aria-hidden","true");
+    robot.classList.remove("is-talking");
+    button.setAttribute("aria-expanded","false");
+  }
+  // force: an answer to a direct action on the robot. Everything else is ambient
+  // chatter: rate-limited, silent in quiet mode and never over an open menu.
+  function speak(text,{force=false,mood,anim,hold,actions}={}) {
+    if(!text||robot.classList.contains("is-hidden"))return false;
+    const now=performance.now();
+    if(!force&&(quiet||bubbleSticky||dragging()||now-lastSay<6500))return false;
+    lastSay=now;
+    hideBubble();
+    const line=document.createElement("p");
+    line.textContent=text;
+    bubble.replaceChildren(line);
+    if(actions?.length){
+      const box=document.createElement("div");
+      box.className="jr-actions";
+      for(const action of actions){
+        const item=document.createElement(action.href?"a":"button");
+        if(action.href){item.href=action.href;item.target="_blank";item.rel="noopener noreferrer";}
+        else item.type="button";
+        item.textContent=action.label;
+        if(action.main)item.className="is-main";
+        item.addEventListener("click",ev=>{
+          ev.stopPropagation();
+          lastInteraction=performance.now();
+          if(action.run)action.run();else hideBubble();
+        });
+        box.append(item);
+      }
+      bubble.append(box);
+      bubbleSticky=true;
+      bubble.classList.add("has-actions");
+      bubble.removeAttribute("aria-hidden");
+      button.setAttribute("aria-expanded","true");
+    }
+    placeBubble();
+    bubble.classList.add("is-visible");
+    robot.classList.add("is-talking");
+    bubbleWatch=setInterval(placeBubble,280);
+    bubbleTimeout=setTimeout(hideBubble,hold??(actions?16000:clamp(1500+text.length*55,2300,5200)));
+    setTimeout(()=>robot.classList.remove("is-talking"),Math.min(1800,600+text.length*30));
+    if(mood)setMood(mood);
+    if(anim)react(anim);
+    return true;
+  }
+  const say=(key,options,...values)=>speak(phrase(key,...values),options);
+
   // Pointer Events: hold and drag using the same logic for mouse, touch and pen.
   // Pointer capture means the robot stays in your hand even when you move fast.
   function dragTick(now) {
@@ -882,6 +1053,7 @@
     bubble.classList.remove("is-visible");
     drag.lastTime=performance.now();
     moveDragTarget();
+    onGrab();
   }
   button.addEventListener("pointerdown",ev=>{
     if(dragging()||robot.classList.contains("is-hidden")||
@@ -906,7 +1078,7 @@
     drag.clientX=ev.clientX;drag.clientY=ev.clientY;
     const distance=Math.hypot(ev.clientX-drag.startX,ev.clientY-drag.startY);
     if(!drag.active && drag.pointerType!=="touch" && distance>7)startDrag();
-    if(drag.active){ev.preventDefault();moveDragTarget();}
+    if(drag.active){ev.preventDefault();moveDragTarget();onDragMove(ev);}
     else if(distance>15 && drag.pointerType==="touch"){
       // A scroll gesture started before the long-press: do not steal it.
       clearTimeout(drag.timer);drag.armed=false;
@@ -945,6 +1117,7 @@
       if(target)anchorTo(target,!cancelled);
       else anchorTo(null);
     }
+    onDrop(wasDragged);
     scheduleIdle();
   }
   button.addEventListener("pointerup",ev=>dropRobot(ev));
@@ -954,43 +1127,397 @@
   });
   window.addEventListener("blur",()=>dropRobot(null,true));
 
+  // ── Behaviour: clicks, menu, tour ──────────────────────────────────────
+  let napping=false,napTimer=0;
+  function touch() {
+    lastInteraction=performance.now();
+    if(napping)wake();
+  }
+  function nap() {
+    napping=true;
+    robot.classList.add("is-napping");
+    setMood("sleepy",0);
+    napTimer=setInterval(()=>{if(!document.hidden)emit("z",1,"jr-fx--z");},2300);
+  }
+  function wake() {
+    napping=false;
+    clearInterval(napTimer);
+    robot.classList.remove("is-napping");
+    setMood("wow",900);
+    if(Math.random()<.5)say("wake");
+  }
+  function trick(kind) {
+    const move=kind||pick(["flip","dance","cheer"]);
+    if(move==="flip"){
+      react(safeBounce()?"is-flipping":"is-spinning");
+      setMood("happy",1400);
+      speak(phrase("flip"),{force:true,hold:1500});
+    }else if(move==="dance"){
+      react("is-dancing");setMood("happy",2600);emit("♪",4);
+      speak(phrase("dance"),{force:true,hold:2300});
+    }else if(move==="tickle"){
+      react("is-shivering");setMood("happy",1600);
+      speak(phrase("tickle"),{force:true,hold:1800});
+    }else{
+      react("is-cheering");setMood("love",1600);emit("✦",5);
+      speak(phrase("trick"),{force:true,hold:1500});
+    }
+  }
+  function toggleQuiet() {
+    quiet=!quiet;
+    memory.set("quiet",quiet?"1":"0");
+    speak(phrase(quiet?"quietOn":"quietOff"),{force:true,mood:quiet?"sleepy":"happy",anim:quiet?"is-nodding":"is-cheering"});
+  }
+  let lastNav=-100000;
+  function goSection(id) {
+    const target=document.getElementById(id);
+    if(!target){location.href=new URL("index.html#"+id,BASE).href;return;}
+    lastNav=performance.now();
+    target.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
+    navigateTo(target);
+  }
+  const tourStops=[["projects","tourProjects"],["telegram","tourTelegram"],["services","tourServices"],
+    ["motion","tourMotion"],["pricing","tourPricing"],["about","tourAbout"],["contacts","tourContacts"]]
+    .filter(([id])=>document.getElementById(id));
+  let tourTimer=0;
+  function tourStep(index) {
+    clearTimeout(tourTimer);
+    hideBubble();
+    if(index>=tourStops.length){
+      speak(phrase("tourEnd"),{force:true,mood:"love",anim:"is-cheering",
+        actions:[{label:phrase("mWrite"),href:TG,main:true}]});
+      emit("✦",5);
+      return;
+    }
+    const [id,key]=tourStops[index];
+    goSection(id);
+    let tries=0;
+    tourTimer=setTimeout(function announce() {
+      const busy=performance.now()-lastScroll<400||robot.classList.contains("is-hidden")||
+        (flight&&!robot.classList.contains("is-patrolling"));
+      if(busy&&tries++<16){tourTimer=setTimeout(announce,260);return;}
+      speak((index+1)+"/"+tourStops.length+" · "+phrase(key),{force:true,hold:24000,mood:"happy",anim:"is-pointing",
+        actions:[{label:phrase("tourNext"),main:true,run:()=>tourStep(index+1)},
+          {label:phrase("tourStop"),run:hideBubble}]});
+    },750);
+  }
+  let greeted=false;
+  function openMenu(viaKeyboard) {
+    const hour=new Date().getHours();
+    const hello=greeted?phrase("menu"):
+      phrase(hour<5?"night":hour<12?"morning":hour<18?"day":hour<23?"evening":"night")+" "+phrase("menu");
+    greeted=true;
+    const actions=[];
+    if(tourStops.length>=3)actions.push({label:phrase("mTour"),main:true,run:()=>tourStep(0)});
+    actions.push({label:phrase("mProjects"),run:()=>{hideBubble();goSection("projects");}});
+    actions.push({label:phrase("mWrite"),href:TG});
+    const search=document.querySelector("[data-command-open]");
+    if(search)actions.push({label:phrase("mSearch"),run:()=>{hideBubble();search.click();}});
+    if(!reduced())actions.push({label:phrase("mTrick"),run:()=>trick()});
+    actions.push({label:phrase(quiet?"mTalk":"mQuiet"),run:toggleQuiet});
+    speak(hello,{force:true,actions,mood:"happy",anim:"is-waving"});
+    if(viaKeyboard)bubble.querySelector("a,button")?.focus();
+  }
+  let clickStamps=[],menuTimer=0;
+  button.setAttribute("aria-haspopup","true");
+  button.setAttribute("aria-expanded","false");
   button.addEventListener("click",ev=>{
     ev.stopPropagation();
     if(drag.active || performance.now()<suppressClickUntil) return;
-    lastInteraction=performance.now();
-    const phrases=localized();
-    showBubble(phrases[clicks++%phrases.length]);
-    if(!reduced())react(clicks%3===0&&safeBounce()?"is-bouncing":"is-waving",900);
+    const now=performance.now();
+    touch();
+    clickStamps=clickStamps.filter(stamp=>now-stamp<2400);
+    const double=clickStamps.length&&now-clickStamps[clickStamps.length-1]<380;
+    clickStamps.push(now);
+    clearTimeout(menuTimer);
+    if(clickStamps.length>=6){clickStamps=[];trick("tickle");}
+    else if(double){if(clickStamps.length===2)trick("flip");}
+    else if(bubbleSticky)hideBubble();
+    else {
+      const viaKeyboard=ev.detail===0;
+      menuTimer=setTimeout(()=>openMenu(viaKeyboard),viaKeyboard?0:240);
+    }
     scheduleIdle();
   });
-  document.getElementById("site-language-select")?.addEventListener("change",localized);
   motion.addEventListener?.("change",()=>{resetFlight();settle(null,true);scheduleIdle();});
 
-  // Periodic micro-interactions: a head scan, a short balance, or an occasional
-  // small hop to a nearby safe surface. Never continuously wander over text.
+  // ── Senses: the robot notices what the visitor does with the page ───────
+  let gazeFrame=0,gazeX=innerWidth/2,gazeY=innerHeight/3;
+  function lookAt(px,py) {
+    gazeX=px;gazeY=py;
+    if(!gazeFrame)gazeFrame=requestAnimationFrame(()=>{
+      gazeFrame=0;
+      const {w,h}=bounds();
+      const dx=gazeX-(x+w/2),dy=gazeY-(y+h*.32),distance=Math.hypot(dx,dy)||1;
+      const reach=Math.min(1,distance/150);
+      robot.style.setProperty("--jr-look-x",(dx/distance*reach).toFixed(2));
+      robot.style.setProperty("--jr-look-y",(dy/distance*reach).toFixed(2));
+    });
+  }
+  let strokes=0,strokeDirection=0,strokeAt=0,lastMoveTouch=0;
+  document.addEventListener("pointermove",ev=>{
+    lookAt(ev.clientX,ev.clientY);
+    const now=performance.now();
+    if(now-lastMoveTouch>1500){lastMoveTouch=now;if(napping)wake();}
+  },{passive:true});
+  document.addEventListener("pointerdown",ev=>{touch();lookAt(ev.clientX,ev.clientY);},{passive:true});
+  button.addEventListener("pointerenter",ev=>{
+    if(ev.pointerType==="mouse"&&!dragging()){robot.classList.add("is-hover");setMood("happy",1200);}
+  });
+  button.addEventListener("pointerleave",()=>robot.classList.remove("is-hover"));
+  // Stroking: several quick left-right passes over the robot.
+  button.addEventListener("pointermove",ev=>{
+    if(ev.pointerType!=="mouse"||dragging()||Math.abs(ev.movementX)<2)return;
+    const now=performance.now(),direction=Math.sign(ev.movementX);
+    if(now-strokeAt>1300)strokes=0;
+    if(direction!==strokeDirection){strokeDirection=direction;strokes++;strokeAt=now;}
+    if(strokes>=5){
+      strokes=0;touch();setMood("love",2200);emit("♥",3,"jr-fx--heart");
+      speak(phrase("pet"),{force:!quiet,hold:1800});
+    }
+  });
+  let shakes=0,shakeDirection=0,shakeAt=0,dizzy=false;
+  function onGrab() {
+    touch();hideBubble();dizzy=false;shakes=0;
+    setMood("wow",0);
+    speak(phrase("grab"),{force:!quiet,hold:1500});
+  }
+  function onDragMove(ev) {
+    const now=performance.now(),direction=Math.sign(ev.movementX||0);
+    if(!direction||Math.abs(ev.movementX)<6)return;
+    if(now-shakeAt>900)shakes=0;
+    if(direction!==shakeDirection){shakeDirection=direction;shakes++;shakeAt=now;}
+    if(shakes>=6&&!dizzy){dizzy=true;setMood("dizzy",0);speak(phrase("shake"),{force:!quiet,hold:1600});}
+  }
+  function onDrop(wasDragged) {
+    if(!wasDragged){if(robot.dataset.mood==="wow")setMood("normal",0);return;}
+    setMood(dizzy?"dizzy":"happy",dizzy?2600:1500);
+    const line=phrase(dizzy?"dropDizzy":"drop");
+    setTimeout(()=>speak(line,{force:!quiet}),650);
+    dizzy=false;
+  }
+  function accentFor(element) {
+    if(!element)return "";
+    const parts=(getComputedStyle(element).backgroundColor.match(/[\d.]+/g)||[]).map(Number);
+    if(parts.length<3||(parts.length>3&&parts[3]<.5))return "";
+    const [r,g,b]=parts.map(v=>v/255),max=Math.max(r,g,b),min=Math.min(r,g,b),delta=max-min;
+    const light=(max+min)/2;
+    if(delta<.08||light>.92)return "";
+    const saturation=delta/(1-Math.abs(2*light-1));
+    if(saturation<.22)return "";
+    const hue=max===r?((g-b)/delta+6)%6:max===g?(b-r)/delta+2:(r-g)/delta+4;
+    return "hsl("+Math.round(hue*60)+" "+Math.round(Math.max(72,saturation*100))+"% 70%)";
+  }
+  const commented=new WeakSet();
+  function surfaceKey(element) {
+    const project=element.closest("[data-project]")?.dataset.project;
+    if(project&&TEXT["p_"+project])return "p_"+project;
+    return element.matches(".tile")?"sTile":element.matches(".tg-bots")?"sBots":
+      element.matches(".price-card")?"sPrice":element.matches(".steps li")?"sSteps":
+      element.matches(".faq-list details")?"sFaq":element.matches(".calc-inputs,.calc-output,.motion-plan")?"sCalc":
+      element.matches(".brief")?"sBrief":element.matches(".service")?"sService":null;
+  }
+  function onLanded(point) {
+    const element=point?.element;
+    robot.style.setProperty("--jr-accent",accentFor(element));
+    if(!element)robot.style.removeProperty("--jr-accent");
+    else if(!robot.style.getPropertyValue("--jr-accent"))robot.style.removeProperty("--jr-accent");
+    lookAt(gazeX,gazeY);
+    if(!element||commented.has(element)||performance.now()-lastScroll<900||Math.random()>.45)return;
+    const key=surfaceKey(element);
+    if(key&&say(key,{mood:"happy"}))commented.add(element);
+  }
+  const hoverSaid=new Set();
+  let dwellTimer=0;
+  if(finePointer)document.addEventListener("pointerover",ev=>{
+    clearTimeout(dwellTimer);
+    const target=ev.target instanceof Element?ev.target:null;
+    if(!target||target.closest(".jakhon-robot"))return;
+    const control=target.closest("a,button,summary,select,input,label,[role='button']");
+    robot.classList.toggle("is-alert",!!control);
+    if(!control)return;
+    const key=control.matches("[data-command-open]")?"hoverSearch":
+      control.matches("#site-language-select")?"hoverLang":
+      control.matches("main .btn-primary,main .btn-light")?"hoverCta":null;
+    if(key&&!hoverSaid.has(key))dwellTimer=setTimeout(()=>{if(say(key))hoverSaid.add(key);},900);
+  },{passive:true});
+  document.addEventListener("focusin",ev=>{
+    if(!(ev.target instanceof Element)||ev.target.closest(".jakhon-robot"))return;
+    const box=ev.target.getBoundingClientRect();
+    lookAt(box.left+box.width/2,box.top+box.height/2);
+  });
+  let inputTimer=0;
+  const videoLine=()=>say("calcTotal",{anim:"is-nodding"},
+    document.getElementById("video-total")?.textContent||"",document.getElementById("video-duration")?.value||"");
+  document.addEventListener("click",ev=>{
+    const target=ev.target instanceof Element?ev.target:null;
+    if(!target||target.closest(".jakhon-robot"))return;
+    touch();
+    if(bubbleSticky)hideBubble();
+    if(target.closest('a[href^="#"]'))lastNav=performance.now();
+    react("is-sensing");
+    const tab=target.closest(".shot-tabs button");
+    if(tab){say("tab",{mood:"happy"},tab.textContent.trim());return;}
+    const plan=target.closest(".motion-plan[data-plan]");
+    if(plan){say("plan_"+plan.dataset.plan,{anim:"is-nodding"});return;}
+    if(target.closest("[data-motion-seconds]")){setTimeout(videoLine,60);return;}
+    if(target.closest("#brief-send")){
+      speak(phrase("briefSend"),{force:!quiet,mood:"love",anim:"is-cheering"});
+      emit("♥",4,"jr-fx--heart");return;
+    }
+    if(target.closest("#motion-copy,#quote-copy")){say("copied",{mood:"happy",anim:"is-nodding"});return;}
+    if(target.closest(".faq-list summary")){say("faq",{anim:"is-nodding"});return;}
+    if(target.closest(".episodes a")){say("episode",{mood:"happy"});return;}
+    const link=target.closest("a[href]");
+    if(!link)return;
+    const href=link.getAttribute("href")||"";
+    if(/^https:\/\/t\.me\//.test(href))say("tgOpen",{anim:"is-waving"});
+    else if(href.startsWith("tel:"))say("call",{mood:"happy"});
+    else if(link.target==="_blank")say("extOpen");
+  });
+  document.addEventListener("input",ev=>{
+    const target=ev.target instanceof Element?ev.target:null;
+    if(!target)return;
+    touch();
+    if(target.closest("#loop-calc")){
+      const state=document.getElementById("loop-state")?.dataset.state||"";
+      const fault=state.startsWith("Авария"),outside=state.includes("вне"),invalid=state.startsWith("Конец");
+      if(fault)setMood("scared",1800);else if(outside||invalid)setMood("wow",1500);
+      clearTimeout(inputTimer);
+      inputTimer=setTimeout(()=>{
+        if(fault)speak(phrase("loopFault"),{force:!quiet,mood:"scared",anim:"is-shivering"});
+        else if(outside)say("loopOutside",{mood:"wow"});
+        else if(!invalid&&Math.random()<.5)
+          say("loopOk",{mood:"happy"},document.getElementById("loop-value")?.textContent||"");
+      },650);
+    }else if(target.id==="video-duration"){
+      clearTimeout(inputTimer);inputTimer=setTimeout(videoLine,700);
+    }else if(target.closest(".motion-extras")){
+      say("calcExtra",{anim:"is-nodding"});
+    }else if(target.matches("#brief input[type=radio]")){
+      const label=target.closest("label")?.textContent.trim()||"";
+      clearTimeout(inputTimer);
+      inputTimer=setTimeout(()=>say(target.name==="kind"?"briefKind":"briefWhen",{anim:"is-nodding"},label),300);
+    }
+  });
+  document.addEventListener("copy",()=>say("copied",{mood:"happy"}));
+  document.addEventListener("jakhon:languagechange",()=>{
+    applyLabels();hideBubble();
+    setTimeout(()=>speak(phrase("lang"),{force:!quiet,mood:"happy",anim:"is-waving"}),350);
+  });
+  document.querySelectorAll("dialog").forEach(dialog=>dialog.addEventListener("close",()=>{
+    if(dialog.id==="project-detail-dialog")setTimeout(()=>say("dialogClose",{mood:"happy"}),800);
+  }));
+  window.addEventListener("offline",()=>say("offline",{mood:"wow"}));
+  window.addEventListener("online",()=>say("online",{mood:"happy",anim:"is-cheering"}));
+  let lastWidth=innerWidth,resizeTimer=0;
+  window.addEventListener("resize",()=>{
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(()=>{
+      if(Math.abs(innerWidth-lastWidth)>120)say("resize",{mood:"wow"});
+      lastWidth=innerWidth;
+    },700);
+  },{passive:true});
+  let hiddenAt=0,leaveSaid=false;
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){hiddenAt=performance.now();hideBubble();}
+    else if(hiddenAt&&performance.now()-hiddenAt>20000)
+      setTimeout(()=>say("comeback",{mood:"happy",anim:"is-waving"}),700);
+  });
+  document.documentElement.addEventListener("mouseleave",ev=>{
+    if(ev.clientY>0||leaveSaid||performance.now()<15000)return;
+    leaveSaid=true;say("leave",{mood:"wow"});
+  });
+  let trail=[],bottomSaid=false,deep=false;
+  window.addEventListener("scroll",()=>{
+    touch();
+    const now=performance.now(),top=window.scrollY||0;
+    trail.push([now,top]);
+    while(now-trail[0][0]>700)trail.shift();
+    let travelled=0;
+    for(let i=1;i<trail.length;i++)travelled+=Math.abs(trail[i][1]-trail[i-1][1]);
+    if(travelled>innerHeight*2.4&&now-lastNav>2200){
+      trail=[[now,top]];setMood("dizzy",2200);say("scrollFast");
+    }
+    const limit=document.documentElement.scrollHeight-innerHeight;
+    if(top>innerHeight*2)deep=true;
+    if(limit>innerHeight&&top>=limit-30){if(!bottomSaid){bottomSaid=true;say("bottom");}}
+    else if(top<40&&deep){deep=false;bottomSaid=false;say("top",{mood:"happy"});}
+  },{passive:true});
+  const secret=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight"];
+  let secretIndex=0;
+  document.addEventListener("keydown",ev=>{
+    touch();
+    if(ev.key==="Escape"&&bubbleSticky){
+      const inside=bubble.contains(document.activeElement);
+      hideBubble();
+      if(inside)button.focus();
+    }
+    secretIndex=ev.key===secret[secretIndex]?secretIndex+1:ev.key===secret[0]?1:0;
+    if(secretIndex===secret.length){
+      secretIndex=0;
+      react("is-dancing");setMood("love",2600);emit("♪",5);emit("✦",5);
+      speak(phrase("party"),{force:true,hold:2400});
+    }
+  });
+
+  // Surfaces also move without scrolling (reveal animations, tabs, FAQ rows).
+  // A resting robot checks its own ledge and steps back onto it.
+  setInterval(()=>{
+    if(document.hidden||flight||dragging()||!current||modalOpen()||
+       performance.now()-lastScroll<400||robot.classList.contains("is-hidden"))return;
+    const live=livePoint(current);
+    if(live&&Math.hypot(live.x-x,live.y-y)<1.5)return;
+    if(live&&spaceFree(live,collectObstacles(true))){current=live;setPosition(live.x,live.y);}
+    else settle(null,true);
+  },450);
+
+  // Blinking and idle life: small moves at rest, a nap after a long pause.
+  (function blink() {
+    setTimeout(()=>{
+      if(!document.hidden&&!reduced()){
+        robot.classList.add("is-blink");
+        setTimeout(()=>robot.classList.remove("is-blink"),130);
+      }
+      blink();
+    },1800+Math.random()*4200);
+  })();
   function scheduleIdle() {
     clearTimeout(idleTimeout);
     if(reduced()||document.hidden)return;
     idleTimeout=setTimeout(()=>{
-      if(modalOpen()||flight||dragging()||!current||performance.now()-lastScroll<1200){scheduleIdle();return;}
-      if(performance.now()-lastInteraction<3800){scheduleIdle();return;}
-      const cycle=(Math.floor(performance.now()/5300)%5);
-      if(cycle===0)react("is-inspecting",1700);
-      else if(cycle===1)react("is-balancing",1300);
-      else if(cycle===2)react("is-napping",2200);
-      else if(cycle===3){
-        // No autonomous relocation while someone reads the page.
-        react("is-inspecting",1450);
-      }else react("is-waving",800);
+      const now=performance.now(),idle=now-lastInteraction;
+      if(modalOpen()||flight||dragging()||!current||napping||bubbleSticky||
+         now-lastScroll<1200||idle<3800){scheduleIdle();return;}
+      if(idle>48000){nap();scheduleIdle();return;}
+      const roll=Math.random();
+      if(roll<.2)react("is-inspecting");
+      else if(roll<.33)react("is-stretching");
+      else if(roll<.45)react("is-waving");
+      else if(roll<.55){if(safeBounce())react("is-bouncing");}
+      else if(roll<.64)react("is-balancing");
+      else if(roll<.73)react("is-sensing");
+      else if(roll<.82)setMood(pick(["happy","wink"]),1400);
+      else if(idle>9000)say(finePointer&&Math.random()<.35?"idleDesk":"idle",{mood:"happy"});
       scheduleIdle();
-    },6900+Math.floor(Math.random()*2200));
+    },5200+Math.random()*3200);
   }
 
   // Start on a measured safe surface or hide if the viewport has no free space.
   refreshAnchors();
   settle(null,false);
   robot.classList.add("is-ready");
-  localized();
+  robot.dataset.mood="normal";
+  applyLabels();
+  onLanded(current);
   scheduleIdle();
   if(location.hash.length>1) setTimeout(()=>settle(document.getElementById(decodeURIComponent(location.hash.slice(1))),false),500);
+  setTimeout(()=>{
+    const visits=Number(memory.get("visits")||0);
+    let fresh=true;
+    try{fresh=!sessionStorage.getItem("jakhon-robot-met");sessionStorage.setItem("jakhon-robot-met","1");}catch{/* private mode */}
+    if(!fresh)return;
+    memory.set("visits",String(visits+1));
+    say(visits?"back":"first",{mood:"happy",anim:"is-waving"});
+  },1700);
 })();

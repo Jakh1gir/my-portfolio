@@ -1,510 +1,155 @@
-/* JAKHON Nano v5: compact mascot, isolated visuals, no page-width overflow. */
+/* JAKHON.UZ robot guide «Джо». One model, one stylesheet.
+   The script moves the wrapper; everything else is driven by classes and variables. */
 html,body{overflow-x:clip}
-/* Make every absolutely positioned decoration belong to the clipped page,
-   without creating a scroll container that would break sticky navigation. */
 body{position:relative}
-.jakhon-robot{position:fixed;inset:0 auto auto 0;z-index:120;width:37px;height:52px;opacity:0;pointer-events:none;visibility:visible;transform:translate3d(-150px,-150px,0);will-change:transform;transition:opacity .22s ease,visibility .22s ease;contain:layout style}
+.jakhon-robot{--jr-w:48px;--jr-accent:#5ff2d6;--jr-look-x:0;--jr-look-y:0;--jr-pitch:0deg;--jr-roll:0deg;--jr-yaw:0deg;--jr-speed:0;--jr-jet-period:.3s;
+  position:fixed;inset:0 auto auto 0;z-index:120;width:var(--jr-w);height:calc(var(--jr-w)*1.405);opacity:0;pointer-events:none;transform:translate3d(-150px,-150px,0);will-change:transform;transition:opacity .22s ease,visibility .22s ease;contain:layout style}
 .jakhon-robot.is-ready:not(.is-hidden){opacity:1;visibility:visible}
 .jakhon-robot.is-hidden{opacity:0!important;visibility:hidden;pointer-events:none}
-.jakhon-robot__button{position:absolute;inset:0 auto auto 0;display:block;width:37px;height:47.5px;border:0;padding:0;margin:0;background:transparent;cursor:grab;pointer-events:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;-webkit-tap-highlight-color:transparent}
-.jakhon-robot__button:focus-visible{outline:2px solid #70f4d7;outline-offset:3px;border-radius:22px}
-.jakhon-robot__art{display:block;width:37px;height:47.5px;overflow:visible;transform-origin:50% 75%;filter:drop-shadow(0 7px 10px rgba(0,9,21,.32));backface-visibility:hidden}
-.jakhon-robot .jr-head,.jakhon-robot .jr-arm,.jakhon-robot .jr-leg,.jakhon-robot .jr-eye,.jakhon-robot .jr-antenna,.jakhon-robot .jr-shadow,.jakhon-robot .jr-thruster{transform-box:fill-box;transform-origin:center}
-.jakhon-robot .jr-head{animation:nano-listen 5.4s ease-in-out infinite}
-.jakhon-robot .jr-eye{animation:nano-blink 6.2s ease-in-out infinite}
-.jakhon-robot .jr-antenna{animation:nano-antenna 3.3s ease-in-out infinite}
-.jakhon-robot .jr-led{animation:nano-heart 2.8s ease-in-out infinite}
-.jakhon-robot .jr-arm-left{animation:nano-breathe 4.4s ease-in-out infinite}
-.jakhon-robot .jr-arm-right{animation:nano-breathe 4.4s -1s ease-in-out infinite reverse}
-.jakhon-robot .jr-shadow{transition:transform .24s,opacity .24s}
-.jakhon-robot.is-clinging .jr-arm-left,.jakhon-robot.is-clinging .jr-arm-right{animation:nano-grip 3.6s ease-in-out infinite}
-.jakhon-robot.is-flying .jr-thruster{opacity:1;animation:nano-thrust .22s ease-in-out infinite alternate}
-.jakhon-robot.is-flying .jr-leg{animation:nano-feet .3s ease-in-out infinite alternate}
-.jakhon-robot.is-flying .jr-shadow{opacity:.13;transform:scale(.65)}
-.jakhon-robot.is-flying .jakhon-robot__button{pointer-events:none}
-.jakhon-robot.is-flying .jakhon-robot__art{animation:nano-tilt 1.1s ease-in-out infinite alternate}
-.jakhon-robot.is-facing-left:not(.is-flying):not(.is-dragging) .jakhon-robot__art{transform:scaleX(-1)}
-.jakhon-robot.is-landing .jakhon-robot__art{animation:nano-touchdown .42s cubic-bezier(.2,.8,.3,1) both}
-.jakhon-robot.is-inspecting .jr-head{animation:nano-look 1.4s ease-in-out 1 both}
-.jakhon-robot.is-waving .jr-arm-right{animation:nano-wave .21s ease-in-out 5 alternate}
-.jakhon-robot.is-waving .jr-head{animation:nano-nod .62s ease-in-out 1}
-.jakhon-robot.is-bouncing .jakhon-robot__art{animation:nano-pop .86s cubic-bezier(.3,.75,.2,1) both}
-.jakhon-robot.is-balancing .jakhon-robot__art{animation:nano-balance 1.25s ease-in-out both}
-.jakhon-robot.is-napping .jr-eye{animation:nano-sleep 2.1s ease-in-out both}
-.jakhon-robot.is-napping .jr-head{animation:nano-nod 2s ease-in-out both}
-.jakhon-robot.is-dragging.is-ready:not(.is-hidden){opacity:1}
+body.menu-open .jakhon-robot{opacity:0!important;visibility:hidden}
+.jakhon-robot__button{position:absolute;inset:0 auto auto 0;display:block;width:var(--jr-w);height:calc(var(--jr-w)*1.297);border:0;padding:0;margin:0;background:transparent;border-radius:40%;cursor:grab;pointer-events:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+.jakhon-robot.is-hidden .jakhon-robot__button,.jakhon-robot.is-flying:not(.is-patrolling) .jakhon-robot__button{pointer-events:none}
 .jakhon-robot.is-dragging .jakhon-robot__button{cursor:grabbing}
-.jakhon-robot.is-dragging .jakhon-robot__art{animation:nano-held .95s ease-in-out infinite alternate}
-.jakhon-robot.is-dragging .jr-arm-left,.jakhon-robot.is-dragging .jr-arm-right{animation:nano-grab-arm .65s ease-in-out infinite alternate}
-.jakhon-robot.is-dragging .jr-leg{animation:nano-feet .33s ease-in-out infinite alternate}
-.jakhon-robot.is-dragging .jr-thruster{opacity:.65;animation:nano-thrust .33s ease-in-out infinite alternate}
-.jakhon-robot__bubble{position:absolute;right:calc(100% + 6px);top:3px;min-width:72px;max-width:130px;padding:7px 10px;color:#ecfffb;background:rgba(6,25,38,.96);border:1px solid rgba(112,232,208,.45);border-radius:12px 12px 3px 12px;box-shadow:0 8px 23px rgba(0,0,0,.22);font:700 11px/1.35 "Inter","Segoe UI",system-ui,sans-serif;text-align:center;white-space:normal;opacity:0;transform:translateY(5px) scale(.94);transition:opacity .2s,transform .2s;pointer-events:none}
-.jakhon-robot__bubble.on-right{right:auto;left:calc(100% + 6px);border-radius:12px 12px 12px 3px}
-.jakhon-robot__bubble.is-visible{opacity:1;transform:translateY(0) scale(1)}
-body.menu-open .jakhon-robot{opacity:0!important;pointer-events:none}
-body.menu-open .jakhon-robot__button{pointer-events:none}
-@keyframes nano-listen{0%,30%,85%,100%{transform:rotate(0)}42%,57%{transform:rotate(-3deg)}65%,75%{transform:rotate(2deg)}}
-@keyframes nano-blink{0%,39%,43%,100%{transform:scaleY(1)}41%{transform:scaleY(.1)}}
-@keyframes nano-antenna{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(9deg)}}
-@keyframes nano-heart{0%,100%{opacity:.65}50%{opacity:1}}
-@keyframes nano-breathe{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
-@keyframes nano-grip{0%,100%{transform:rotate(0)}55%{transform:rotate(5deg)}}
-@keyframes nano-thrust{from{transform:scale(.82,.65);opacity:.5}to{transform:scale(1.13,1.17);opacity:1}}
-@keyframes nano-feet{from{transform:rotate(-12deg)}to{transform:rotate(11deg)}}
-@keyframes nano-tilt{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
-@keyframes nano-touchdown{0%{transform:translateY(-7px) scale(.95,1.08)}55%{transform:translateY(2px) scale(1.06,.94)}100%{transform:none}}
-@keyframes nano-look{0%,100%{transform:rotate(0)}28%,48%{transform:rotate(-7deg)}70%,86%{transform:rotate(6deg)}}
-@keyframes nano-wave{from{transform:rotate(-25deg)}to{transform:rotate(32deg)}}
-@keyframes nano-nod{0%,100%{transform:rotate(0)}45%{transform:rotate(7deg)}}
-@keyframes nano-pop{0%,100%{transform:none}30%{transform:translateY(-16px) scale(.95,1.06)}70%{transform:translateY(1px) scale(1.04,.96)}}
-@keyframes nano-balance{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}70%{transform:rotate(7deg)}}
-@keyframes nano-sleep{0%,100%{transform:scaleY(1)}30%,80%{transform:scaleY(.1)}}
-@keyframes nano-held{from{transform:translateY(-2px) rotate(-4deg)}to{transform:translateY(-6px) rotate(4deg)}}
-@keyframes nano-grab-arm{from{transform:rotate(-28deg)}to{transform:rotate(16deg)}}
-@media(max-width:820px){.jakhon-robot{width:30px;height:44px}.jakhon-robot__button{width:30px;height:39px}.jakhon-robot__art{width:30px;height:39px}.jakhon-robot__bubble{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.jakhon-robot,.jakhon-robot *,.jakhon-robot *::before,.jakhon-robot *::after{animation:none!important;transition:none!important}.jakhon-robot.is-hidden{visibility:hidden!important;opacity:0!important}}
+.jakhon-robot__button:focus-visible{outline:3px solid #1872b0;outline-offset:3px}
+.jakhon-robot__art{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 62%;filter:drop-shadow(0 0 .7px rgba(255,255,255,.95)) drop-shadow(0 4px 5px rgba(10,14,20,.28));transition:transform .25s ease}
+.jakhon-robot.is-facing-left:not(.is-flying):not(.is-dragging) .jakhon-robot__art{transform:scaleX(-1)}
 
+/* Parts */
+.jakhon-robot svg *{transform-box:fill-box}
+.jr-fill{fill:var(--jr-accent);transition:fill .5s ease}
+.jr-line{fill:none;stroke:var(--jr-accent);stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s ease}
+.jr-jet-a{stop-color:var(--jr-accent)}.jr-jet-b{stop-color:var(--jr-accent);stop-opacity:0}
+.jr-all{transform-origin:50% 100%;animation:jr-breathe 3.8s ease-in-out infinite}
+.jr-head{transform-origin:50% 92%;transform:rotate(calc(var(--jr-look-x)*3.5deg));transition:transform .3s ease}
+.jr-gaze{transform:translate(calc(var(--jr-look-x)*2.8px),calc(var(--jr-look-y)*2.2px));transition:transform .14s ease-out}
+.jr-eye{transform-origin:50% 50%;transition:transform .07s linear}
+.jr-mouth{transform-origin:50% 50%}
+.jr-arm{transition:transform .3s ease}
+.jr-arm-left{transform-origin:55% 10%}
+.jr-arm-right{transform-origin:45% 10%}
+.jr-leg{transform-origin:50% 0}
+.jr-antenna{transform-origin:50% 100%;animation:jr-antenna 3.4s ease-in-out infinite}
+.jr-led{transform-origin:50% 50%}
+.jr-core{animation:jr-core 2.6s ease-in-out infinite}
+.jr-thruster{opacity:0;transform-origin:50% 0;transition:opacity .2s}
+.jr-shadow{transform-origin:50% 50%;transition:transform .24s,opacity .24s}
+.jr-blush{opacity:0;transition:opacity .3s}
 
-/* v7: lightweight perspective depth; no WebGL library or extra network loads.
-   Use real screen-space contact instead of visual floating next to text. */
-.jakhon-robot {
-  --jr-yaw: 7deg;
-  --jr-sole: 44.6px;
-  perspective: 220px;
-}
-.jakhon-robot__button { transform-style: preserve-3d; }
-.jakhon-robot__art {
-  transform-style: preserve-3d;
-  transform-origin: 50% 66%;
-  transform: perspective(180px) rotateY(var(--jr-yaw)) rotateX(-7deg);
-  filter: drop-shadow(2px 3px 4px rgba(0,16,31,.35))
-          drop-shadow(-1px 0 1px rgba(126,250,236,.17));
-}
-.jakhon-robot.is-facing-left:not(.is-flying):not(.is-dragging) .jakhon-robot__art {
-  transform: perspective(180px) rotateY(-9deg) rotateX(-7deg);
-}
-.jakhon-robot.is-perched .jakhon-robot__button::after {
-  content:"";
-  position:absolute;
-  top:calc(var(--jr-sole) - 2px);
-  left:calc(50% - 9px);
-  bottom:auto;
-  width:18px;
-  height:4px;
-  border:0;
-  border-radius:50%;
-  background:radial-gradient(ellipse,#48ddc1b8 0%,#48ddc159 32%,transparent 80%);
-  transform:scale(1);
-  opacity:.88;
-  pointer-events:none;
-}
-.jakhon-robot.is-flying .jakhon-robot__art {
-  animation:nano-flight-3d 1.05s ease-in-out infinite alternate;
-}
-.jakhon-robot.is-patrolling .jakhon-robot__button {
-  pointer-events:auto;
-  cursor:grab;
-}
-.jakhon-robot.is-patrolling .jr-thruster {
-  opacity:1;
-  animation:nano-thrust .24s ease-in-out infinite alternate;
-}
-.jakhon-robot.is-dragging .jakhon-robot__art {
-  animation:nano-grip-3d .9s ease-in-out infinite alternate;
-}
-@keyframes nano-flight-3d {
-  from {transform:perspective(180px) rotateY(calc(var(--jr-yaw) - 5deg)) rotateX(-12deg) rotateZ(-3deg) translateY(-1px)}
-  to   {transform:perspective(180px) rotateY(calc(var(--jr-yaw) + 5deg)) rotateX(5deg) rotateZ(3deg) translateY(-5px)}
-}
-@keyframes nano-grip-3d {
-  from {transform:perspective(180px) rotateY(-12deg) rotateX(-10deg) rotateZ(-5deg) translateY(-2px)}
-  to   {transform:perspective(180px) rotateY(12deg) rotateX(5deg) rotateZ(5deg) translateY(-5px)}
-}
-@media(max-width:820px){
-  .jakhon-robot { --jr-sole:36.2px; }
-  .jakhon-robot.is-perched .jakhon-robot__button::after {
-    width:14px;left:calc(50% - 7px);
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  .jakhon-robot.is-flying .jakhon-robot__art,
-  .jakhon-robot.is-dragging .jakhon-robot__art {animation:none!important}
-}
+/* Faces */
+.jr-face{display:none}
+.jakhon-robot:not([data-mood]) .jr-face--normal,.jakhon-robot[data-mood=normal] .jr-face--normal,
+.jakhon-robot[data-mood=happy] .jr-face--happy,.jakhon-robot[data-mood=wink] .jr-face--wink,
+.jakhon-robot[data-mood=love] .jr-face--love,.jakhon-robot[data-mood=wow] .jr-face--wow,
+.jakhon-robot[data-mood=sleepy] .jr-face--sleepy,.jakhon-robot[data-mood=dizzy] .jr-face--dizzy,
+.jakhon-robot[data-mood=scared] .jr-face--scared{display:inline}
+.jakhon-robot[data-mood=love] .jr-blush,.jakhon-robot[data-mood=happy] .jr-blush{opacity:.8}
+.jakhon-robot[data-mood=scared]{--jr-accent:#ff7a59!important}
+.jakhon-robot[data-mood=dizzy] .jr-head{animation:jr-wobble 1.1s ease-in-out infinite}
+.jakhon-robot.is-blink .jr-eye{transform:scaleY(.1)}
+.jakhon-robot.is-talking .jr-mouth{animation:jr-talk .2s ease-in-out infinite alternate}
+.jakhon-robot.is-alert .jr-led{filter:drop-shadow(0 0 3px var(--jr-accent))}
+.jakhon-robot.is-alert .jr-antenna{animation-duration:.9s}
+.jakhon-robot.is-hover:not(.is-flying):not(.is-dragging) .jr-arm-left{transform:rotate(128deg)}
 
+/* Reactions at rest */
+.jakhon-robot.is-landing .jr-all{animation:jr-squash .42s cubic-bezier(.2,.8,.3,1) both}
+.jakhon-robot.is-bouncing .jr-all{animation:jr-hop .9s cubic-bezier(.3,.75,.2,1) both}
+.jakhon-robot.is-balancing .jr-all{animation:jr-sway 1.3s ease-in-out both}
+.jakhon-robot.is-inspecting .jr-head{animation:jr-scan 1.7s ease-in-out both}
+.jakhon-robot.is-inspecting .jr-gaze{animation:jr-scan-eyes 1.7s ease-in-out both}
+.jakhon-robot.is-waving .jr-arm-right{animation:jr-wave .26s ease-in-out 4 alternate both}
+.jakhon-robot.is-waving .jr-head{animation:jr-tilt 1.05s ease-in-out both}
+.jakhon-robot.is-stretching .jr-all{animation:jr-stretch 1.5s ease-in-out both}
+.jakhon-robot.is-stretching .jr-arm-left{animation:jr-arm-up-l 1.5s ease-in-out both}
+.jakhon-robot.is-stretching .jr-arm-right{animation:jr-arm-up-r 1.5s ease-in-out both}
+.jakhon-robot.is-cheering .jr-all{animation:jr-hop .62s cubic-bezier(.3,.75,.2,1) 2 both}
+.jakhon-robot.is-cheering .jr-arm-left{transform:rotate(155deg)}
+.jakhon-robot.is-cheering .jr-arm-right{transform:rotate(-155deg)}
+.jakhon-robot.is-pointing .jr-arm-right{transform:rotate(-98deg)}
+.jakhon-robot.is-pointing .jr-head{animation:jr-tilt 1.6s ease-in-out both}
+.jakhon-robot.is-nodding .jr-head{animation:jr-nod .4s ease-in-out 2 both}
+.jakhon-robot.is-shaking .jr-head{animation:jr-no .2s ease-in-out 4 alternate both}
+.jakhon-robot.is-shivering .jr-all{animation:jr-shiver .09s linear 11 alternate both}
+.jakhon-robot.is-dancing .jr-all{animation:jr-dance .43s ease-in-out 6 alternate both}
+.jakhon-robot.is-dancing .jr-arm-left{animation:jr-dance-arm-l .43s ease-in-out 6 alternate both}
+.jakhon-robot.is-dancing .jr-arm-right{animation:jr-dance-arm-r .43s ease-in-out 6 alternate both}
+.jakhon-robot.is-dancing .jr-leg-left{animation:jr-dangle .43s ease-in-out 6 alternate both}
+.jakhon-robot.is-flipping .jakhon-robot__art{animation:jr-flip .95s cubic-bezier(.4,.1,.3,1) both}
+.jakhon-robot.is-spinning .jakhon-robot__art{animation:jr-spin .9s ease-in-out both}
+.jakhon-robot.is-sensing .jr-led{animation:jr-ping .7s ease-out both}
+.jakhon-robot.is-napping .jr-all{animation-duration:6s}
+.jakhon-robot.is-napping .jr-head{transform:translateY(1.6px) rotate(9deg)}
+.jakhon-robot.is-napping .jr-antenna{animation:none;transform:rotate(38deg)}
+.jakhon-robot.is-napping .jr-core{animation-duration:5s}
 
-/* Nano v8 flight dynamics: body attitude follows actual X/Y velocity. */
-.jakhon-robot {
-  --jr-pitch:-7deg;
-  --jr-roll:0deg;
-  --jr-yaw:0deg;
-}
-.jakhon-robot.is-flying .jakhon-robot__art {
-  animation:none;
-  transform:perspective(180px)
-    rotateY(var(--jr-yaw))
-    rotateX(var(--jr-pitch))
-    rotateZ(var(--jr-roll));
-  transition:transform 105ms linear;
-  filter:drop-shadow(1px 7px 7px rgba(0,17,37,.36))
-         drop-shadow(0 0 3px rgba(97,243,218,.18));
-}
-.jakhon-robot.is-flying .jr-shadow {
-  opacity:.1;
-  transform:scale(.64);
-}
-.jakhon-robot.is-flying .jr-leg-left {
-  animation:nano-flight-left-foot .32s ease-in-out infinite alternate;
-}
-.jakhon-robot.is-flying .jr-leg-right {
-  animation:nano-flight-right-foot .27s ease-in-out infinite alternate;
-}
-.jakhon-robot.is-flying .jr-arm-left {
-  animation:nano-flight-left-arm .48s ease-in-out infinite alternate;
-}
-.jakhon-robot.is-flying .jr-arm-right {
-  animation:nano-flight-right-arm .46s ease-in-out infinite alternate;
-}
-/* Jet intensity changes with the active flight phase. */
-.jakhon-robot.is-takeoff .jr-thruster {
-  opacity:1;
-  animation:nano-v8-liftoff-jet .115s ease-in-out infinite alternate;
-  filter:drop-shadow(0 2px 4px rgba(68,227,235,.7));
-}
-.jakhon-robot.is-cruising .jr-thruster {
-  opacity:.88;
-  animation:nano-v8-cruise-jet .23s ease-in-out infinite alternate;
-}
-.jakhon-robot.is-descending .jr-thruster {
-  opacity:.75;
-  animation:nano-v8-landing-jet .17s ease-in-out infinite alternate;
-}
-.jakhon-robot.is-patrolling .jr-thruster {
-  opacity:.8;
-  animation:nano-v8-cruise-jet .22s ease-in-out infinite alternate;
-}
-.jakhon-robot.is-takeoff .jr-head {
-  animation:nano-v8-look-up .48s ease-out both;
-}
-.jakhon-robot.is-descending .jr-head {
-  animation:nano-v8-look-down .45s ease-in-out both;
-}
-.jakhon-robot.is-landing .jr-thruster {
-  animation:nano-v8-engine-cut .38s ease-out both;
-}
-@keyframes nano-v8-liftoff-jet {
-  from {transform:scale(.83,.85) translateY(0);opacity:.82}
-  to {transform:scale(1.13,1.55) translateY(2px);opacity:1}
-}
-@keyframes nano-v8-cruise-jet {
-  from {transform:scale(.8,.75);opacity:.62}
-  to {transform:scale(1.08,1.17);opacity:.95}
-}
-@keyframes nano-v8-landing-jet {
-  from {transform:scale(.92,.62);opacity:.58}
-  to {transform:scale(1.14,1.05);opacity:.9}
-}
-@keyframes nano-v8-engine-cut {
-  from {transform:scale(1);opacity:.8}
-  to {transform:scale(.35,.2);opacity:0}
-}
-@keyframes nano-v8-look-up {
-  from {transform:rotate(0)}
-  to {transform:rotate(-7deg)}
-}
-@keyframes nano-v8-look-down {
-  from {transform:rotate(0)}
-  to {transform:rotate(7deg)}
-}
-@keyframes nano-flight-left-foot {
-  from {transform:rotate(9deg)}
-  to {transform:rotate(-10deg)}
-}
-@keyframes nano-flight-right-foot {
-  from {transform:rotate(-11deg)}
-  to {transform:rotate(9deg)}
-}
-@keyframes nano-flight-left-arm {
-  from {transform:rotate(-13deg)}
-  to {transform:rotate(10deg)}
-}
-@keyframes nano-flight-right-arm {
-  from {transform:rotate(11deg)}
-  to {transform:rotate(-12deg)}
-}
-@media (prefers-reduced-motion:reduce) {
-  .jakhon-robot.is-flying .jakhon-robot__art,
-  .jakhon-robot.is-flying .jr-leg,
-  .jakhon-robot.is-flying .jr-arm,
-  .jakhon-robot.is-flying .jr-thruster,
-  .jakhon-robot.is-flying .jr-head {
-    animation:none!important;
-    transition:none!important;
-  }
-}
+/* Flight and drag */
+.jakhon-robot.is-flying .jakhon-robot__art{transform:perspective(220px) rotateY(var(--jr-yaw)) rotateX(var(--jr-pitch)) rotateZ(var(--jr-roll));transition:transform 105ms linear;filter:drop-shadow(0 0 .7px rgba(255,255,255,.95)) drop-shadow(0 9px 8px rgba(10,14,20,.3))}
+.jakhon-robot.is-flying .jr-all{animation:none}
+.jakhon-robot.is-flying .jr-shadow,.jakhon-robot.is-dragging .jr-shadow{opacity:0;transform:scale(.6)}
+.jakhon-robot.is-flying .jr-thruster{opacity:1;animation:jr-jet var(--jr-jet-period,.3s) ease-in-out infinite alternate}
+.jakhon-robot.is-takeoff .jr-thruster,.jakhon-robot.is-flight-fast .jr-thruster{animation-name:jr-jet-strong}
+.jakhon-robot.is-flying .jr-arm-left{transform:rotate(34deg)}
+.jakhon-robot.is-flying .jr-arm-right{transform:rotate(-34deg)}
+.jakhon-robot.is-flight-fast .jr-arm-left{transform:rotate(58deg)}
+.jakhon-robot.is-flight-fast .jr-arm-right{transform:rotate(-58deg)}
+.jakhon-robot.is-flying .jr-leg-left{animation:jr-dangle .32s ease-in-out infinite alternate}
+.jakhon-robot.is-flying .jr-leg-right{animation:jr-dangle .27s ease-in-out infinite alternate-reverse}
+.jakhon-robot.is-descending .jr-leg{animation:none}
+.jakhon-robot.is-dragging .jakhon-robot__art{animation:jr-held .9s ease-in-out infinite alternate}
+.jakhon-robot.is-dragging .jr-all{animation:none}
+.jakhon-robot.is-dragging .jr-arm-left{animation:jr-flail-l .5s ease-in-out infinite alternate}
+.jakhon-robot.is-dragging .jr-arm-right{animation:jr-flail-r .44s ease-in-out infinite alternate}
+.jakhon-robot.is-dragging .jr-leg-left{animation:jr-dangle .36s ease-in-out infinite alternate}
+.jakhon-robot.is-dragging .jr-leg-right{animation:jr-dangle .3s ease-in-out infinite alternate-reverse}
 
+/* Speech bubble and menu */
+.jakhon-robot__bubble{position:absolute;left:0;top:0;width:max-content;max-width:min(244px,calc(100vw - 24px));padding:10px 14px;background:#fff;color:#14171c;border-radius:16px;box-shadow:0 12px 32px rgba(10,14,20,.24),0 0 0 1px rgba(20,23,28,.09);font:500 14.5px/1.4 Onest,system-ui,sans-serif;letter-spacing:0;text-align:left;opacity:0;visibility:hidden;transform:translateY(6px) scale(.96);transition:opacity .18s ease,transform .18s ease,visibility .18s;pointer-events:none}
+.jakhon-robot__bubble.is-visible{opacity:1;visibility:visible;transform:none}
+.jakhon-robot__bubble p{margin:0;text-wrap:pretty}
+.jakhon-robot__bubble.has-actions{pointer-events:auto;padding:14px}
+.jakhon-robot__bubble.has-actions p{font-weight:650;font-size:15.5px}
+.jr-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.jr-actions a,.jr-actions button{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:0;border-radius:10px;background:#eef0f2;color:#14171c;font:600 14px/1 Onest,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s}
+.jr-actions a:hover,.jr-actions button:hover,.jr-actions .is-main{background:#14171c;color:#fff}
+.jr-actions .is-main:hover{background:#343b46}
+.jr-actions a:focus-visible,.jr-actions button:focus-visible{outline:3px solid #1872b0;outline-offset:2px}
 
-/* Nano v9 — vector flight. No portal, disappearance or position teleportation. */
-.jakhon-robot {
-  --jr-speed: 0;
-  --jr-jet-period: .35s;
-}
-.jakhon-robot.is-flying.is-ready:not(.is-hidden) {
-  opacity: 1;
-}
-.jakhon-robot.is-flying .jakhon-robot__art {
-  animation: none !important;
-  transform: perspective(180px) rotateY(var(--jr-yaw))
-    rotateX(var(--jr-pitch)) rotateZ(var(--jr-roll));
-  transition: transform 135ms linear;
-}
-.jakhon-robot.is-flying .jr-thruster {
-  animation-duration: var(--jr-jet-period, .3s);
-  filter: drop-shadow(0 1px calc(2px + 4px * var(--jr-speed))
-    rgba(57,236,237,.75));
-}
-.jakhon-robot.is-flight-fast .jr-thruster {
-  opacity:1;
-  filter: drop-shadow(0 4px 7px rgba(77,242,243,.86));
-}
-.jakhon-robot.is-flight-fast .jr-leg {
-  animation-duration:.17s;
-}
-.jakhon-robot.is-flight-fast .jr-arm {
-  animation-duration:.29s;
-}
-.jakhon-robot.is-flight-braking .jr-thruster {
-  opacity:.55;
-  animation-duration:.43s;
-}
-.jakhon-robot[data-flight-direction="left"].is-cruising .jr-head {
-  animation:nano-v9-look-left .38s ease-out both;
-}
-.jakhon-robot[data-flight-direction="right"].is-cruising .jr-head {
-  animation:nano-v9-look-right .38s ease-out both;
-}
-.jakhon-robot[data-flight-direction="up"].is-cruising .jr-head,
-.jakhon-robot.is-takeoff .jr-head {
-  animation:nano-v8-look-up .4s ease-out both;
-}
-.jakhon-robot[data-flight-direction="down"].is-cruising .jr-head,
-.jakhon-robot.is-descending .jr-head {
-  animation:nano-v8-look-down .4s ease-out both;
-}
-@keyframes nano-v9-look-left {
-  from {transform:rotate(0deg)}to{transform:rotate(-6deg)}
-}
-@keyframes nano-v9-look-right {
-  from {transform:rotate(0deg)}to{transform:rotate(6deg)}
-}
-@media(prefers-reduced-motion:reduce) {
-  .jakhon-robot.is-flying .jakhon-robot__art {
-    animation:none!important;
-    transition:none!important;
-  }
-}
+/* Particles */
+.jr-fx{position:absolute;left:50%;top:-2px;font:700 15px/1 system-ui,sans-serif;font-variant-emoji:text;color:#14171c;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;pointer-events:none;opacity:0;animation:jr-fx 1.35s ease-out forwards}
+.jr-fx--heart{color:#ff3d67}
+.jr-fx--z{font-size:13px;animation-duration:2.1s}
 
+@keyframes jr-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}
+@keyframes jr-antenna{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+@keyframes jr-core{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes jr-talk{from{transform:scaleY(1)}to{transform:scaleY(.3)}}
+@keyframes jr-wobble{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes jr-squash{0%{transform:translateY(-6px) scale(.95,1.07)}55%{transform:scale(1.07,.92)}100%{transform:none}}
+@keyframes jr-hop{0%,100%{transform:none}12%{transform:scale(1.06,.93)}38%{transform:translateY(-17px) scale(.96,1.06)}72%{transform:scale(1.05,.95)}}
+@keyframes jr-sway{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}70%{transform:rotate(8deg)}}
+@keyframes jr-scan{0%,100%{transform:rotate(0)}28%,46%{transform:rotate(-8deg)}70%,86%{transform:rotate(7deg)}}
+@keyframes jr-scan-eyes{0%,100%{transform:none}28%,46%{transform:translate(-3px,0)}70%,86%{transform:translate(3px,0)}}
+@keyframes jr-wave{from{transform:rotate(-160deg)}to{transform:rotate(-118deg)}}
+@keyframes jr-tilt{0%,100%{transform:rotate(0)}30%,75%{transform:rotate(6deg)}}
+@keyframes jr-stretch{0%,100%{transform:none}35%,70%{transform:scaleY(1.07)}}
+@keyframes jr-arm-up-l{0%,100%{transform:rotate(0)}35%,70%{transform:rotate(165deg)}}
+@keyframes jr-arm-up-r{0%,100%{transform:rotate(0)}35%,70%{transform:rotate(-165deg)}}
+@keyframes jr-nod{0%,100%{transform:none}50%{transform:translateY(2.6px) rotate(3deg)}}
+@keyframes jr-no{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes jr-shiver{from{transform:translateX(-1.4px)}to{transform:translateX(1.4px)}}
+@keyframes jr-dance{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-4px) rotate(7deg)}}
+@keyframes jr-dance-arm-l{from{transform:rotate(150deg)}to{transform:rotate(40deg)}}
+@keyframes jr-dance-arm-r{from{transform:rotate(-40deg)}to{transform:rotate(-150deg)}}
+@keyframes jr-dangle{from{transform:rotate(-13deg)}to{transform:rotate(12deg)}}
+@keyframes jr-flip{0%{transform:translateY(0) rotate(0)}12%{transform:translateY(3px) rotate(0)}40%{transform:translateY(-24px) rotate(-150deg)}70%{transform:translateY(-22px) rotate(-320deg)}100%{transform:translateY(0) rotate(-360deg)}}
+@keyframes jr-spin{from{transform:perspective(220px) rotateY(0)}to{transform:perspective(220px) rotateY(360deg)}}
+@keyframes jr-ping{0%{transform:scale(1);filter:none}40%{transform:scale(1.8);filter:drop-shadow(0 0 4px var(--jr-accent))}100%{transform:scale(1);filter:none}}
+@keyframes jr-jet{from{transform:scale(.8,.7);opacity:.6}to{transform:scale(1.08,1.15);opacity:.95}}
+@keyframes jr-jet-strong{from{transform:scale(.9,1);opacity:.85}to{transform:scale(1.2,1.6);opacity:1}}
+@keyframes jr-held{from{transform:translateY(-2px) rotate(-5deg)}to{transform:translateY(-6px) rotate(5deg)}}
+@keyframes jr-flail-l{from{transform:rotate(170deg)}to{transform:rotate(110deg)}}
+@keyframes jr-flail-r{from{transform:rotate(-110deg)}to{transform:rotate(-170deg)}}
+@keyframes jr-fx{0%{opacity:0;transform:translate(-50%,0) scale(.6)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-46px) scale(1.15)}}
 
-/* Aero Orb v10 — spherical drone, two counter-rotating stabilizers.
-   Rendered dimensions stay 37x52px desktop and 30x44px mobile. */
-.jakhon-robot--aero {
-  --jr-rotor-period: .66s;
-  --jr-jet-period: .36s;
-  --jr-pitch: -6deg;
-  --jr-roll: 0deg;
-  --jr-yaw: 0deg;
-}
-.jakhon-robot--aero .jakhon-robot__art {
-  transform-origin: 50% 57%;
-  filter: drop-shadow(0 5px 7px rgba(0,12,27,.32))
-          drop-shadow(0 0 2px rgba(123,252,234,.19));
-}
-.jakhon-robot--aero .jr-hull {
-  filter: drop-shadow(0 1px 1px rgba(14,60,76,.27));
-}
-.jakhon-robot--aero .jr-rotor {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: aero-rotor-spin var(--jr-rotor-period) linear infinite;
-}
-.jakhon-robot--aero .jr-rotor-left {
-  animation-direction: normal;
-}
-.jakhon-robot--aero .jr-rotor-right {
-  animation-direction: reverse;
-}
-.jakhon-robot--aero .jr-eye {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: aero-blink 6.4s ease-in-out infinite;
-}
-.jakhon-robot--aero .jr-antenna {
-  animation: aero-beacon 2.7s ease-in-out infinite;
-}
-.jakhon-robot--aero .jr-head {
-  transform-box: fill-box;
-  transform-origin: 50% 60%;
-  animation: aero-idle-look 5.5s ease-in-out infinite;
-}
-.jakhon-robot--aero .jr-shadow {
-  opacity: .24;
-  transform: scale(.88);
-}
-.jakhon-robot--aero.is-perched .jr-rotor {
-  animation-duration: 1.2s;
-  opacity: .66;
-}
-.jakhon-robot--aero.is-perched .jr-thruster {
-  opacity: 0;
-}
-.jakhon-robot--aero.is-perched .jr-leg {
-  animation: none;
-}
-.jakhon-robot--aero.is-flying .jakhon-robot__art {
-  transform: perspective(180px) rotateY(var(--jr-yaw))
-    rotateX(var(--jr-pitch)) rotateZ(var(--jr-roll));
-  animation: none !important;
-  transition: transform 120ms linear;
-}
-.jakhon-robot--aero.is-flying .jr-rotor {
-  animation-duration: var(--jr-jet-period, .3s);
-  opacity: 1;
-}
-.jakhon-robot--aero.is-flying .jr-thruster {
-  opacity: .85;
-  animation: aero-reactor var(--jr-jet-period, .3s) ease-in-out infinite alternate;
-}
-.jakhon-robot--aero.is-flight-fast .jr-rotor {
-  animation-duration: .11s;
-}
-.jakhon-robot--aero.is-flight-fast .jr-thruster {
-  animation-duration: .12s;
-  opacity: 1;
-}
-.jakhon-robot--aero.is-flight-braking .jr-rotor {
-  animation-duration: .42s;
-}
-.jakhon-robot--aero.is-descending .jr-thruster {
-  animation: aero-retrothrust .19s ease-in-out infinite alternate;
-}
-.jakhon-robot--aero.is-takeoff .jr-thruster {
-  animation: aero-takeoff-boost .13s ease-in-out infinite alternate;
-}
-.jakhon-robot--aero.is-flying .jr-leg {
-  animation: aero-gear-retract .38s ease-out both;
-}
-.jakhon-robot--aero.is-landing .jr-leg {
-  animation: aero-touchdown-skid .43s cubic-bezier(.2,.7,.2,1) both;
-}
-.jakhon-robot--aero.is-landing .jr-thruster {
-  animation: aero-engine-stop .38s ease-out forwards;
-}
-.jakhon-robot--aero.is-dragging .jakhon-robot__art {
-  animation: aero-held-stabilization .85s ease-in-out infinite alternate !important;
-}
-.jakhon-robot--aero.is-dragging .jr-rotor {
-  animation-duration: .19s;
-}
-.jakhon-robot--aero.is-dragging .jr-thruster {
-  opacity: .75;
-  animation: aero-reactor .28s ease-in-out infinite alternate;
-}
-.jakhon-robot--aero.is-waving .jr-arm-right {
-  animation: aero-rotor-salute .72s ease-in-out both;
-}
-.jakhon-robot--aero.is-bouncing .jakhon-robot__art {
-  animation: aero-small-liftoff .78s ease-in-out both;
-}
-.jakhon-robot--aero.is-inspecting .jr-head {
-  animation: aero-scan-horizon 1.6s ease-in-out both;
-}
-.jakhon-robot--aero.is-balancing .jakhon-robot__art {
-  animation: aero-stabilizer-correction 1.2s ease-in-out both;
-}
-.jakhon-robot--aero.is-napping .jr-rotor {
-  animation-duration: 2.1s;
-  opacity: .4;
-}
-.jakhon-robot--aero.is-napping .jr-eye {
-  animation: aero-rest-eyes 2s ease-in-out both;
-}
-@keyframes aero-rotor-spin {
-  0%,100% {transform:scaleX(1)}
-  25% {transform:scaleX(.13)}
-  50% {transform:scaleX(-1)}
-  75% {transform:scaleX(-.13)}
-}
-@keyframes aero-blink {
-  0%,40%,45%,100% {transform:scaleY(1)}
-  42% {transform:scaleY(.12)}
-}
-@keyframes aero-beacon {
-  0%,100% {opacity:.46}
-  50% {opacity:1;filter:drop-shadow(0 0 2px #8dffe5)}
-}
-@keyframes aero-idle-look {
-  0%,26%,80%,100% {transform:rotate(0deg)}
-  34%,45% {transform:rotate(-2.5deg)}
-  58%,66% {transform:rotate(2.5deg)}
-}
-@keyframes aero-reactor {
-  from {transform:scale(.82,.73);opacity:.48}
-  to {transform:scale(1.12,1.19);opacity:1}
-}
-@keyframes aero-takeoff-boost {
-  from {transform:scale(.92,1);opacity:.83}
-  to {transform:scale(1.18,1.48);opacity:1}
-}
-@keyframes aero-retrothrust {
-  from {transform:scale(1,.62);opacity:.64}
-  to {transform:scale(1.15,1.12);opacity:.95}
-}
-@keyframes aero-gear-retract {
-  from {transform:rotate(0deg)}
-  to {transform:rotate(10deg)}
-}
-@keyframes aero-touchdown-skid {
-  0% {transform:translateY(-3px)}
-  60% {transform:translateY(1.3px)}
-  100% {transform:none}
-}
-@keyframes aero-engine-stop {
-  from {opacity:1;transform:scale(1)}
-  to {opacity:0;transform:scale(.25)}
-}
-@keyframes aero-held-stabilization {
-  from {transform:perspective(180px) rotateY(-12deg) rotateZ(-5deg) translateY(-3px)}
-  to {transform:perspective(180px) rotateY(12deg) rotateZ(5deg) translateY(-5px)}
-}
-@keyframes aero-rotor-salute {
-  0%,100% {transform:rotate(0)}
-  45%,70% {transform:rotate(-13deg)}
-}
-@keyframes aero-small-liftoff {
-  0%,100% {transform:translateY(0) scale(1)}
-  35% {transform:translateY(-9px) scale(.96,1.03)}
-  70% {transform:translateY(-2px)}
-}
-@keyframes aero-scan-horizon {
-  0%,100% {transform:rotate(0)}
-  30%,45% {transform:rotate(-7deg)}
-  65%,82% {transform:rotate(7deg)}
-}
-@keyframes aero-stabilizer-correction {
-  0%,100% {transform:rotate(0)}
-  25% {transform:rotate(-5deg)}
-  70% {transform:rotate(5deg)}
-}
-@keyframes aero-rest-eyes {
-  0%,100% {transform:scaleY(1)}
-  25%,80% {transform:scaleY(.13)}
-}
-@media(prefers-reduced-motion: reduce) {
-  .jakhon-robot--aero .jr-rotor,
-  .jakhon-robot--aero .jr-head,
-  .jakhon-robot--aero .jr-eye,
-  .jakhon-robot--aero .jr-antenna,
-  .jakhon-robot--aero.is-flying .jr-thruster {
-    animation:none!important;
-    transition:none!important;
-  }
-}
+@media(max-width:820px){.jakhon-robot{--jr-w:38px}.jakhon-robot__bubble{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.jakhon-robot,.jakhon-robot *,.jakhon-robot *::before,.jakhon-robot *::after{animation:none!important;transition:none!important}}
