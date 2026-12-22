@@ -5,15 +5,35 @@ const L=(ru,en,uz)=>({ru,en,uz});
 const S=(stage,ru,en,uz)=>({stage,label:L(ru,en,uz)});
 const D=(title,area,status,summary,why,features,steps,stack,release=null,url=null)=>({title,area,status,summary,why,features,steps,stack,release,url});
 const projects={
-secretly:D("Secretly","TELEGRAM / PRIVACY","development",
-L("Telegram-бот и мини-приложение о приватном общении. Рабочая версия собирается и тестируется локально, публичного бота пока нет.","A Telegram bot and mini app about private communication. A working version is built and tested locally; there is no public bot yet.","Shaxsiy muloqot uchun Telegram bot va mini ilova. Ishchi versiya lokal sinovda, ommaviy bot hali yo‘q."),
-L("Подробности раскрою к запуску.","Details will be shared at launch.","Tafsilotlar ishga tushirishda e’lon qilinadi."),
-[L("Сервер, веб-интерфейс и пульт модерации","Server, web interface and moderation desk","Server, veb-interfeys va moderatsiya pulti"),
-L("Приглашения и лимиты для закрытой беты","Invitations and limits for a closed beta","Yopiq beta uchun takliflar va limitlar")],
-[S("now","Разработка и автоматические тесты","Development and automated tests","Ishlab chiqish va avtomatik testlar"),
-S("next","Подключить живого бота и пройти сквозную проверку","Connect the live bot and pass end-to-end checks","Botni ulash va to‘liq tekshiruvdan o‘tkazish"),
-S("target","Открыть бота для всех; дата не объявлена","Open the bot to everyone, no date announced","Botni hammaga ochish, sana e’lon qilinmagan")],
+secretly:D("Secretly","TELEGRAM","live",
+L("Telegram-бот и мини-приложение: анонимные сообщения, тесты о дружбе и игры с друзьями. Запущен 20.12.2026.","A Telegram bot and mini app with anonymous messages, friendship quizzes and games with friends. Launched on 20.12.2026.","Telegram bot va mini ilova: anonim xabarlar, do‘stlik testlari va do‘stlar bilan o‘yinlar. 20.12.2026 da ishga tushgan."),
+L("Узнать, что о вас думают друзья, и поиграть вместе, не выходя из Telegram.","Find out what friends think of you and play together without leaving Telegram.","Do‘stlaringiz siz haqingizda nima o‘ylashini bilish va Telegram’dan chiqmay birga o‘ynash."),
+[L("Анонимные сообщения по личной ссылке и опросы","Anonymous messages through a personal link, and polls","Shaxsiy havola orqali anonim xabarlar va so‘rovnomalar"),
+L("Готовые и свои тесты о дружбе","Ready-made and custom friendship quizzes","Tayyor va o‘zingiz tuzgan do‘stlik testlari"),
+L("Игры на двоих: шахматы, шашки, морской бой, домино","Games for two: chess, checkers, battleship, dominoes","Ikki kishilik o‘yinlar: shaxmat, shashka, dengiz jangi, domino"),
+L("«Мафия» и «Бункер» для компании, 8 языков","Mafia and Bunker for groups, 8 languages","Guruh uchun «Mafiya» va «Bunker», 8 til")],
+[S("now","Бот открыт для всех: @OnlySecretlyBot","The bot is open to everyone: @OnlySecretlyBot","Bot hamma uchun ochiq: @OnlySecretlyBot")],
 ["Python","FastAPI","Telegram Mini App"]),
+iestest:D("IES test","TELEGRAM / SAFETY","live",
+L("Бот и мини-приложение для проверки знаний работников электростанций: техника безопасности, эксплуатация и пожарная безопасность.","A bot and mini app that tests power station staff on safety, operation and fire rules.","Elektr stansiyasi xodimlari bilimini tekshirish uchun bot va mini ilova: texnika xavfsizligi, ekspluatatsiya va yong‘in xavfsizligi."),
+L("Проверять знания правил удобно и по желанию, а не только на экзамене.","Check knowledge of the rules easily and voluntarily, not only at an exam.","Qoidalarni bilishni faqat imtihonda emas, qulay va ixtiyoriy tekshirish."),
+[L("Тест на 20 вопросов без ограничения времени","A 20-question test with no time limit","Vaqt cheklanmagan 20 savollik test"),
+L("Блиц: 15 вопросов по 30 секунд","Blitz: 15 questions, 30 seconds each","Blits: har biriga 30 soniyadan 15 savol"),
+L("Разбор ответов со ссылкой на норматив","Answer review with a reference to the regulation","Javoblar tahlili va me’yoriy hujjatga havola"),
+L("Рейтинги, турниры, русский и узбекский языки","Rankings, tournaments, Russian and Uzbek","Reytinglar, turnirlar, rus va o‘zbek tillari")],
+[S("now","Бот работает: @IEStestapp","The bot is live: @IEStestapp","Bot ishlayapti: @IEStestapp"),
+S("next","Пополнение базы вопросов","Adding more questions","Savollar bazasini to‘ldirish")],
+["Telegram Bot","Telegram Mini App"]),
+iesteam:D("IES team","AI VIDEO / SAFETY","live",
+L("Учебный мультсериал для работников Ташкентской ТЭС и бот, где собраны все серии. Вышло 7 серий по 3–4 минуты.","A training cartoon series for Tashkent TPP staff and a bot with every episode. Seven episodes of 3–4 minutes are out.","Toshkent IES xodimlari uchun o‘quv multserial va barcha qismlar jamlangan bot. 3–4 daqiqalik 7 qism chiqqan."),
+L("Объяснять правила безопасности через знакомых героев, а не плакаты.","Explain safety rules through familiar characters instead of posters.","Xavfsizlik qoidalarini plakatlar emas, tanish qahramonlar orqali tushuntirish."),
+[L("Постоянные герои: инспектор, мастер, сварщик, стажёр и другие","Regular characters: inspector, foreman, welder, trainee and others","Doimiy qahramonlar: inspektor, usta, payvandchi, stajyor va boshqalar"),
+L("Озвучка на узбекском языке","Voice-over in Uzbek","O‘zbek tilidagi ovoz"),
+L("Бот и мини-приложение со всеми сериями","A bot and mini app with all episodes","Barcha qismlar bilan bot va mini ilova")],
+[S("now","Выходят новые серии","New episodes are coming out","Yangi qismlar chiqmoqda"),
+S("next","Новые темы по охране труда","New topics on workplace safety","Mehnat muhofazasi bo‘yicha yangi mavzular"),
+S("target","Ролики о том, как работает станция","Videos about how the station works","Stansiya qanday ishlashi haqida roliklar")],
+["AI video","Telegram Bot","Telegram Mini App"]),
 mejdunami:D("MejduNami","TELEGRAM / COUPLES","development",
 L("Telegram-приложение для пар: общий план, викторина и закрытый чат. Сейчас это ранняя сборка 0.11.3 для закрытой проверки.","A Telegram app for couples: a shared plan, a quiz and a private chat. Currently early build 0.11.3 for closed testing.","Juftliklar uchun Telegram ilova: umumiy reja, viktorina va yopiq chat. Hozir yopiq sinov uchun 0.11.3 dastlabki versiya."),
 L("Помочь двоим договариваться о планах и лучше узнавать друг друга.","Help two people agree on plans and get to know each other better.","Ikki kishiga rejalarni kelishish va bir-birini yaxshiroq bilishga yordam berish."),
@@ -99,7 +119,9 @@ S("target","Без обещаний доходности и даты публи�
 ["Data","On-chain","AI"],L("Концепция · ТЗ 2.0","Concept · Spec 2.0","Konsept · TZ 2.0"))
 };
 const metadata={
-secretly:{lastCommit:"2026-12-19"},
+secretly:{botUrl:"https://t.me/OnlySecretlyBot"},
+iestest:{botUrl:"https://t.me/IEStestapp"},
+iesteam:{botUrl:"https://t.me/IESteam_app",channelUrl:"https://t.me/IESteam"},
 mejdunami:{lastCommit:"2026-12-06"},
 localai:{lastCommit:"2026-12-21",detailUrl:"projects/localai.html",manualUrl:"documents/LOCALAI-instrukciya.pdf"},
 j1calc:{lastCommit:"2026-11-14",detailUrl:"projects/j1calc.html"},
@@ -110,6 +132,7 @@ cryptointel:{lastCommit:"2026-12-02",detailUrl:"projects/j1-crypto-intelligence.
 for(const [id,data] of Object.entries(metadata))Object.assign(projects[id],data);
 
 const statusLabels={
+live:L("Уже работает","Live","Ishlayapti"),
 beta:L("Работает в бета-режиме","Working beta","Ishlaydigan beta"),
 design:L("Проектирование","Design stage","Loyihalash"),
 prototype:L("Программный прототип","Software prototype","Dasturiy prototip"),
@@ -136,6 +159,8 @@ expand:L("Подробнее","Details","Batafsil"),
 lastCommit:L("Последний коммит:","Last commit:","So‘nggi commit:"),
 preview:L("Временный сайт KIPSHOP ","Temporary KIPSHOP preview ","KIPSHOP vaqtinchalik sayti "),
 manual:L("Инструкция LOCALAI · PDF ","LOCALAI user guide · PDF ","LOCALAI qo‘llanmasi · PDF "),
+bot:L("Открыть бота","Open the bot","Botni ochish"),
+channel:L("Канал с сериями","Episode channel","Qismlar kanali"),
 details:L("Страница проекта ","Project page ","Loyiha sahifasi ")
 };
 const dlg=document.getElementById("project-detail-dialog");
@@ -178,6 +203,7 @@ function render(id){
  const tech=node("div","pd-tags");item.stack.forEach(x=>tech.append(node("span","",x)));content.append(row(local(ui.stack,lang),tech));
  content.append(node("p","pd-notice",local(ui.notice,lang)));
  const actions=node("div","pd-actions");
+  for(const [key,url] of [["bot",item.botUrl],["channel",item.channelUrl]])if(url){const link=node("a","pd-service",local(ui[key],lang));link.href=url;link.target="_blank";link.rel="noopener noreferrer";actions.append(link);}
  const contact=node("a","pd-contact",local(ui.contact,lang));contact.href="https://t.me/JakhonUZ";contact.target="_blank";contact.rel="noopener noreferrer";actions.append(contact);
  if(item.url){const more=node("a","pd-service",local(ui.studio,lang));more.href=item.url;actions.append(more);}
   if(item.detailUrl){const page=node("a","pd-service",local(ui.details,lang));page.href=item.detailUrl;actions.append(page);}

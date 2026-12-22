@@ -99,6 +99,53 @@ Jahongir Juraev · Jahongir Jurayev · Жахонгир Жураев · Ташк
 Что сделано и что осталось|What’s done and what’s left|Nima tayyor, nima qoldi
 Программы, приложения, боты, сайты|Software, apps, bots, websites|Dasturlar, ilovalar, botlar, saytlar
 Калькулятор стоимости ролика|Video price calculator|Video narxi kalkulyatori
+Каналы и боты|Channels & bots|Kanallar va botlar
+Каналы и боты в Telegram|Telegram channels and bots|Telegram kanallar va botlar
+. Три бота уже работают, у KIPSHOP открыто демо.|. Three bots are already live, and the KIPSHOP demo is open.|. Uchta bot ishlayapti, KIPSHOP demosi ochiq.
+Бот запущен|Bot launched|Bot ishga tushdi
+Бот работает|Bot is live|Bot ishlayapti
+Уже работает|Already working|Ishlayapti
+Анонимные сообщения, тесты о дружбе и игры с друзьями прямо в Telegram.|Anonymous messages, friendship quizzes and games with friends right in Telegram.|Anonim xabarlar, do‘stlik testlari va do‘stlar bilan o‘yinlar to‘g‘ridan-to‘g‘ri Telegram’da.
+Анонимные сообщения и опросы|Anonymous messages and polls|Anonim xabarlar va so‘rovnomalar
+Тест «Кто знает меня лучше?»|“Who knows me best?” quiz|«Meni kim yaxshiroq biladi?» testi
+Шахматы, шашки, домино и морской бой|Chess, checkers, dominoes and battleship|Shaxmat, shashka, domino va dengiz jangi
+«Мафия» и «Бункер» для компании|Mafia and Bunker for groups|Guruh uchun «Mafiya» va «Bunker»
+Интерфейс на 8 языках|Interface in 8 languages|8 tildagi interfeys
+Открыть бота|Open the bot|Botni ochish
+Запущен:|Launched:|Ishga tushgan:
+Проверка знаний для электростанций|Knowledge tests for power stations|Elektr stansiyalari uchun bilim sinovi
+Вопросы по технике безопасности, эксплуатации и пожарной безопасности для работников станций.|Questions on safety, operation and fire rules for power station staff.|Stansiya xodimlari uchun texnika xavfsizligi, ekspluatatsiya va yong‘in xavfsizligi savollari.
+Тест на 20 вопросов и блиц на время|A 20-question test and a timed blitz|20 savollik test va vaqtga blits
+Разбор ответов со ссылкой на норматив|Answer review with a reference to the regulation|Javoblar tahlili va me’yoriy hujjatga havola
+Рейтинги и турниры|Rankings and tournaments|Reytinglar va turnirlar
+Русский и узбекский языки|Russian and Uzbek|Rus va o‘zbek tillari
+Пополнение базы вопросов|Adding more questions|Savollar bazasini to‘ldirish
+Анонс в канале:|Announced in the channel:|Kanaldagi e’lon:
+Выходят новые серии|New episodes coming out|Yangi qismlar chiqmoqda
+Анимационный сериал и бот|Animated series and bot|Animatsion serial va bot
+Учебный мультсериал о безопасности для работников Ташкентской ТЭС. Правила объясняют герои в форме станции.|A training cartoon about safety for Tashkent TPP staff. The rules are explained by characters in station uniform.|Toshkent IES xodimlari uchun xavfsizlik haqida o‘quv multserial. Qoidalarni stansiya formasidagi qahramonlar tushuntiradi.
+7 серий по 3–4 минуты|7 episodes, 3–4 minutes each|3–4 daqiqalik 7 qism
+Озвучка на узбекском языке|Voice-over in Uzbek|O‘zbek tilidagi ovoz
+Бот и мини-приложение со всеми сериями|Bot and mini app with every episode|Barcha qismlar bilan bot va mini ilova
+Новые темы по охране труда|New topics on workplace safety|Mehnat muhofazasi bo‘yicha yangi mavzular
+Ролики о том, как работает станция|Videos about how the station works|Stansiya qanday ishlashi haqida roliklar
+Канал с сериями|Episode channel|Qismlar kanali
+Последняя серия:|Latest episode:|So‘nggi qism:
+ещё не запущен|not launched yet|hali ishga tushmagan
+Другие каналы|Other channels|Boshqa kanallar
+Мультсериал о безопасности|Safety cartoon series|Xavfsizlik haqida multserial
+Гурман Flair|Gurman Flair|Gurman Flair
+Рецепты и кулинария|Recipes and cooking|Retseptlar va oshpazlik
+IES team: мультсериал, который я делаю сейчас|IES team: the cartoon series I’m making now|IES team: hozir yaratayotgan multserialim
+Все серии в Telegram|All episodes on Telegram|Barcha qismlar Telegram’da
+Серия|Episode|Qism
+Огневые работы и масло в изоляции|Hot work and oil in insulation|Olovli ishlar va izolyatsiyadagi moy
+Уголок пожарной безопасности и эвакуация|Fire safety corner and evacuation|Yong‘in xavfsizligi burchagi va evakuatsiya
+Пожарный щит и розетки|Fire board and sockets|Yong‘in shiti va rozetkalar
+Место для курения и огнетушители|Smoking area and extinguishers|Chekish joyi va o‘t o‘chirgichlar
+Первая помощь при ожоге|First aid for burns|Kuyishda birinchi yordam
+Первый день стажёра|The trainee’s first day|Stajyorning birinchi kuni
+Пожар в электроустановке|Fire in electrical equipment|Elektr qurilmasida yong‘in
 Экраны программы|App screens|Dastur ekranlari
 Помощник ИИ|AI assistant|AI yordamchi
 Реестры|Registers|Reyestrlar
