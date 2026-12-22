@@ -1,0 +1,66 @@
+/* Home page: product screens, the 4–20 mA calculation and the request builder. */
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const tr = text => window.JakhonI18n?.translate(text) ?? text;
+
+  document.querySelectorAll("[data-shots]").forEach(box => {
+    const buttons = [...box.querySelectorAll(".shot-tabs button")];
+    const shots = [...box.querySelectorAll(".shot")];
+    buttons.forEach((button, index) => button.addEventListener("click", () => {
+      buttons.forEach((other, i) => other.setAttribute("aria-pressed", String(i === index)));
+      shots.forEach((shot, i) => { shot.hidden = i !== index; });
+    }));
+  });
+
+  // Linear 4–20 mA scaling; fault limits follow NAMUR NE 43, as in J1Calc.
+  function renderLoop() {
+    const current = Number($("loop-current").value);
+    const min = parseFloat($("loop-min").value);
+    const max = parseFloat($("loop-max").value);
+    const valid = Number.isFinite(min) && Number.isFinite(max) && max > min;
+    const fault = current <= 3.6 || current >= 21;
+    const outside = current < 3.8 || current > 20.5;
+    $("loop-ma").textContent = current.toFixed(1);
+    const value = min + (current - 4) / 16 * (max - min);
+    $("loop-value").textContent = !valid || fault ? "—"
+      : String(Number(value.toFixed(2))) + " " + tr($("loop-unit").selectedOptions[0].value);
+    const state = !valid ? "Конец шкалы должен быть больше начала"
+      : fault ? "Авария или обрыв датчика"
+      : outside ? "Сигнал вне рабочей зоны" : "Сигнал в норме";
+    if ($("loop-state").dataset.state !== state) {
+      $("loop-state").dataset.state = state;
+      $("loop-state").textContent = state;
+    }
+    $("loop-calc").classList.toggle("is-alarm", !valid || fault || outside);
+  }
+
+  const prices = {
+    "Telegram-бот": "от 1 000 000 сум", "Android-приложение": "от 2 000 000 сум",
+    "Сайт": "от 1 000 000 сум", "База данных": "Индивидуально",
+    "Локальный ИИ": "По ТЗ", "AI-видео": "$0.8–3.5 за секунду"
+  };
+  function renderBrief() {
+    const data = new FormData($("brief"));
+    const kind = data.get("kind"), task = $("brief-text").value.trim();
+    $("brief-price").textContent = prices[kind];
+    const message = [
+      tr("Здравствуйте! Заявка с сайта jakhon.uz"),
+      tr("Что нужно сделать") + ": " + tr(kind),
+      tr("Когда") + ": " + tr(data.get("when")),
+      task && tr("Задача") + ": " + task
+    ].filter(Boolean).join("\n");
+    $("brief-send").href = "https://t.me/JakhonUZ?text=" + encodeURIComponent(message);
+  }
+
+  if ($("loop-calc")) {
+    $("loop-calc").addEventListener("input", renderLoop);
+    renderLoop();
+  }
+  if ($("brief")) {
+    $("brief").addEventListener("input", renderBrief);
+    $("brief").addEventListener("submit", event => event.preventDefault());
+    renderBrief();
+  }
+  document.addEventListener("jakhon:languagechange", () => { renderLoop(); renderBrief(); });
+})();

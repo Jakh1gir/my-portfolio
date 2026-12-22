@@ -110,8 +110,8 @@
     "main .bot-studio-card", "main .motion-plan", "main .lab-shell",
     "main .lab-node", "main .hero-persona", "main .hero-visual",
     "main .developer-photo-card", "main .masterworks-item",
-    "main .faq-list details", "main .card", "main .btn",
-    "main .eyebrow", "main .tag", "main .chip", "main button"
+    "main .tile", "main .tg-bots", "main .steps li", "main .calc-inputs",
+    "main .calc-output", "main .brief", "main .faq-list details", "main .card"
   ].join(",");
   const protectedSelector = [
     "main h1", "main h2", "main h3", "main p", "main li",

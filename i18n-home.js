@@ -98,7 +98,52 @@ Jahongir Juraev · Jahongir Jurayev · Жахонгир Жураев · Ташк
 Нажми на Aero Orb|Tap Aero Orb|Aero Orb’ni bosing
 Что сделано и что осталось|What’s done and what’s left|Nima tayyor, nima qoldi
 Программы, приложения, боты, сайты|Software, apps, bots, websites|Dasturlar, ilovalar, botlar, saytlar
-Калькулятор стоимости ролика|Video price calculator|Video narxi kalkulyatori`.split("\n").forEach(line => {
+Калькулятор стоимости ролика|Video price calculator|Video narxi kalkulyatori
+Экраны программы|App screens|Dastur ekranlari
+Помощник ИИ|AI assistant|AI yordamchi
+Реестры|Registers|Reyestrlar
+Проверки|Checks|Tekshiruvlar
+Табель|Timesheet|Tabel
+Симулятор|Simulator|Simulyator
+Каталог|Catalogue|Katalog
+Главная|Home|Bosh sahifa
+Экран LOCALAI: сроки проверок оборудования|LOCALAI screen: equipment check deadlines|LOCALAI ekrani: uskunalarni tekshirish muddatlari
+Экран LOCALAI: табель с тестовыми сотрудниками|LOCALAI screen: timesheet with test employees|LOCALAI ekrani: sinov xodimlari bilan tabel
+Симулятор PID-регулирования в KIPSHOP.UZ|PID control simulator in KIPSHOP.UZ|KIPSHOP.UZ’dagi PID rostlash simulyatori
+Каталог оборудования в KIPSHOP.UZ|Equipment catalogue in KIPSHOP.UZ|KIPSHOP.UZ’dagi uskunalar katalogi
+Попробуйте расчёт 4–20 мА|Try the 4–20 mA calculation|4–20 mA hisobini sinab ko‘ring
+Двигайте ток и смотрите, что показывает датчик.|Move the current and see what the sensor reads.|Tokni suring va datchik nimani ko‘rsatishini ko‘ring.
+Сигнал в норме|Signal is normal|Signal me’yorda
+Сигнал вне рабочей зоны|Signal is outside the working range|Signal ish oralig‘idan tashqarida
+Авария или обрыв датчика|Sensor fault or broken wire|Datchik nosoz yoki sim uzilgan
+Конец шкалы должен быть больше начала|The scale end must be above its start|Shkala oxiri boshidan katta bo‘lishi kerak
+Ток|Current|Tok
+мА|mA|mA
+Начало шкалы|Scale start|Shkala boshi
+Конец шкалы|Scale end|Shkala oxiri
+Единица|Unit|Birlik
+бар|bar|bar
+МПа|MPa|MPa
+Соберите заявку за минуту. Она откроется в Telegram готовым сообщением, останется нажать «Отправить».|Put a request together in a minute. It opens in Telegram as a ready message, you just press Send.|Bir daqiqada so‘rov tuzing. U Telegram’da tayyor xabar bo‘lib ochiladi, faqat «Yuborish»ni bosasiz.
+Что нужно сделать|What you need|Nima qilish kerak
+Telegram-бот|Telegram bot|Telegram bot
+Android-приложение|Android app|Android ilova
+Сайт|Website|Sayt
+База данных|Database|Ma’lumotlar bazasi
+Локальный ИИ|Local AI|Lokal AI
+Когда|When|Qachon
+Не спешу|No rush|Shoshilinch emas
+В этом месяце|This month|Shu oyda
+Срочно|Urgent|Shoshilinch
+Задача в двух словах|The task in a few words|Vazifa qisqacha
+Например: бот принимает заказы и пишет их в Excel|For example: a bot takes orders and saves them to Excel|Masalan: bot buyurtma qabul qilib, Excel’ga yozadi
+Ориентир по цене|Price guide|Taxminiy narx
+от 1 000 000 сум|from 1,000,000 UZS|1 000 000 so‘mdan
+от 2 000 000 сум|from 2,000,000 UZS|2 000 000 so‘mdan
+$0.8–3.5 за секунду|$0.8–3.5 per second|soniyasiga $0.8–3.5
+Открыть заявку в Telegram|Open the request in Telegram|So‘rovni Telegram’da ochish
+Здравствуйте! Заявка с сайта jakhon.uz|Hello! A request from jakhon.uz|Assalomu alaykum! jakhon.uz saytidan so‘rov
+Задача|Task|Vazifa`.split("\n").forEach(line => {
   const [ru, en, uz] = line.split("|");
   window.JakhonDictionary[ru] = {en, uz};
 });
