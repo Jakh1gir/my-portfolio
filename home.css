@@ -134,6 +134,7 @@ p{text-wrap:pretty}
 .cat+.cat{margin-top:clamp(56px,7vw,96px)}
 .cat-title{font-size:clamp(1.6rem,2.6vw,2.3rem);margin-bottom:24px}
 .cases>.case:only-child{grid-column:1/-1}
+.case-siemens{background:#0f5c63;--tick:#0f5c63}
 .case-nihol{background:#8a3350}.case-frontier{background:#4a2416}.case-otdel{background:#1d3fae}.case-gorst{background:#1b1547}.case-vecherka{background:#4b2a8c}
 .case-nihol{--tick:#8a3350}.case-frontier{--tick:#4a2416}.case-otdel{--tick:#1d3fae}.case-gorst{--tick:#1b1547}.case-vecherka{--tick:#4b2a8c}
 .shot-phones{display:flex;justify-content:center;gap:14px;height:clamp(300px,30vw,440px);overflow:hidden;padding:clamp(24px,3vw,46px) clamp(24px,3vw,46px) 0}

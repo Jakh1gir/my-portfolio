@@ -246,7 +246,15 @@ Telegram-боты и мини-приложения|Telegram bots and mini apps|T
 Приложения для жизни|Everyday apps|Kundalik hayot uchun ilovalar
 Игры и моды|Games and mods|O‘yinlar va modlar
 Идеи|Ideas|G‘oyalar
-Новые проекты добавлены 30.12.2026.|New projects were added on 30.12.2026.|Yangi loyihalar 30.12.2026 da qo‘shildi.`.split("\n").forEach(line => {
+Новые проекты добавлены 30.12.2026.|New projects were added on 30.12.2026.|Yangi loyihalar 30.12.2026 da qo‘shildi.
+Разбор программ контроллеров Siemens|Siemens controller program analysis|Siemens kontrollerlari dasturlarini tahlil qilish
+Открывает бэкапы контроллеров и показывает логику в понятных схемах. Работает на своём компьютере и никуда данные не отправляет.|Opens controller backups and shows the logic as clear diagrams. It runs on your own computer and sends no data anywhere.|Kontroller zaxira nusxalarini ochib, mantiqni tushunarli sxemalarda ko‘rsatadi. O‘z kompyuteringizda ishlaydi, ma’lumotni hech qayerga yubormaydi.
+STEP 7, S5, S7-200 и выгрузки из TIA Portal|STEP 7, S5, S7-200 and TIA Portal exports|STEP 7, S5, S7-200 va TIA Portal eksportlari
+Сравнение двух бэкапов: «Было» и «Стало»|Comparing two backups: before and after|Ikki nusxani solishtirish: «Oldin» va «Keyin»
+Чтение S7-300/400 по сети без записи|Read-only access to S7-300/400 over the network|S7-300/400 ni tarmoq orqali faqat o‘qish
+Описание программы в Word|Program description in Word|Dastur tavsifi Word’da
+Проверка на настоящем контроллере|Testing on a real controller|Haqiqiy kontrollerda sinash
+Устройства из проектов TIA Portal|Devices from TIA Portal projects|TIA Portal loyihalaridagi qurilmalar`.split("\n").forEach(line => {
   const [ru, en, uz] = line.split("|");
   window.JakhonDictionary[ru] = {en, uz};
 });
