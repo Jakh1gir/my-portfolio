@@ -200,19 +200,6 @@ $0.8–3.5 за секунду|$0.8–3.5 per second|soniyasiga $0.8–3.5
 Узбекский и русский языки|Uzbek and Russian|O‘zbek va rus tillari
 Режим «Малыш»: кормления и сон|Baby mode: feeding and sleep|«Chaqaloq» rejimi: ovqatlantirish va uyqu
 Проверка текстов врачом|Review of the texts by a doctor|Matnlarni shifokor tekshirishi
-Обложка|Cover|Muqova
-Карта мира|World map|Dunyo xaritasi
-Обложка мода Hard Frontier|Hard Frontier mod cover|Hard Frontier modi muqovasi
-Карта мира с территориями фракций|World map with faction territories|Fraksiyalar hududlari ko‘rsatilgan dunyo xaritasi
-«Суровый рубеж»|Hard Frontier|Hard Frontier
-Готовится к публикации|Getting ready to publish|Nashrga tayyorlanmoqda
-Мод для RimWorld 1.7|Mod for RimWorld 1.7|RimWorld 1.7 uchun mod
-У фракций есть земли и столицы, банды растут в крепости, а серебро зарабатывают контрактами.|Factions own land and capitals, gangs grow into fortresses, and silver comes from contracts.|Fraksiyalarning yerlari va poytaxtlari bor, to‘dalar qal’aga aylanadi, kumush esa shartnomalar bilan topiladi.
-Территории, столицы и новости мира|Territories, capitals and world news|Hududlar, poytaxtlar va dunyo yangiliklari
-Экономика, контракты и наёмники|Economy, contracts and mercenaries|Iqtisodiyot, shartnomalar va yollanma jangchilar
-Версия 1.0 собрана и проверена|Version 1.0 built and tested|1.0 versiyasi yig‘ildi va tekshirildi
-Последние решения по правилам мира|Final decisions on world rules|Dunyo qoidalari bo‘yicha so‘nggi qarorlar
-Публикация мода|Publishing the mod|Modni nashr qilish
 Начало операции в игре «Отдел Ноль»|Start of a mission in Department Zero|«Nolinchi bo‘lim» o‘yinida operatsiya boshlanishi
 Бой в игре «Отдел Ноль»|Combat in Department Zero|«Nolinchi bo‘lim» o‘yinida jang
 «Отдел Ноль»|Department Zero|«Nolinchi bo‘lim»
@@ -244,7 +231,7 @@ $0.8–3.5 за секунду|$0.8–3.5 per second|soniyasiga $0.8–3.5
 Программы для работы|Work software|Ish uchun dasturlar
 Telegram-боты и мини-приложения|Telegram bots and mini apps|Telegram botlar va mini ilovalar
 Приложения для жизни|Everyday apps|Kundalik hayot uchun ilovalar
-Игры и моды|Games and mods|O‘yinlar va modlar
+Игры|Games|O‘yinlar
 Идеи|Ideas|G‘oyalar
 Новые проекты добавлены 30.12.2026.|New projects were added on 30.12.2026.|Yangi loyihalar 30.12.2026 da qo‘shildi.
 Разбор программ контроллеров Siemens|Siemens controller program analysis|Siemens kontrollerlari dasturlarini tahlil qilish
