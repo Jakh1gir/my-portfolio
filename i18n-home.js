@@ -241,7 +241,21 @@ STEP 7, S5, S7-200 и выгрузки из TIA Portal|STEP 7, S5, S7-200 and TI
 Чтение S7-300/400 по сети без записи|Read-only access to S7-300/400 over the network|S7-300/400 ni tarmoq orqali faqat o‘qish
 Описание программы в Word|Program description in Word|Dastur tavsifi Word’da
 Проверка на настоящем контроллере|Testing on a real controller|Haqiqiy kontrollerda sinash
-Устройства из проектов TIA Portal|Devices from TIA Portal projects|TIA Portal loyihalaridagi qurilmalar`.split("\n").forEach(line => {
+Устройства из проектов TIA Portal|Devices from TIA Portal projects|TIA Portal loyihalaridagi qurilmalar
+Игра «Заводь»: конвейеры и маяк на острове|Zavod: conveyors and a lighthouse on an island|Zavod o‘yini: oroldagi konveyerlar va mayoq
+«Заводь»|Zavod|Zavod
+Первая сборка|First build|Ilk versiya
+Логическая игра про завод для детей|Factory logic game for kids|Bolalar uchun zavod haqida mantiqiy o‘yin
+Стройте конвейеры на островах, соединяйте станки и решайте задачки с правилами.|Build conveyors on islands, connect machines and solve puzzles with rules.|Orollarda konveyerlar quring, dastgohlarni ulang va qoidali masalalarni yeching.
+Остров с заводом и задачки на логику|A factory island and logic puzzles|Zavodli orol va mantiqiy masalalar
+Подсказки, звёзды и озвучка|Hints, stars and voice prompts|Maslahatlar, yulduzlar va ovoz
+Первая сборка для Android|First Android build|Android uchun ilk versiya
+Проверка на телефонах|Testing on phones|Telefonlarda tekshirish
+Ускорение игры|Better performance|O‘yinni tezlashtirish
+Новые модели и сюжет с выборами|New models and a story with choices|Yangi modellar va tanlovli syujet
+Пять игр с компьютером|Five games against the computer|Kompyuterga qarshi beshta o‘yin
+Анализ навыков и повторение ошибок|Skill analysis and review of mistakes|Ko‘nikmalar tahlili va xatolarni takrorlash
+Проверка на настоящем проекте|Testing on a real project|Haqiqiy loyihada tekshirish`.split("\n").forEach(line => {
   const [ru, en, uz] = line.split("|");
   window.JakhonDictionary[ru] = {en, uz};
 });

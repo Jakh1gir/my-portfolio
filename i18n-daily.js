@@ -24,44 +24,68 @@ Object.assign(window.JakhonDictionary = window.JakhonDictionary || {}, {
   "en": "Secretly",
   "uz": "Secretly"
  },
- "В боте появились случайные комнаты, случайный соперник и новые игры.": {
-  "en": "The bot now has random rooms, random opponents and new games.",
-  "uz": "Botda tasodifiy xonalar, tasodifiy raqib va yangi o‘yinlar paydo bo‘ldi."
+ "Случайные комнаты и соперники, пять игр с компьютером, среди них шахматы и шашки, картинки для сторис.": {
+  "en": "Random rooms and opponents, five games against the computer, including chess and checkers, and story images.",
+  "uz": "Tasodifiy xonalar va raqiblar, kompyuterga qarshi beshta o‘yin, jumladan shaxmat va shashka, storis uchun rasmlar."
  },
- "«Горсть планет»": {
-  "en": "Handful of Planets",
-  "uz": "«Bir hovuch sayyora»"
+ "IES test": {
+  "en": "IES test",
+  "uz": "IES test"
  },
- "В игру уже можно играть: есть задание дня, звёзды, новые наборы и пауза.": {
-  "en": "The game is playable, with a daily challenge, stars, new sets and a pause.",
-  "uz": "O‘yinni o‘ynash mumkin: kun topshirig‘i, yulduzlar, yangi to‘plamlar va pauza bor."
+ "Анализ навыков, повторение ошибок по расписанию и история попыток.": {
+  "en": "Skill analysis, scheduled review of mistakes and attempt history.",
+  "uz": "Ko‘nikmalar tahlili, xatolarni jadval bo‘yicha takrorlash va urinishlar tarixi."
  },
- "«Последняя колония»": {
-  "en": "The Last Colony",
-  "uz": "«So‘nggi koloniya»"
+ "Игры для Android": {
+  "en": "Android games",
+  "uz": "Android o‘yinlari"
  },
- "Первая партия идёт с подсказками, а короткую игру можно начать с ботами.": {
-  "en": "The first match comes with hints, and you can start a short game with bots.",
-  "uz": "Birinchi o‘yin maslahatlar bilan boradi, botlar bilan qisqa o‘yin boshlash mumkin."
+ "Собраны первые версии «Вечёрки», «Отдела Ноль», «Горсти планет» и новой игры «Заводь».": {
+  "en": "First builds of Vechyorka, Department Zero, Handful of Planets and the new game Zavod.",
+  "uz": "Vechyorka, «Nolinchi bo‘lim», «Bir hovuch sayyora» va yangi Zavod o‘yinining ilk versiyalari yig‘ildi."
  },
- "«Отдел Ноль»": {
-  "en": "Department Zero",
-  "uz": "«Nolinchi bo‘lim»"
+ "SiemensDoc": {
+  "en": "SiemensDoc",
+  "uz": "SiemensDoc"
  },
- "После окрика «Стоять!» враг может сдаться, а в итогах операции видна репутация.": {
-  "en": "Enemies may surrender when you shout “Freeze!”, and the mission results show your reputation.",
-  "uz": "«To‘xta!» deb baqirilganda dushman taslim bo‘lishi mumkin, operatsiya yakunida obro‘ ko‘rinadi."
+ "Новый интерфейс, исправлены расчёты, схемы сверены с кодом на учебных примерах.": {
+  "en": "New interface, corrected calculations, and diagrams checked against the code on training examples.",
+  "uz": "Yangi interfeys, hisoblar tuzatildi, sxemalar o‘quv misollarida kod bilan solishtirildi."
  },
- "Выпустить игру с компьютером в крестики-нолики и «Четыре в ряд».": {
-  "en": "Release tic-tac-toe and Four in a Row against the computer.",
-  "uz": "Kompyuterga qarshi «X va O» hamda «To‘rtta bir qatorda» o‘yinlarini chiqarish."
+ "LOCALAI": {
+  "en": "LOCALAI",
+  "uz": "LOCALAI"
  },
- "Проверить звук и собрать версию для телефона.": {
-  "en": "Check the sound and build the phone version.",
-  "uz": "Ovozni tekshirish va telefon uchun versiyani tayyorlash."
+ "Экраны стали проще, собрана новая версия установщика.": {
+  "en": "Simpler screens and a new installer build.",
+  "uz": "Ekranlar soddalashdi, o‘rnatuvchining yangi versiyasi yig‘ildi."
  },
- "Добавить модели и звук, собрать версию для телефона.": {
-  "en": "Add models and sound, and build the phone version.",
-  "uz": "Modellar va ovoz qo‘shish, telefon uchun versiyani tayyorlash."
+ "Проверить на телефонах и ускорить «Отдел Ноль».": {
+  "en": "Test on phones and speed up Department Zero.",
+  "uz": "Telefonlarda tekshirish va «Nolinchi bo‘lim»ni tezlashtirish."
+ },
+ "«Вечёрка»": {
+  "en": "Vechyorka",
+  "uz": "Vechyorka"
+ },
+ "Включить новые зимы, профиль и достижения.": {
+  "en": "Turn on new winters, profiles and achievements.",
+  "uz": "Yangi qishlar, profil va yutuqlarni yoqish."
+ },
+ "Добавить новые роли и карты в «Мафию» и «Бункер».": {
+  "en": "Add new roles and cards to Mafia and Bunker.",
+  "uz": "«Mafiya» va «Bunker»ga yangi rollar va kartalar qo‘shish."
+ },
+ "Nihol": {
+  "en": "Nihol",
+  "uz": "Nihol"
+ },
+ "Обновить дизайн, добавить уведомления и проверить тексты у врача.": {
+  "en": "Refresh the design, add notifications and have a doctor review the texts.",
+  "uz": "Dizaynni yangilash, bildirishnomalar qo‘shish va matnlarni shifokorga tekshirtirish."
+ },
+ "Проверить на настоящем проекте.": {
+  "en": "Test on a real project.",
+  "uz": "Haqiqiy loyihada tekshirish."
  }
 });
