@@ -10,7 +10,7 @@ Object.assign(window.JakhonDictionary = window.JakhonDictionary || {}, {
  },
  "Сделано": {
   "en": "Done",
-  "uz": "Bajarildi"
+  "uz": "Tayyor"
  },
  "Осталось сделать": {
   "en": "Still to do",
@@ -44,9 +44,9 @@ Object.assign(window.JakhonDictionary = window.JakhonDictionary || {}, {
   "en": "The first match comes with hints, and you can start a short game with bots.",
   "uz": "Birinchi o‘yin maslahatlar bilan boradi, botlar bilan qisqa o‘yin boshlash mumkin."
  },
- "Тактическая игра": {
-  "en": "Tactical game",
-  "uz": "Taktik o‘yin"
+ "«Отдел Ноль»": {
+  "en": "Department Zero",
+  "uz": "«Nolinchi bo‘lim»"
  },
  "После окрика «Стоять!» враг может сдаться, а в итогах операции видна репутация.": {
   "en": "Enemies may surrender when you shout “Freeze!”, and the mission results show your reputation.",

@@ -190,7 +190,63 @@ Android-приложение|Android app|Android ilova
 $0.8–3.5 за секунду|$0.8–3.5 per second|soniyasiga $0.8–3.5
 Открыть заявку в Telegram|Open the request in Telegram|So‘rovni Telegram’da ochish
 Здравствуйте! Заявка с сайта jakhon.uz|Hello! A request from jakhon.uz|Assalomu alaykum! jakhon.uz saytidan so‘rov
-Задача|Task|Vazifa`.split("\n").forEach(line => {
+Задача|Task|Vazifa
+Обновлено:|Updated:|Yangilandi:
+В разработке|In development|Ishlab chiqilmoqda
+Веб-приложение для женщин|Web app for women|Ayollar uchun veb-ilova
+Календарь цикла, беременность по неделям и колыбельные. Работает без интернета, записи остаются на устройстве.|A cycle calendar, pregnancy week by week and lullabies. It works offline and entries stay on the device.|Sikl kalendari, haftama-hafta homiladorlik va allalar. Internetsiz ishlaydi, yozuvlar qurilmada qoladi.
+Цикл, планирование и беременность|Cycle, planning and pregnancy|Sikl, rejalashtirish va homiladorlik
+Колыбельные с ночником|Lullabies with a night light|Tungi chiroqli allalar
+Узбекский и русский языки|Uzbek and Russian|O‘zbek va rus tillari
+Режим «Малыш»: кормления и сон|Baby mode: feeding and sleep|«Chaqaloq» rejimi: ovqatlantirish va uyqu
+Проверка текстов врачом|Review of the texts by a doctor|Matnlarni shifokor tekshirishi
+Обложка|Cover|Muqova
+Карта мира|World map|Dunyo xaritasi
+Обложка мода Hard Frontier|Hard Frontier mod cover|Hard Frontier modi muqovasi
+Карта мира с территориями фракций|World map with faction territories|Fraksiyalar hududlari ko‘rsatilgan dunyo xaritasi
+«Суровый рубеж»|Hard Frontier|Hard Frontier
+Готовится к публикации|Getting ready to publish|Nashrga tayyorlanmoqda
+Мод для RimWorld 1.7|Mod for RimWorld 1.7|RimWorld 1.7 uchun mod
+У фракций есть земли и столицы, банды растут в крепости, а серебро зарабатывают контрактами.|Factions own land and capitals, gangs grow into fortresses, and silver comes from contracts.|Fraksiyalarning yerlari va poytaxtlari bor, to‘dalar qal’aga aylanadi, kumush esa shartnomalar bilan topiladi.
+Территории, столицы и новости мира|Territories, capitals and world news|Hududlar, poytaxtlar va dunyo yangiliklari
+Экономика, контракты и наёмники|Economy, contracts and mercenaries|Iqtisodiyot, shartnomalar va yollanma jangchilar
+Версия 1.0 собрана и проверена|Version 1.0 built and tested|1.0 versiyasi yig‘ildi va tekshirildi
+Последние решения по правилам мира|Final decisions on world rules|Dunyo qoidalari bo‘yicha so‘nggi qarorlar
+Публикация мода|Publishing the mod|Modni nashr qilish
+Начало операции в игре «Отдел Ноль»|Start of a mission in Department Zero|«Nolinchi bo‘lim» o‘yinida operatsiya boshlanishi
+Бой в игре «Отдел Ноль»|Combat in Department Zero|«Nolinchi bo‘lim» o‘yinida jang
+«Отдел Ноль»|Department Zero|«Nolinchi bo‘lim»
+Пошаговая тактическая игра|Turn-based tactical game|Navbatma-navbat taktik o‘yin
+Полицейский отряд супергероев выходит на операции. Важно укрытие, обзор и время на ход.|A police squad of superheroes goes on missions. Cover, sight and time per turn all matter.|Superqahramonlardan iborat politsiya guruhi operatsiyalarga chiqadi. Pana, ko‘rish va yurish vaqti muhim.
+Бой с укрытиями и наблюдением|Combat with cover and overwatch|Pana va kuzatuvli jang
+Враги теряют след и прочёсывают местность|Enemies lose track and search the area|Dushmanlar izni yo‘qotib, hududni qidiradi
+Окрик «Стоять!» и репутация|“Freeze!” call and reputation|«To‘xta!» buyrug‘i va obro‘
+Модели персонажей и звук|Character models and sound|Personaj modellari va ovoz
+Сборка для телефона|Phone build|Telefon uchun versiya
+Игра «Горсть планет»: планеты на орбите|Handful of Planets: planets in orbit|«Bir hovuch sayyora» o‘yini: orbitadagi sayyoralar
+«Горсть планет»|Handful of Planets|«Bir hovuch sayyora»
+Можно играть на ПК|Playable on PC|Kompyuterda o‘ynash mumkin
+Казуальная игра|Casual game|Kazual o‘yin
+Соединяйте маленькие планеты в большие и собирайте цепочки, пока хватает места на орбите.|Merge small planets into bigger ones and build chains while there is room in orbit.|Kichik sayyoralarni birlashtirib kattasini yarating va orbitada joy bor ekan, zanjir tuzing.
+Задание дня и звёзды|Daily challenge and stars|Kun topshirig‘i va yulduzlar
+Наборы планет и пауза|Planet sets and a pause|Sayyora to‘plamlari va pauza
+Проверка звука|Sound check|Ovozni tekshirish
+«Вечёрка»|Vechyorka|Vechyorka
+Игры для компании в браузере|Party games in the browser|Brauzerda davra o‘yinlari
+Друзья заходят в комнату по ссылке и играют вместе. Не хватает людей? Место займут боты.|Friends join a room by link and play together. Short of people? Bots take the empty seats.|Do‘stlar havola orqali xonaga kirib, birga o‘ynaydi. Odam yetmasa, o‘rnini botlar egallaydi.
+«Последняя колония» с подсказками и 1380 картами|The Last Colony with hints and 1,380 cards|Maslahatlar va 1380 kartali «So‘nggi koloniya»
+«Кто соврал?»|Who Lied?|«Kim yolg‘on gapirdi?»
+Общий чат с голосовыми сообщениями|Group chat with voice messages|Ovozli xabarlar bilan umumiy chat
+Партии по 15 минут для 10–12 человек|15-minute matches for 10–12 players|10–12 kishi uchun 15 daqiqalik o‘yinlar
+Настройка сложности на живых игроках|Tuning difficulty with real players|Qiyinlikni haqiqiy o‘yinchilar bilan sozlash
+Случайные комнаты и соперники|Random rooms and opponents|Tasodifiy xonalar va raqiblar
+Категории проектов|Project categories|Loyiha toifalari
+Программы для работы|Work software|Ish uchun dasturlar
+Telegram-боты и мини-приложения|Telegram bots and mini apps|Telegram botlar va mini ilovalar
+Приложения для жизни|Everyday apps|Kundalik hayot uchun ilovalar
+Игры и моды|Games and mods|O‘yinlar va modlar
+Идеи|Ideas|G‘oyalar
+Новые проекты добавлены 30.12.2026.|New projects were added on 30.12.2026.|Yangi loyihalar 30.12.2026 da qo‘shildi.`.split("\n").forEach(line => {
   const [ru, en, uz] = line.split("|");
   window.JakhonDictionary[ru] = {en, uz};
 });
