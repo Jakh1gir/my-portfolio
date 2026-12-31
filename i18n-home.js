@@ -200,14 +200,6 @@ $0.8–3.5 за секунду|$0.8–3.5 per second|soniyasiga $0.8–3.5
 Узбекский и русский языки|Uzbek and Russian|O‘zbek va rus tillari
 Режим «Малыш»: кормления и сон|Baby mode: feeding and sleep|«Chaqaloq» rejimi: ovqatlantirish va uyqu
 Проверка текстов врачом|Review of the texts by a doctor|Matnlarni shifokor tekshirishi
-Начало операции в игре «Отдел Ноль»|Start of a mission in Department Zero|«Nolinchi bo‘lim» o‘yinida operatsiya boshlanishi
-Бой в игре «Отдел Ноль»|Combat in Department Zero|«Nolinchi bo‘lim» o‘yinida jang
-«Отдел Ноль»|Department Zero|«Nolinchi bo‘lim»
-Пошаговая тактическая игра|Turn-based tactical game|Navbatma-navbat taktik o‘yin
-Полицейский отряд супергероев выходит на операции. Важно укрытие, обзор и время на ход.|A police squad of superheroes goes on missions. Cover, sight and time per turn all matter.|Superqahramonlardan iborat politsiya guruhi operatsiyalarga chiqadi. Pana, ko‘rish va yurish vaqti muhim.
-Бой с укрытиями и наблюдением|Combat with cover and overwatch|Pana va kuzatuvli jang
-Враги теряют след и прочёсывают местность|Enemies lose track and search the area|Dushmanlar izni yo‘qotib, hududni qidiradi
-Окрик «Стоять!» и репутация|“Freeze!” call and reputation|«To‘xta!» buyrug‘i va obro‘
 Модели персонажей и звук|Character models and sound|Personaj modellari va ovoz
 Сборка для телефона|Phone build|Telefon uchun versiya
 Игра «Горсть планет»: планеты на орбите|Handful of Planets: planets in orbit|«Bir hovuch sayyora» o‘yini: orbitadagi sayyoralar
@@ -251,11 +243,25 @@ STEP 7, S5, S7-200 и выгрузки из TIA Portal|STEP 7, S5, S7-200 and TI
 Подсказки, звёзды и озвучка|Hints, stars and voice prompts|Maslahatlar, yulduzlar va ovoz
 Первая сборка для Android|First Android build|Android uchun ilk versiya
 Проверка на телефонах|Testing on phones|Telefonlarda tekshirish
-Ускорение игры|Better performance|O‘yinni tezlashtirish
-Новые модели и сюжет с выборами|New models and a story with choices|Yangi modellar va tanlovli syujet
 Пять игр с компьютером|Five games against the computer|Kompyuterga qarshi beshta o‘yin
 Анализ навыков и повторение ошибок|Skill analysis and review of mistakes|Ko‘nikmalar tahlili va xatolarni takrorlash
-Проверка на настоящем проекте|Testing on a real project|Haqiqiy loyihada tekshirish`.split("\n").forEach(line => {
+Проверка на настоящем проекте|Testing on a real project|Haqiqiy loyihada tekshirish
+Карта города|City map|Shahar xaritasi
+Штурм|Raid|Hujum
+Игра «J1 Смена»: вызов на карте города|J1 Smena: a call on the city map|J1 Smena o‘yini: shahar xaritasidagi chaqiruv
+Игра «J1 Смена»: штурм по клеткам|J1 Smena: a grid-based raid|J1 Smena o‘yini: katakli hujum
+«J1 Смена»|J1 Smena|J1 Smena
+Версия 1.2|Version 1.2|1.2 versiya
+Игра про полицейский отдел|Police department game|Politsiya bo‘limi haqidagi o‘yin
+Распределяйте людей по вызовам, ведите расследования и проводите штурмы по клеткам.|Send your people to calls, run investigations and lead grid-based raids.|Odamlarni chaqiruvlarga taqsimlang, tergov olib boring va katakli hujumlarni boshqaring.
+Смена на карте города и расследования|Shifts on a city map and investigations|Shahar xaritasidagi smena va tergovlar
+Бой по клеткам, экипировка и навыки|Grid combat, gear and skills|Katakli jang, jihozlar va ko‘nikmalar
+История на 21 игровой день|A story lasting 21 in-game days|O‘yindagi 21 kunlik hikoya
+Интерфейс, графика и модели|Interface, graphics and models|Interfeys, grafika va modellar
+Проверка на телефонах|Testing on phones|Telefonlarda tekshirish
+Приложение для Android|Android app|Android ilovasi
+Космос, остров и подлодка для выживания|Space, island and submarine survival worlds|Omon qolish uchun koinot, orol va suvosti kemasi
+Боты с характерами|Bots with personalities|Fe’l-atvorli botlar`.split("\n").forEach(line => {
   const [ru, en, uz] = line.split("|");
   window.JakhonDictionary[ru] = {en, uz};
 });

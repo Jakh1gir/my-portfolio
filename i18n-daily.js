@@ -16,76 +16,64 @@ Object.assign(window.JakhonDictionary = window.JakhonDictionary || {}, {
   "en": "Still to do",
   "uz": "Qilinishi kerak"
  },
- "30 декабря 2026.": {
-  "en": "30 December 2026.",
-  "uz": "2026-yil 30-dekabr."
+ "31 декабря 2026.": {
+  "en": "31 December 2026.",
+  "uz": "2026-yil 31-dekabr."
  },
- "Secretly": {
-  "en": "Secretly",
-  "uz": "Secretly"
+ "«J1 Смена»": {
+  "en": "J1 Smena",
+  "uz": "J1 Smena"
  },
- "Случайные комнаты и соперники, пять игр с компьютером, среди них шахматы и шашки, картинки для сторис.": {
-  "en": "Random rooms and opponents, five games against the computer, including chess and checkers, and story images.",
-  "uz": "Tasodifiy xonalar va raqiblar, kompyuterga qarshi beshta o‘yin, jumladan shaxmat va shashka, storis uchun rasmlar."
- },
- "IES test": {
-  "en": "IES test",
-  "uz": "IES test"
- },
- "Анализ навыков, повторение ошибок по расписанию и история попыток.": {
-  "en": "Skill analysis, scheduled review of mistakes and attempt history.",
-  "uz": "Ko‘nikmalar tahlili, xatolarni jadval bo‘yicha takrorlash va urinishlar tarixi."
- },
- "Игры для Android": {
-  "en": "Android games",
-  "uz": "Android o‘yinlari"
- },
- "Собраны первые версии «Вечёрки», «Отдела Ноль», «Горсти планет» и новой игры «Заводь».": {
-  "en": "First builds of Vechyorka, Department Zero, Handful of Planets and the new game Zavod.",
-  "uz": "Vechyorka, «Nolinchi bo‘lim», «Bir hovuch sayyora» va yangi Zavod o‘yinining ilk versiyalari yig‘ildi."
- },
- "SiemensDoc": {
-  "en": "SiemensDoc",
-  "uz": "SiemensDoc"
- },
- "Новый интерфейс, исправлены расчёты, схемы сверены с кодом на учебных примерах.": {
-  "en": "New interface, corrected calculations, and diagrams checked against the code on training examples.",
-  "uz": "Yangi interfeys, hisoblar tuzatildi, sxemalar o‘quv misollarida kod bilan solishtirildi."
- },
- "LOCALAI": {
-  "en": "LOCALAI",
-  "uz": "LOCALAI"
- },
- "Экраны стали проще, собрана новая версия установщика.": {
-  "en": "Simpler screens and a new installer build.",
-  "uz": "Ekranlar soddalashdi, o‘rnatuvchining yangi versiyasi yig‘ildi."
- },
- "Проверить на телефонах и ускорить «Отдел Ноль».": {
-  "en": "Test on phones and speed up Department Zero.",
-  "uz": "Telefonlarda tekshirish va «Nolinchi bo‘lim»ni tezlashtirish."
+ "Новая игра про полицейский отдел собрана до версии 1.2: смена на карте города, расследования и бой по клеткам.": {
+  "en": "A new game about a police department has reached version 1.2: shifts on a city map, investigations and grid combat.",
+  "uz": "Politsiya bo‘limi haqidagi yangi o‘yin 1.2 versiyaga yetdi: shahar xaritasidagi smena, tergov va katakli jang."
  },
  "«Вечёрка»": {
   "en": "Vechyorka",
   "uz": "Vechyorka"
  },
- "Включить новые зимы, профиль и достижения.": {
-  "en": "Turn on new winters, profiles and achievements.",
-  "uz": "Yangi qishlar, profil va yutuqlarni yoqish."
- },
- "Добавить новые роли и карты в «Мафию» и «Бункер».": {
-  "en": "Add new roles and cards to Mafia and Bunker.",
-  "uz": "«Mafiya» va «Bunker»ga yangi rollar va kartalar qo‘shish."
+ "Версия 0.6: вид в стиле комикса, боты с характерами и три новых мира, космос, остров и подлодка.": {
+  "en": "Version 0.6: a comic-book look, bots with personalities and three new worlds: space, an island and a submarine.",
+  "uz": "0.6 versiya: komiks uslubidagi ko‘rinish, fe’l-atvorli botlar va uchta yangi dunyo: koinot, orol va suvosti kemasi."
  },
  "Nihol": {
   "en": "Nihol",
   "uz": "Nihol"
  },
- "Обновить дизайн, добавить уведомления и проверить тексты у врача.": {
-  "en": "Refresh the design, add notifications and have a doctor review the texts.",
-  "uz": "Dizaynni yangilash, bildirishnomalar qo‘shish va matnlarni shifokorga tekshirtirish."
+ "Собрано приложение для Android, главные экраны стали проще для новичков.": {
+  "en": "The Android app is built, and the main screens are simpler for newcomers.",
+  "uz": "Android ilovasi yig‘ildi, asosiy ekranlar yangi foydalanuvchilar uchun soddalashdi."
  },
- "Проверить на настоящем проекте.": {
-  "en": "Test on a real project.",
-  "uz": "Haqiqiy loyihada tekshirish."
+ "SiemensDoc": {
+  "en": "SiemensDoc",
+  "uz": "SiemensDoc"
+ },
+ "Вышла версия 0.7.1 с исправленными расчётами.": {
+  "en": "Version 0.7.1 is out with corrected calculations.",
+  "uz": "Hisoblari tuzatilgan 0.7.1 versiyasi chiqdi."
+ },
+ "Secretly и IES test": {
+  "en": "Secretly and IES test",
+  "uz": "Secretly va IES test"
+ },
+ "Подготовлены к переезду на новую площадку.": {
+  "en": "Ready to move to new hosting.",
+  "uz": "Yangi xostingga ko‘chirishga tayyorlandi."
+ },
+ "Сделать интерфейс, графику и модели.": {
+  "en": "Create the interface, graphics and models.",
+  "uz": "Interfeys, grafika va modellarni tayyorlash."
+ },
+ "Приложения для телефона": {
+  "en": "Phone apps",
+  "uz": "Telefon ilovalari"
+ },
+ "Проверить на телефоне «J1 Смену», «Вечёрку» и Nihol.": {
+  "en": "Test J1 Smena, Vechyorka and Nihol on a phone.",
+  "uz": "J1 Smena, Vechyorka va Nihol ilovalarini telefonda tekshirish."
+ },
+ "Перевезти на новую площадку.": {
+  "en": "Move to new hosting.",
+  "uz": "Yangi xostingga ko‘chirish."
  }
 });
