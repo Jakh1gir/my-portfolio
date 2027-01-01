@@ -24,41 +24,41 @@ Object.assign(window.JakhonDictionary = window.JakhonDictionary || {}, {
   "en": "J1 Smena",
   "uz": "J1 Smena"
  },
- "Версия 1.9: сохранение даже посреди штурма, голоса у 15 персонажей, музыка, новые модели людей и экран экипировки.": {
-  "en": "Version 1.9: saving even in the middle of a raid, voices for 15 characters, music, new character models and a gear screen.",
-  "uz": "1.9 versiya: hujum o‘rtasida ham saqlash, 15 personaj ovozi, musiqa, yangi odam modellari va jihozlar ekrani."
+ "Версия 2.5: экипировка видна на людях в штурме, надписи в бою не мешают друг другу. Сборка для Google Play готова, но ещё не опубликована.": {
+  "en": "Version 2.5: gear is visible on people during raids and combat labels no longer overlap. The Google Play build is ready but not yet published.",
+  "uz": "2.5 versiya: hujumda jihozlar odamlarda ko‘rinadi, jangdagi yozuvlar bir-biriga xalal bermaydi. Google Play uchun versiya tayyor, lekin hali chiqarilmagan."
  },
- "«Вечёрка»": {
-  "en": "Vechyorka",
-  "uz": "Vechyorka"
+ "IES test": {
+  "en": "IES test",
+  "uz": "IES test"
  },
- "Версия 0.7: новая графика, 28 картинок.": {
-  "en": "Version 0.7: new graphics, 28 pictures.",
-  "uz": "0.7 versiya: yangi grafika, 28 ta rasm."
- },
- "«Заводь» и «Горсть планет»": {
-  "en": "Zavod and Handful of Planets",
-  "uz": "Zavod va «Bir hovuch sayyora»"
- },
- "В «Заводи» вся графика нарисована заново. В «Горсти планет» три мелодии, три сохранения и ежедневный подарок.": {
-  "en": "Zavod has been completely redrawn. Handful of Planets now has three tunes, three save slots and a daily gift.",
-  "uz": "Zavod grafikasi butunlay qayta chizildi. «Bir hovuch sayyora»da uchta kuy, uchta saqlash joyi va kunlik sovg‘a bor."
- },
- "Secretly и Nihol": {
-  "en": "Secretly and Nihol",
-  "uz": "Secretly va Nihol"
- },
- "В Secretly новые обложки игр, портреты ролей и доски. В Nihol для Android новые иллюстрации.": {
-  "en": "Secretly has new game covers, role portraits and boards. Nihol for Android has new illustrations.",
-  "uz": "Secretly’da yangi o‘yin muqovalari, rol portretlari va doskalar. Android uchun Nihol’da yangi rasmlar."
+ "У бота новый вид, сообщения приходят с картинками. Бот переехал на новую площадку.": {
+  "en": "The bot has a new look and sends messages with pictures. It has moved to new hosting.",
+  "uz": "Bot yangi ko‘rinishga ega, xabarlar rasmlar bilan keladi. Bot yangi xostingga ko‘chdi."
  },
  "J1Calc": {
   "en": "J1Calc",
   "uz": "J1Calc"
  },
- "Готовится новая версия: точнее расчёты, ошибки ввода видны сразу, крупный текст и высокий контраст.": {
-  "en": "A new version is on the way: more accurate results, instant input errors, large text and high contrast.",
-  "uz": "Yangi versiya tayyorlanmoqda: aniqroq hisoblar, kiritish xatolari darhol ko‘rinadi, yirik matn va yuqori kontrast."
+ "Собрана пробная версия для телефона: точнее расчёты и крупный текст.": {
+  "en": "A trial phone build is ready, with more accurate results and large text.",
+  "uz": "Telefon uchun sinov versiyasi yig‘ildi: aniqroq hisoblar va yirik matn."
+ },
+ "Nihol": {
+  "en": "Nihol",
+  "uz": "Nihol"
+ },
+ "Собран пакет для Google Play на восьми языках, ещё не загружен.": {
+  "en": "The Google Play package is built in eight languages but not uploaded yet.",
+  "uz": "Google Play uchun sakkiz tilli paket yig‘ildi, hali yuklanmagan."
+ },
+ "Другие игры и Secretly": {
+  "en": "Other games and Secretly",
+  "uz": "Boshqa o‘yinlar va Secretly"
+ },
+ "Новая графика в «Вечёрке», «Заводи» и Secretly, мелодии и сохранения в «Горсти планет».": {
+  "en": "New graphics in Vechyorka, Zavod and Secretly, tunes and save slots in Handful of Planets.",
+  "uz": "Vechyorka, Zavod va Secretly’da yangi grafika, «Bir hovuch sayyora»da kuylar va saqlash joylari."
  },
  "Приложения для телефона": {
   "en": "Phone apps",
@@ -68,13 +68,21 @@ Object.assign(window.JakhonDictionary = window.JakhonDictionary || {}, {
   "en": "Test the games, Nihol and J1Calc on a phone.",
   "uz": "O‘yinlar, Nihol va J1Calc’ni telefonda tekshirish."
  },
- "Собрать пробную версию.": {
-  "en": "Make a trial build.",
-  "uz": "Sinov versiyasini yig‘ish."
+ "Сделать английскую версию с озвучкой и страницу в Google Play.": {
+  "en": "Make an English version with voice-over and a Google Play page.",
+  "uz": "Ovozli inglizcha versiya va Google Play sahifasini tayyorlash."
  },
- "Secretly и IES test": {
-  "en": "Secretly and IES test",
-  "uz": "Secretly va IES test"
+ "«Заводь»": {
+  "en": "Zavod",
+  "uz": "Zavod"
+ },
+ "Подготовить к Google Play.": {
+  "en": "Prepare for Google Play.",
+  "uz": "Google Play’ga tayyorlash."
+ },
+ "Secretly": {
+  "en": "Secretly",
+  "uz": "Secretly"
  },
  "Перевезти на новую площадку.": {
   "en": "Move to new hosting.",

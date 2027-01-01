@@ -282,7 +282,16 @@ Nihol: приложение для Android, день цикла|Nihol: Android a
 Новые иллюстрации|New illustrations|Yangi rasmlar
 Проверка новой версии на телефоне|Testing the new version on a phone|Yangi versiyani telefonda tekshirish
 В новой версии: точнее расчёты, крупный текст и высокий контраст|In the new version: more accurate results, large text and high contrast|Yangi versiyada: aniqroq hisoblar, yirik matn va yuqori kontrast
-Карточки обновлены 01.01.2027.|Cards updated on 01.01.2027.|Kartalar 01.01.2027 da yangilandi.`.split("\n").forEach(line => {
+Карточки обновлены 01.01.2027.|Cards updated on 01.01.2027.|Kartalar 01.01.2027 da yangilandi.
+Версия 2.5|Version 2.5|2.5 versiya
+Экипировка видна на людях в штурме|Gear is visible on people during raids|Hujumda jihozlar odamlarda ko‘rinadi
+Сборка для Google Play|Google Play build|Google Play uchun versiya
+Новый вид бота и сообщения с картинками|New bot look and messages with pictures|Botning yangi ko‘rinishi va rasmli xabarlar
+Пробная версия для телефона|Trial phone build|Telefon uchun sinov versiyasi
+Восемь языков|Eight languages|Sakkiz til
+Пакет для Google Play|Google Play package|Google Play uchun paket
+Английская версия с озвучкой|English version with voice-over|Ovozli inglizcha versiya
+Подготовка к Google Play|Preparing for Google Play|Google Play’ga tayyorlash`.split("\n").forEach(line => {
   const [ru, en, uz] = line.split("|");
   window.JakhonDictionary[ru] = {en, uz};
 });
