@@ -16,61 +16,65 @@ Object.assign(window.JakhonDictionary = window.JakhonDictionary || {}, {
   "en": "Still to do",
   "uz": "Qilinishi kerak"
  },
- "31 декабря 2026.": {
-  "en": "31 December 2026.",
-  "uz": "2026-yil 31-dekabr."
+ "1 января 2027.": {
+  "en": "1 January 2027.",
+  "uz": "2027-yil 1-yanvar."
  },
  "«J1 Смена»": {
   "en": "J1 Smena",
   "uz": "J1 Smena"
  },
- "Новая игра про полицейский отдел собрана до версии 1.2: смена на карте города, расследования и бой по клеткам.": {
-  "en": "A new game about a police department has reached version 1.2: shifts on a city map, investigations and grid combat.",
-  "uz": "Politsiya bo‘limi haqidagi yangi o‘yin 1.2 versiyaga yetdi: shahar xaritasidagi smena, tergov va katakli jang."
+ "Версия 1.9: сохранение даже посреди штурма, голоса у 15 персонажей, музыка, новые модели людей и экран экипировки.": {
+  "en": "Version 1.9: saving even in the middle of a raid, voices for 15 characters, music, new character models and a gear screen.",
+  "uz": "1.9 versiya: hujum o‘rtasida ham saqlash, 15 personaj ovozi, musiqa, yangi odam modellari va jihozlar ekrani."
  },
  "«Вечёрка»": {
   "en": "Vechyorka",
   "uz": "Vechyorka"
  },
- "Версия 0.6: вид в стиле комикса, боты с характерами и три новых мира, космос, остров и подлодка.": {
-  "en": "Version 0.6: a comic-book look, bots with personalities and three new worlds: space, an island and a submarine.",
-  "uz": "0.6 versiya: komiks uslubidagi ko‘rinish, fe’l-atvorli botlar va uchta yangi dunyo: koinot, orol va suvosti kemasi."
+ "Версия 0.7: новая графика, 28 картинок.": {
+  "en": "Version 0.7: new graphics, 28 pictures.",
+  "uz": "0.7 versiya: yangi grafika, 28 ta rasm."
  },
- "Nihol": {
-  "en": "Nihol",
-  "uz": "Nihol"
+ "«Заводь» и «Горсть планет»": {
+  "en": "Zavod and Handful of Planets",
+  "uz": "Zavod va «Bir hovuch sayyora»"
  },
- "Собрано приложение для Android, главные экраны стали проще для новичков.": {
-  "en": "The Android app is built, and the main screens are simpler for newcomers.",
-  "uz": "Android ilovasi yig‘ildi, asosiy ekranlar yangi foydalanuvchilar uchun soddalashdi."
+ "В «Заводи» вся графика нарисована заново. В «Горсти планет» три мелодии, три сохранения и ежедневный подарок.": {
+  "en": "Zavod has been completely redrawn. Handful of Planets now has three tunes, three save slots and a daily gift.",
+  "uz": "Zavod grafikasi butunlay qayta chizildi. «Bir hovuch sayyora»da uchta kuy, uchta saqlash joyi va kunlik sovg‘a bor."
  },
- "SiemensDoc": {
-  "en": "SiemensDoc",
-  "uz": "SiemensDoc"
+ "Secretly и Nihol": {
+  "en": "Secretly and Nihol",
+  "uz": "Secretly va Nihol"
  },
- "Вышла версия 0.7.1 с исправленными расчётами.": {
-  "en": "Version 0.7.1 is out with corrected calculations.",
-  "uz": "Hisoblari tuzatilgan 0.7.1 versiyasi chiqdi."
+ "В Secretly новые обложки игр, портреты ролей и доски. В Nihol для Android новые иллюстрации.": {
+  "en": "Secretly has new game covers, role portraits and boards. Nihol for Android has new illustrations.",
+  "uz": "Secretly’da yangi o‘yin muqovalari, rol portretlari va doskalar. Android uchun Nihol’da yangi rasmlar."
  },
- "Secretly и IES test": {
-  "en": "Secretly and IES test",
-  "uz": "Secretly va IES test"
+ "J1Calc": {
+  "en": "J1Calc",
+  "uz": "J1Calc"
  },
- "Подготовлены к переезду на новую площадку.": {
-  "en": "Ready to move to new hosting.",
-  "uz": "Yangi xostingga ko‘chirishga tayyorlandi."
- },
- "Сделать интерфейс, графику и модели.": {
-  "en": "Create the interface, graphics and models.",
-  "uz": "Interfeys, grafika va modellarni tayyorlash."
+ "Готовится новая версия: точнее расчёты, ошибки ввода видны сразу, крупный текст и высокий контраст.": {
+  "en": "A new version is on the way: more accurate results, instant input errors, large text and high contrast.",
+  "uz": "Yangi versiya tayyorlanmoqda: aniqroq hisoblar, kiritish xatolari darhol ko‘rinadi, yirik matn va yuqori kontrast."
  },
  "Приложения для телефона": {
   "en": "Phone apps",
   "uz": "Telefon ilovalari"
  },
- "Проверить на телефоне «J1 Смену», «Вечёрку» и Nihol.": {
-  "en": "Test J1 Smena, Vechyorka and Nihol on a phone.",
-  "uz": "J1 Smena, Vechyorka va Nihol ilovalarini telefonda tekshirish."
+ "Проверить на телефоне игры, Nihol и J1Calc.": {
+  "en": "Test the games, Nihol and J1Calc on a phone.",
+  "uz": "O‘yinlar, Nihol va J1Calc’ni telefonda tekshirish."
+ },
+ "Собрать пробную версию.": {
+  "en": "Make a trial build.",
+  "uz": "Sinov versiyasini yig‘ish."
+ },
+ "Secretly и IES test": {
+  "en": "Secretly and IES test",
+  "uz": "Secretly va IES test"
  },
  "Перевезти на новую площадку.": {
   "en": "Move to new hosting.",

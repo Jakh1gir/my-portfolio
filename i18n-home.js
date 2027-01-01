@@ -202,7 +202,6 @@ $0.8–3.5 за секунду|$0.8–3.5 per second|soniyasiga $0.8–3.5
 Проверка текстов врачом|Review of the texts by a doctor|Matnlarni shifokor tekshirishi
 Модели персонажей и звук|Character models and sound|Personaj modellari va ovoz
 Сборка для телефона|Phone build|Telefon uchun versiya
-Игра «Горсть планет»: планеты на орбите|Handful of Planets: planets in orbit|«Bir hovuch sayyora» o‘yini: orbitadagi sayyoralar
 «Горсть планет»|Handful of Planets|«Bir hovuch sayyora»
 Можно играть на ПК|Playable on PC|Kompyuterda o‘ynash mumkin
 Казуальная игра|Casual game|Kazual o‘yin
@@ -234,7 +233,6 @@ STEP 7, S5, S7-200 и выгрузки из TIA Portal|STEP 7, S5, S7-200 and TI
 Описание программы в Word|Program description in Word|Dastur tavsifi Word’da
 Проверка на настоящем контроллере|Testing on a real controller|Haqiqiy kontrollerda sinash
 Устройства из проектов TIA Portal|Devices from TIA Portal projects|TIA Portal loyihalaridagi qurilmalar
-Игра «Заводь»: конвейеры и маяк на острове|Zavod: conveyors and a lighthouse on an island|Zavod o‘yini: oroldagi konveyerlar va mayoq
 «Заводь»|Zavod|Zavod
 Первая сборка|First build|Ilk versiya
 Логическая игра про завод для детей|Factory logic game for kids|Bolalar uchun zavod haqida mantiqiy o‘yin
@@ -261,7 +259,30 @@ STEP 7, S5, S7-200 и выгрузки из TIA Portal|STEP 7, S5, S7-200 and TI
 Проверка на телефонах|Testing on phones|Telefonlarda tekshirish
 Приложение для Android|Android app|Android ilovasi
 Космос, остров и подлодка для выживания|Space, island and submarine survival worlds|Omon qolish uchun koinot, orol va suvosti kemasi
-Боты с характерами|Bots with personalities|Fe’l-atvorli botlar`.split("\n").forEach(line => {
+Боты с характерами|Bots with personalities|Fe’l-atvorli botlar
+Secretly: выбор игры|Secretly: choosing a game|Secretly: o‘yin tanlash
+Secretly: шахматы на двоих|Secretly: chess for two|Secretly: ikki kishilik shaxmat
+Secretly: роль в «Мафии»|Secretly: a role in Mafia|Secretly: «Mafiya»dagi rol
+Nihol: приложение для Android, день цикла|Nihol: Android app, cycle day|Nihol: Android ilovasi, sikl kuni
+«Вечёрка»: обсуждение в игре|Vechyorka: discussion in the game|Vechyorka: o‘yindagi muhokama
+«Вечёрка»: итог раунда|Vechyorka: round results|Vechyorka: raund natijasi
+«Горсть планет»: главный экран|Handful of Planets: main screen|«Bir hovuch sayyora»: bosh ekran
+«Заводь»: завод вокруг маяка|Zavod: a factory around the lighthouse|Zavod: mayoq atrofidagi zavod
+Кадр мультсериала IES team: работники в цеху|IES team cartoon frame: workers on the shop floor|IES team multserialidan kadr: sexdagi ishchilar
+Версия 1.9|Version 1.9|1.9 versiya
+Сохранение даже посреди штурма|Saving even in the middle of a raid|Hujum o‘rtasida ham saqlash
+Голоса 15 персонажей и музыка|15 character voices and music|15 personaj ovozi va musiqa
+Версия 0.7|Version 0.7|0.7 versiya
+Новая графика: 28 картинок|New graphics: 28 pictures|Yangi grafika: 28 ta rasm
+Версия 0.11|Version 0.11|0.11 versiya
+Новая графика и друзья за пройденные темы|New graphics and friends for finished topics|Yangi grafika va tugatilgan mavzular uchun do‘stlar
+Три мелодии и три сохранения|Three tunes and three save slots|Uchta kuy va uchta saqlash joyi
+Ежедневный подарок и бесконечные цели|Daily gift and endless goals|Kunlik sovg‘a va cheksiz maqsadlar
+Новые обложки игр, портреты ролей и доски|New game covers, role portraits and boards|Yangi o‘yin muqovalari, rol portretlari va doskalar
+Новые иллюстрации|New illustrations|Yangi rasmlar
+Проверка новой версии на телефоне|Testing the new version on a phone|Yangi versiyani telefonda tekshirish
+В новой версии: точнее расчёты, крупный текст и высокий контраст|In the new version: more accurate results, large text and high contrast|Yangi versiyada: aniqroq hisoblar, yirik matn va yuqori kontrast
+Карточки обновлены 01.01.2027.|Cards updated on 01.01.2027.|Kartalar 01.01.2027 da yangilandi.`.split("\n").forEach(line => {
   const [ru, en, uz] = line.split("|");
   window.JakhonDictionary[ru] = {en, uz};
 });
