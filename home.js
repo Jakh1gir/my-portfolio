@@ -10,8 +10,23 @@
     buttons.forEach((button, index) => button.addEventListener("click", () => {
       buttons.forEach((other, i) => other.setAttribute("aria-pressed", String(i === index)));
       shots.forEach((shot, i) => { shot.hidden = i !== index; });
+      box.querySelectorAll(".shot[hidden] video").forEach(video => video.pause());
     }));
   });
+
+  // Videos with captions in the picture: Russian for ru, English for the other languages.
+  function pickVideoLanguage() {
+    const language = document.documentElement.lang.slice(0, 2) === "ru" ? "ru" : "en";
+    document.querySelectorAll("video[data-src-ru]").forEach(video => {
+      const source = video.dataset[language === "ru" ? "srcRu" : "srcEn"];
+      if (video.getAttribute("src") !== source) video.setAttribute("src", source);
+    });
+  }
+  pickVideoLanguage();
+  document.addEventListener("jakhon:languagechange", pickVideoLanguage);
+  document.addEventListener("play", event => {
+    document.querySelectorAll("video").forEach(video => { if (video !== event.target) video.pause(); });
+  }, true);
 
   // Linear 4–20 mA scaling; fault limits follow NAMUR NE 43, as in J1Calc.
   function renderLoop() {

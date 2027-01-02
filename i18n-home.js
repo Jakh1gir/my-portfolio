@@ -302,7 +302,21 @@ Nihol: приложение для Android, день цикла|Nihol: Android a
 Закрытый тест|Closed test|Yopiq sinov
 Премиум за звёзды Telegram|Premium for Telegram Stars|Telegram yulduzlari evaziga premium
 Покупка «Без рекламы»|“No ads” purchase|«Reklamasiz» xaridi
-Карточки обновлены 02.01.2027.|Cards updated on 02.01.2027.|Kartalar 02.01.2027 da yangilandi.`.split("\n").forEach(line => {
+Карточки обновлены 02.01.2027.|Cards updated on 02.01.2027.|Kartalar 02.01.2027 da yangilandi.
+Видео|Video|Video
+Ролик игры «J1 Смена»|“J1 Smena” game video|«J1 Smena» o‘yini roligi
+Завод|Factory|Zavod
+Ролик игры «Заводь»|“Zavod” game video|«Zavod» o‘yini roligi
+Начало серии IES team, на узбекском языке|Opening of an IES team episode, in Uzbek|IES team seriyasining boshlanishi, o‘zbek tilida
+Ролик игры «Горсть планет»|“Handful of Planets” game video|«Bir hovuch sayyora» o‘yini roligi
+Идеи и новые проекты|Ideas and new projects|G‘oyalar va yangi loyihalar
+«Доктор Пшик»|“Doctor Pshik”|«Doktor Pshik»
+Игра про доктора: лечите смешных пациентов, покупайте инструменты и открывайте достижения.|A game about a doctor: treat funny patients, buy tools and unlock achievements.|Shifokor haqida o‘yin: kulgili bemorlarni davolang, asboblar sotib oling va yutuqlarni oching.
+Пробная версия 0.2|Trial version 0.2|0.2 sinov versiyasi
+Площадка для продажи подержанных автомобилей в Узбекистане: анкета продавца, расчёт цены и заявки покупателей.|A marketplace for used cars in Uzbekistan: seller form, price estimate and buyer requests.|O‘zbekistonda ishlatilgan avtomobillar savdosi: sotuvchi anketasi, narx hisobi va xaridorlar arizalari.
+Прототип|Prototype|Prototip
+Утренний будильник с погодой|Morning alarm with weather|Ob-havoli tonggi budilnik
+После подъёма голос рассказывает о погоде и советует, что надеть. Вечером приходит подсказка на завтра.|After you get up, a voice tells you the weather and suggests what to wear. In the evening you get a tip for tomorrow.|Uyg‘onganingizdan so‘ng ovoz ob-havoni aytadi va nima kiyishni maslahat beradi. Kechqurun ertangi kun uchun eslatma keladi.`.split("\n").forEach(line => {
   const [ru, en, uz] = line.split("|");
   window.JakhonDictionary[ru] = {en, uz};
 });
