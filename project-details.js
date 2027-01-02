@@ -264,9 +264,11 @@ for(const card of all){
  const id=card.dataset.project;if(!projects[id])continue;
  const title=card.querySelector("h3,h4")?.textContent?.trim()||projects[id].title;
  const button=node("button","pd-open",local(ui.expand));button.type="button";button.setAttribute("aria-label",local(ui.expand)+" — "+title);
- card.append(button);
+ const fold=card.querySelector(".case-actions");
+ if(fold)fold.prepend(button);else card.append(button);
  const activate=e=>{if(e){e.preventDefault();e.stopPropagation();}open(id,button);};
  button.addEventListener("click",activate);
+ if(fold)continue;
  card.addEventListener("click",event=>{if(event.target.closest("a[data-seo-link],.case-live"))return;if(event.target.closest("a,button")&&event.target!==button){event.preventDefault();event.stopPropagation();open(id,button);return;} if(event.target!==button)open(id,button);});
  card.addEventListener("keydown",event=>{if(event.target!==card)return;if(event.key==="Enter"||event.key===" "){event.preventDefault();open(id,card);}});
  card.tabIndex=0;

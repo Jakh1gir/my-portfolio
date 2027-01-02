@@ -250,6 +250,8 @@
             input.dispatchEvent(new Event("input",{bubbles:true}));
           }
         }
+        const fold=target?.querySelector(".case-more");
+        if(fold)fold.open=true;
         target?.scrollIntoView({behavior:prefersQuiet()?"instant":"smooth",block:"start"});
       } else if (url.startsWith("https://")) {
         window.open(url,"_blank","noopener,noreferrer");

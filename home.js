@@ -14,6 +14,45 @@
     }));
   });
 
+  // Project cards are folded: only the name and the description are visible at first.
+  const folds = [...document.querySelectorAll(".case-more")];
+  const allButton = $("cases-all");
+  function updateAllButton() {
+    const open = folds.length > 0 && folds.every(fold => fold.open);
+    allButton.setAttribute("aria-pressed", String(open));
+    const text = open ? "Свернуть все проекты" : "Развернуть все проекты";
+    if (allButton.dataset.text !== text) { allButton.dataset.text = text; allButton.textContent = tr(text); }
+  }
+  folds.forEach(fold => {
+    fold.addEventListener("toggle", event => {
+      if (event.target !== fold) return;
+      if (!fold.open) fold.querySelectorAll("video").forEach(video => video.pause());
+      updateAllButton();
+    });
+    fold.querySelector(".case-fold").addEventListener("click", () => {
+      const card = fold.closest(".case");
+      fold.open = false;
+      if (card.getBoundingClientRect().top < 80) card.scrollIntoView({block: "start", behavior: "instant"});
+      fold.querySelector("summary").focus({preventScroll: true});
+    });
+  });
+  allButton.addEventListener("click", () => {
+    const open = !folds.every(fold => fold.open);
+    folds.forEach(fold => { fold.open = open; });
+  });
+  function openLinkedCard(hash) {
+    if (!/^#p-[\w-]+$/.test(hash)) return;
+    const fold = document.querySelector(hash + " .case-more");
+    if (fold) fold.open = true;
+  }
+  openLinkedCard(location.hash);
+  window.addEventListener("hashchange", () => openLinkedCard(location.hash));
+  document.addEventListener("click", event => {
+    const link = event.target.closest?.('a[href^="#p-"]');
+    if (link) openLinkedCard(link.getAttribute("href"));
+  });
+  document.addEventListener("jakhon:languagechange", () => { allButton.textContent = tr(allButton.dataset.text || "Развернуть все проекты"); });
+
   // Videos with captions in the picture: Russian for ru, English for the other languages.
   function pickVideoLanguage() {
     const language = document.documentElement.lang.slice(0, 2) === "ru" ? "ru" : "en";

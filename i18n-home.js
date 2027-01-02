@@ -316,7 +316,12 @@ Nihol: приложение для Android, день цикла|Nihol: Android a
 Площадка для продажи подержанных автомобилей в Узбекистане: анкета продавца, расчёт цены и заявки покупателей.|A marketplace for used cars in Uzbekistan: seller form, price estimate and buyer requests.|O‘zbekistonda ishlatilgan avtomobillar savdosi: sotuvchi anketasi, narx hisobi va xaridorlar arizalari.
 Прототип|Prototype|Prototip
 Утренний будильник с погодой|Morning alarm with weather|Ob-havoli tonggi budilnik
-После подъёма голос рассказывает о погоде и советует, что надеть. Вечером приходит подсказка на завтра.|After you get up, a voice tells you the weather and suggests what to wear. In the evening you get a tip for tomorrow.|Uyg‘onganingizdan so‘ng ovoz ob-havoni aytadi va nima kiyishni maslahat beradi. Kechqurun ertangi kun uchun eslatma keladi.`.split("\n").forEach(line => {
+После подъёма голос рассказывает о погоде и советует, что надеть. Вечером приходит подсказка на завтра.|After you get up, a voice tells you the weather and suggests what to wear. In the evening you get a tip for tomorrow.|Uyg‘onganingizdan so‘ng ovoz ob-havoni aytadi va nima kiyishni maslahat beradi. Kechqurun ertangi kun uchun eslatma keladi.
+Развернуть|Expand|Ochish
+Свернуть|Collapse|Yig‘ish
+Шаги разработки|Development steps|Ishlab chiqish bosqichlari
+Развернуть все проекты|Expand all projects|Barcha loyihalarni ochish
+Свернуть все проекты|Collapse all projects|Barcha loyihalarni yig‘ish`.split("\n").forEach(line => {
   const [ru, en, uz] = line.split("|");
   window.JakhonDictionary[ru] = {en, uz};
 });

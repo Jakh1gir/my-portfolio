@@ -823,7 +823,7 @@
     trick:["Смотрите!|Оп!|Та-дам!","Watch this!|Hop!|Ta-da!","Qarang!|Hop!|Ta-dam!"],
     tourNext:["Дальше","Next","Keyingi"],
     tourStop:["Хватит","Stop","Yetarli"],
-    tourProjects:["Здесь проекты. У каждого видно, что сделано и что осталось.","Projects live here. Each one shows what’s done and what’s left.","Bu yerda loyihalar. Har birida nima tayyor, nima qolgani ko‘rinadi."],
+    tourProjects:["Здесь проекты. Нажмите «Развернуть», и откроются видео и шаги.","Projects live here. Press “Expand” to see videos and steps.","Bu yerda loyihalar. «Ochish»ni bosing, video va bosqichlar chiqadi."],
     tourTelegram:["Каналы и боты. Три бота уже работают, их можно открыть.","Channels and bots. Three bots are live and you can open them.","Kanallar va botlar. Uchta bot ishlayapti, ochib ko‘rsa bo‘ladi."],
     tourServices:["Что Жахонгир делает на заказ: программы, приложения, боты, сайты.","What Jahongir builds for clients: software, apps, bots, websites.","Jahongir buyurtmaga nima qiladi: dasturlar, ilovalar, botlar, saytlar."],
     tourMotion:["AI-видео. Выберите качество и длину, цена посчитается сама.","AI video. Pick quality and length, the price works itself out.","AI video. Sifat va uzunlikni tanlang, narx o‘zi hisoblanadi."],
@@ -883,6 +883,15 @@
     p_iestest:["IES test проверяет знание правил.","IES test checks how well you know the rules.","IES test qoidalarni bilishni tekshiradi."],
     p_iesteam:["IES team: мультсериал о безопасности.","IES team: a cartoon about safety.","IES team: xavfsizlik haqida multserial."],
     p_mejdunami:["MejduNami ещё в работе.","MejduNami is still in progress.","MejduNami hali ishlanmoqda."],
+    p_doctor:["Доктор Пшик уже ждёт пациентов!","Doctor Pshik is waiting for patients!","Doktor Pshik bemorlarni kutyapti!"],
+    p_auto:["J1 Startup: здесь будут продавать и покупать машины.","J1 Startup: a place to sell and buy cars.","J1 Startup: bu yerda mashina sotiladi va olinadi."],
+    p_alarm:["Этот будильник расскажет о погоде и что надеть.","This alarm will tell you the weather and what to wear.","Bu budilnik ob-havoni va nima kiyishni aytadi."],
+    p_zavod:["В «Заводи» строят конвейеры. Включите видео!","In Zavod you build conveyors. Play the video!","Zavodda konveyer quriladi. Videoni yoqing!"],
+    p_smena:["«J1 Смена»: город, вызовы и штурмы.","J1 Smena: a city, calls and raids.","J1 Smena: shahar, chaqiruvlar va hujumlar."],
+    p_gorst:["Соединяйте маленькие планеты в большие.","Join small planets into big ones.","Kichik sayyoralarni kattasiga birlashtiring."],
+    p_vecherka:["«Вечёрка» собирает друзей за одной игрой.","Vechyorka brings friends together in one game.","Vechyorka do‘stlarni bitta o‘yinga yig‘adi."],
+    p_nihol:["Nihol хранит записи только на устройстве.","Nihol keeps your notes on the device only.","Nihol yozuvlarni faqat qurilmada saqlaydi."],
+    p_siemens:["SiemensDoc читает проекты контроллеров.","SiemensDoc reads controller projects.","SiemensDoc kontroller loyihalarini o‘qiydi."],
     sTile:["Нажмите на плитку, покажу проект.","Tap the tile and I’ll show the project.","Plitkani bosing, loyihani ko‘rsataman."],
     sBots:["Тут боты и каналы. Их можно открыть.","Bots and channels are here. You can open them.","Bu yerda botlar va kanallar. Ochsa bo‘ladi."],
     sPrice:["Цена зависит от задачи.","The price depends on the task.","Narx vazifaga bog‘liq."],
@@ -1356,6 +1365,11 @@
     if(bubbleSticky)hideBubble();
     if(target.closest('a[href^="#"]'))lastNav=performance.now();
     react("is-sensing");
+    const toggle=target.closest(".case-toggle"),idea=target.closest(".upcoming-card");
+    if(idea||(toggle&&!toggle.parentElement.open)){
+      const key="p_"+(idea||toggle.closest("[data-project]")).dataset.project;
+      if(TEXT[key]){speak(phrase(key),{force:!quiet,mood:"happy",anim:"is-nodding"});return;}
+    }
     const tab=target.closest(".shot-tabs button");
     if(tab){say("tab",{mood:"happy"},tab.textContent.trim());return;}
     const plan=target.closest(".motion-plan[data-plan]");
