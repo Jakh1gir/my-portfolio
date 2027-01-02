@@ -291,7 +291,18 @@ Nihol: приложение для Android, день цикла|Nihol: Android a
 Восемь языков|Eight languages|Sakkiz til
 Пакет для Google Play|Google Play package|Google Play uchun paket
 Английская версия с озвучкой|English version with voice-over|Ovozli inglizcha versiya
-Подготовка к Google Play|Preparing for Google Play|Google Play’ga tayyorlash`.split("\n").forEach(line => {
+Подготовка к Google Play|Preparing for Google Play|Google Play’ga tayyorlash
+Версия 3.4|Version 3.4|3.4 versiya
+Проверка Google и закрытый тест|Google review and closed test|Google tekshiruvi va yopiq sinov
+Новые локации боя и машины|New combat locations and cars|Yangi jang joylari va mashinalar
+Закрытый тест в Google Play|Closed test on Google Play|Google Play’da yopiq sinov
+Открытый выпуск в Google Play|Public release on Google Play|Google Play’da ochiq chiqarish
+Английский и испанский языки|English and Spanish|Ingliz va ispan tillari
+Версия 0.10|Version 0.10|0.10 versiya
+Закрытый тест|Closed test|Yopiq sinov
+Премиум за звёзды Telegram|Premium for Telegram Stars|Telegram yulduzlari evaziga premium
+Покупка «Без рекламы»|“No ads” purchase|«Reklamasiz» xaridi
+Карточки обновлены 02.01.2027.|Cards updated on 02.01.2027.|Kartalar 02.01.2027 da yangilandi.`.split("\n").forEach(line => {
   const [ru, en, uz] = line.split("|");
   window.JakhonDictionary[ru] = {en, uz};
 });
