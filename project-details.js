@@ -159,7 +159,7 @@ iestest:{botUrl:"https://t.me/IEStestapp"},
 iesteam:{botUrl:"https://t.me/IESteam_app",channelUrl:"https://t.me/IESteam"},
 mejdunami:{lastCommit:"2026-12-06"},
 localai:{lastCommit:"2026-12-21",detailUrl:"projects/localai.html",manualUrl:"documents/LOCALAI-instrukciya.pdf"},
-j1calc:{lastCommit:"2026-11-14",detailUrl:"projects/j1calc.html"},
+j1calc:{detailUrl:"projects/j1calc.html"},
 kipshop:{lastCommit:"2026-11-04",detailUrl:"projects/kipshop.html",previewUrl:"https://kipshop.vercel.app/"},
 mediapilot:{lastCommit:"2026-12-02",detailUrl:"projects/mediapilot-ai.html"},
 cryptointel:{lastCommit:"2026-12-02",detailUrl:"projects/j1-crypto-intelligence.html"}
